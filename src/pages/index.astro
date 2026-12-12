@@ -1,12 +1,12 @@
 ---
-// Redirect root to /it/
+const canonical = new URL('/it/', Astro.site).href;
 ---
 <!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="refresh" content="0;url=/it/">
-  <link rel="canonical" href="/it/">
+  <link rel="canonical" href={canonical}>
   <title>Redirecting...</title>
 </head>
 <body>

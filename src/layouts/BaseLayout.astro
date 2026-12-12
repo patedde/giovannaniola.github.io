@@ -2,12 +2,22 @@
 import '../styles/global.css';
 import CookieConsent from '../components/CookieConsent.astro';
 
-const { 
-  lang = 'it', 
-  title = 'Giovanna Niola - Psicoterapeuta', 
-  description = 'Sedute di psicoterapia cognitivo-comportamentale', 
-  image = '/images/placeholder-hero.jpg' 
+import { languageAlternates, localizedPaths } from '../lib/localized-pages.mjs';
+import { practiceStructuredData } from '../lib/structured-data.mjs';
+
+const {
+  lang = 'it',
+  title,
+  description,
+  image = '/images/about.jpg',
+  noindex = false,
 } = Astro.props;
+
+const paths = noindex ? null : localizedPaths(Astro.url.pathname);
+const canonical = paths ? new URL(paths[lang], Astro.site).href : null;
+const alternates = paths ? languageAlternates(paths, Astro.site) : [];
+const socialImage = new URL(image, Astro.site).href;
+const structuredData = paths?.it === '/it/' ? practiceStructuredData(Astro.site) : null;
 ---
 
 <!DOCTYPE html>
@@ -17,9 +27,27 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && (
+      <>
+        <link rel="canonical" href={canonical} />
+        {alternates.map(({ lang, url }) => <link rel="alternate" hreflang={lang} href={url} />)}
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content={socialImage} />
+        <meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_GB'} />
+        <meta property="og:locale:alternate" content={lang === 'it' ? 'en_GB' : 'it_IT'} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={socialImage} />
+      </>
+    )}
+    {structuredData && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, '\u003c')} />
+    )}
     <link rel="icon" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,16 +65,16 @@ const {
         </a>
         
         <nav class="hidden md:flex items-center gap-6">
-          <a class="hover:underline hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/about' : '/en/about'}>
+          <a class="hover:underline hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/about/' : '/en/about/'}>
             {lang === 'it' ? 'Chi sono' : 'About'}
           </a>
-          <a class="hover:underline hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/cbt' : '/en/cbt'}>
+          <a class="hover:underline hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/cbt/' : '/en/cbt/'}>
             {lang === 'it' ? "Cos'è la CBT" : "What's CBT"}
           </a>
-          <a class="hover:underline hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/faq' : '/en/faq'}>
+          <a class="hover:underline hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/faq/' : '/en/faq/'}>
             FAQ
           </a>
-          <a class="hover:underline hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/privacy' : '/en/privacy'}>
+          <a class="hover:underline hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/privacy/' : '/en/privacy/'}>
             {lang === 'it' ? 'Privacy' : 'Privacy'}
           </a>
           <slot name="langswitch" />
@@ -66,16 +94,16 @@ const {
 
       <nav id="mobile-menu" class="hidden md:hidden border-t">
         <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col gap-4">
-          <a class="hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/about' : '/en/about'}>
+          <a class="hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/about/' : '/en/about/'}>
             {lang === 'it' ? 'Chi sono' : 'About'}
           </a>
-          <a class="hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/cbt' : '/en/cbt'}>
+          <a class="hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/cbt/' : '/en/cbt/'}>
             {lang === 'it' ? "Cos'è la CBT" : "What's CBT"}
           </a>
-          <a class="hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/faq' : '/en/faq'}>
+          <a class="hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/faq/' : '/en/faq/'}>
             FAQ
           </a>
-          <a class="hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/privacy' : '/en/privacy'}>
+          <a class="hover:text-emerald-600 transition-colors" href={lang === 'it' ? '/it/privacy/' : '/en/privacy/'}>
             {lang === 'it' ? 'Privacy' : 'Privacy'}
           </a>
           <slot name="langswitch-mobile" />
@@ -90,7 +118,7 @@ const {
 <footer class="border-t bg-slate-50">
       <div class="max-w-5xl mx-auto px-4 py-8 text-sm">
         <p><strong>Giovanna Niola</strong> - Psicoterapeuta cognitivo-comportamentale • Iscrizione: A/4497, Albo degli Psicologi Sardegna</p>
-        <p class="mt-1">Email: <a href="mailto:giovannaniola@gmail.com" class="underline hover:text-emerald-600">info@niolaterapia.com </a> • Telefono: +39 351 863 5200</p>
+        <p class="mt-1">Email: <a href="mailto:info@niolaterapia.com" class="underline hover:text-emerald-600">info@niolaterapia.com </a> • Telefono: +39 351 863 5200</p>
         <p class="mt-1">P.IVA 03035450901</p>
         
         <p class="mt-2 text-slate-600">
