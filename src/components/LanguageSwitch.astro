@@ -8,11 +8,11 @@ const href = paths?.[target] ?? `/${target}/`;
 const label = lang === 'it' ? 'English' : 'Italiano';
 ---
 
-<a 
-  href={href} 
-  class="px-3 py-1 border rounded text-sm hover:bg-slate-100 transition-colors"
+<a
+  href={href}
+  class="inline-flex self-start items-center min-h-11 md:min-h-8 px-3 py-1 border rounded text-sm hover:bg-slate-100 transition-colors"
   hreflang={target}
-  aria-label={`Switch to ${label}`}
+  lang={target}
 >
   {label}
 </a>

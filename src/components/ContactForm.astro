@@ -1,14 +1,6 @@
 ---
-/* * IMPORTANT: Replace with your actual Formspree endpoint
- * Get one at https://formspree.io after creating your form
- */
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mrbwpqka';
 const { lang = 'it' } = Astro.props;
-
-// Validation: warn if endpoint not updated
-if (FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID_HERE')) {
-  console.warn('⚠️  ContactForm: Update FORMSPREE_ENDPOINT with your actual form ID');
-}
 
 // Define the reasons for contact with translations
 const contactReasons = [
@@ -28,32 +20,38 @@ const contactReasons = [
 
 <form action={FORMSPREE_ENDPOINT} method="POST" class="space-y-4 max-w-xl">
   <input type="hidden" name="_subject" value="Nuovo messaggio dal sito (Giovanna Niola)" />
-  <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+  <input type="text" name="_gotcha" hidden autocomplete="off" />
+
+  <p class="text-sm text-slate-700">
+    {lang === 'it' ? 'I campi contrassegnati con * sono obbligatori.' : 'Fields marked with * are required.'}
+  </p>
   
   <div>
     <label for="name" class="block text-sm font-medium mb-1">
-      {lang === 'it' ? 'Nome' : 'Name'} <span class="text-red-600">*</span>
+      {lang === 'it' ? 'Nome' : 'Name'} <span aria-hidden="true" class="text-red-700">*</span>
     </label>
     <input 
       required 
       type="text" 
       id="name"
-      name="name" 
-      class="w-full border border-slate-300 rounded px-3 py-2 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600" 
+      name="name"
+      autocomplete="name"
+      class="w-full min-h-11 border border-slate-500 rounded px-3 py-2 focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700"
     />
   </div>
   
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div>
       <label for="email" class="block text-sm font-medium mb-1">
-        Email <span class="text-red-600">*</span>
+        Email <span aria-hidden="true" class="text-red-700">*</span>
       </label>
       <input 
         required 
         type="email" 
         id="email"
-        name="email" 
-        class="w-full border border-slate-300 rounded px-3 py-2 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600" 
+        name="email"
+        autocomplete="email"
+        class="w-full min-h-11 border border-slate-500 rounded px-3 py-2 focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700"
       />
     </div>
 
@@ -64,21 +62,22 @@ const contactReasons = [
       <input 
         type="tel" 
         id="phone"
-        name="phone" 
-        class="w-full border border-slate-300 rounded px-3 py-2 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600" 
+        name="phone"
+        autocomplete="tel"
+        class="w-full min-h-11 border border-slate-500 rounded px-3 py-2 focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700"
       />
     </div>
   </div>
 
   <div>
     <label for="reason" class="block text-sm font-medium mb-1">
-      {lang === 'it' ? 'Motivo del contatto' : 'Reason for contact'} <span class="text-red-600">*</span>
+      {lang === 'it' ? 'Motivo del contatto' : 'Reason for contact'} <span aria-hidden="true" class="text-red-700">*</span>
     </label>
     <select 
       required
       id="reason"
       name="reason"
-      class="w-full border border-slate-300 rounded px-3 py-2 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 bg-white"
+      class="w-full min-h-11 border border-slate-500 rounded px-3 py-2 focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700 bg-white"
     >
       <option value="" disabled selected>
         {lang === 'it' ? 'Seleziona un\'opzione...' : 'Select an option...'}
@@ -93,14 +92,14 @@ const contactReasons = [
   
   <div>
     <label for="message" class="block text-sm font-medium mb-1">
-      {lang === 'it' ? 'Messaggio' : 'Message'} <span class="text-red-600">*</span>
+      {lang === 'it' ? 'Messaggio' : 'Message'} <span aria-hidden="true" class="text-red-700">*</span>
     </label>
     <textarea 
       required 
       id="message"
       name="message" 
       rows="5" 
-      class="w-full border border-slate-300 rounded px-3 py-2 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+      class="w-full min-h-11 border border-slate-500 rounded px-3 py-2 focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700"
     ></textarea>
   </div>
   
@@ -110,21 +109,21 @@ const contactReasons = [
       id="consent" 
       type="checkbox" 
       name="consent" 
-      class="mt-1 w-4 h-4 text-emerald-600 border-slate-300 rounded focus:ring-emerald-600" 
+      class="mt-0.5 size-6 shrink-0 accent-emerald-700"
     />
     <label for="consent" class="text-sm">
       {lang === 'it'
         ? 'Acconsento al trattamento dei dati personali per essere ricontattato/a. Ho letto la '
         : 'I consent to the processing of my personal data to be contacted back. I have read the '}
-      <a class="underline hover:text-emerald-600" href={lang === 'it' ? '/it/privacy/' : '/en/privacy/'}>
+      <a class="underline hover:text-emerald-700" href={lang === 'it' ? '/it/privacy/' : '/en/privacy/'}>
         {lang === 'it' ? 'Informativa Privacy' : 'Privacy Policy'}
-      </a>.
+      </a>. <span aria-hidden="true" class="text-red-700">*</span>
     </label>
   </div>
   
   <button 
     type="submit" 
-    class="px-6 py-2 rounded bg-emerald-600 text-white hover:bg-emerald-700 transition-colors focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
+    class="min-h-11 px-6 py-2 rounded bg-emerald-700 text-white hover:bg-emerald-800 transition-colors focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2"
   >
     {lang === 'it' ? 'Invia' : 'Send'}
   </button>

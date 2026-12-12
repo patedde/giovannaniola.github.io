@@ -28,15 +28,16 @@ const t = content[lang] || content.it;
     <div class="text-sm text-slate-600 text-center md:text-left">
       <p>
         {t.text}
-        <a href={t.linkUrl} class="underline text-emerald-600 hover:text-emerald-700 ml-1">
+        <a href={t.linkUrl} class="underline text-emerald-700 hover:text-emerald-800 ml-1">
           {t.linkText}
         </a>.
       </p>
     </div>
     
     <button 
-      id="accept-cookies" 
-      class="bg-emerald-600 text-white px-6 py-2 rounded text-sm font-medium hover:bg-emerald-700 transition-colors whitespace-nowrap"
+      id="accept-cookies"
+      type="button"
+      class="bg-emerald-700 text-white min-h-11 px-6 py-2 rounded text-sm font-medium hover:bg-emerald-800 transition-colors whitespace-nowrap"
     >
       {t.accept}
     </button>
@@ -44,18 +45,42 @@ const t = content[lang] || content.it;
 </div>
 
 <script>
-  // Check if user has already accepted
   const cookieBanner = document.getElementById('cookie-banner');
-  const acceptBtn = document.getElementById('accept-cookies');
+  const acceptButton = document.getElementById('accept-cookies');
 
-  if (!localStorage.getItem('cookieConsent')) {
-    // If no consent found in storage, show the banner
+  try {
+    if (!localStorage.getItem('cookieConsent')) cookieBanner?.classList.remove('hidden');
+  } catch {
     cookieBanner?.classList.remove('hidden');
   }
 
-  // Handle click
-  acceptBtn?.addEventListener('click', () => {
-    localStorage.setItem('cookieConsent', 'true');
+  if (cookieBanner) {
+    new ResizeObserver(() => {
+      document.body.style.paddingBottom = `${cookieBanner.offsetHeight}px`;
+    }).observe(cookieBanner);
+  }
+
+  document.addEventListener('focusin', (event) => {
+    const target = event.target;
+    if (!cookieBanner || cookieBanner.classList.contains('hidden') ||
+        !(target instanceof HTMLElement) || cookieBanner.contains(target) ||
+        target.id === 'main-content') return;
+
+    requestAnimationFrame(() => {
+      if (target !== document.activeElement || cookieBanner.classList.contains('hidden')) return;
+
+      const overlap = target.getBoundingClientRect().bottom - cookieBanner.getBoundingClientRect().top;
+      if (overlap > 0) window.scrollBy({ top: overlap + 8, behavior: 'instant' });
+    });
+  });
+
+  acceptButton?.addEventListener('click', (event) => {
+    try {
+      localStorage.setItem('cookieConsent', 'true');
+    } catch {
+      // The banner can still be dismissed for this page when storage is disabled.
+    }
     cookieBanner?.classList.add('hidden');
+    if (event.detail === 0) document.getElementById('main-content')?.focus();
   });
 </script>

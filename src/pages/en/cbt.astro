@@ -9,13 +9,15 @@ const lang = 'en';
   <Fragment slot="langswitch-mobile"><LanguageSwitch lang={lang} /></Fragment>
     
   <article class="max-w-4xl mx-auto px-4 py-12">
-    <img 
-      src="/images/cbt_en.jpg" 
-      alt="Cognitive Behavioural Therapy" 
-      class="rounded-2xl w-full h-auto mb-10 shadow-sm" 
-      loading="lazy"
-      width="800"
-      height="400"
+    <img
+      src="/images/cbt_en-880.webp"
+      srcset="/images/cbt_en-480.webp 480w, /images/cbt_en-880.webp 880w, /images/cbt_en-1280.webp 1280w, /images/cbt_en-1760.webp 1760w"
+      sizes="(min-width: 896px) 864px, calc(100vw - 32px)"
+      alt="CBT connects thoughts, feelings and behaviours. It is a structured, practical approach that helps people identify and change negative thought patterns and behaviours to improve mental well-being."
+      width="880"
+      height="480"
+      class="rounded-2xl w-full h-auto mb-10 shadow-sm"
+      fetchpriority="high"
     />
     
     <header class="mb-10">

@@ -9,13 +9,14 @@ const lang = 'en';
   <Fragment slot="langswitch-mobile"><LanguageSwitch lang={lang} /></Fragment>
   
   <article class="max-w-4xl mx-auto px-4 py-12">
-    <img 
-      src="/images/about.jpg" 
-      alt="Giovanna Niola" 
-      class="rounded-2xl w-full h-64 object-cover mb-12" 
-      loading="lazy"
-      width="800"
-      height="400"
+    <img
+      src="/images/about-880.webp"
+      srcset="/images/about-480.webp 480w, /images/about-880.webp 880w, /images/about-1600.webp 1600w"
+      sizes="(min-width: 896px) 864px, calc(100vw - 32px)"
+      alt="Giovanna Niola"
+      width="880"
+      height="584"
+      class="rounded-2xl w-full h-64 object-cover mb-12"
     />
     
     <section class="mb-12">

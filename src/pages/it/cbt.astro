@@ -9,13 +9,15 @@ const lang = 'it';
   <Fragment slot="langswitch-mobile"><LanguageSwitch lang={lang} /></Fragment>
    
   <article class="max-w-4xl mx-auto px-4 py-12">
-    <img 
-      src="/images/cbt_it.jpg" 
-      alt="Terapia cognitivo-comportamentale" 
-      class="rounded-2xl w-full h-auto mb-10 shadow-sm" 
-      loading="lazy"
-      width="800"
-      height="400"
+    <img
+      src="/images/cbt_it-880.webp"
+      srcset="/images/cbt_it-480.webp 480w, /images/cbt_it-880.webp 880w, /images/cbt_it-1280.webp 1280w, /images/cbt_it-1760.webp 1760w"
+      sizes="(min-width: 896px) 864px, calc(100vw - 32px)"
+      alt="La CBT collega pensieri, sentimenti e comportamenti. È un approccio strutturato e pratico che aiuta a identificare e cambiare schemi di pensiero e comportamenti negativi per migliorare il benessere mentale."
+      width="880"
+      height="480"
+      class="rounded-2xl w-full h-auto mb-10 shadow-sm"
+      fetchpriority="high"
     />
     
     <header class="mb-10">
