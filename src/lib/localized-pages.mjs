@@ -17,10 +17,12 @@ export const services = {
   },
 };
 
+export const blogPaths = { it: '/it/blog/', en: '/en/blog/' };
+
 export const practicePaths = { it: '/it/studio/', en: '/en/practice/' };
 export const practiceLabels = { it: 'Lo studio', en: 'The practice' };
 
-const pageSlugs = new Set(['', 'about/', 'cbt/', 'faq/', 'privacy/']);
+const pageSlugs = new Set(['', 'about/', 'cbt/', 'faq/', 'privacy/', 'blog/']);
 
 export function servicePath(lang, service) {
   return `/${lang}/${services[service][lang].slug}/`;

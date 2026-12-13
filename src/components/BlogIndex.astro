@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import { articleDate, articlePath, blogTitles, publishedArticles, readingTime, type Lang } from '../lib/blog';
+import { categories } from '../lib/blog-categories.mjs';
+
+const { lang } = Astro.props as { lang: Lang };
+const it = lang === 'it';
+const title = blogTitles[lang];
+const description = it
+  ? 'Articoli di Giovanna Niola su ADHD, Schema Therapy, ansia e benessere emotivo.'
+  : 'Articles by Giovanna Niola on ADHD, Schema Therapy, anxiety and emotional wellbeing.';
+const published = await publishedArticles();
+const articles = published.filter(({ data }) => data.lang === lang);
+const hasBothBlogs = articles.length > 0 && published.some(({ data }) => data.lang !== lang);
+---
+<BaseLayout lang={lang} title={`${title} | Giovanna Niola`} description={description} noindex={!articles.length} preloadFonts>
+  <LanguageSwitch slot="langswitch" lang={lang} showHreflang={hasBothBlogs} />
+  <LanguageSwitch slot="langswitch-mobile" lang={lang} showHreflang={hasBothBlogs} />
+  <header class="bg-emerald-50">
+    <div class="mx-auto max-w-5xl space-y-4 px-4 py-10 md:py-14">
+      <h1 class="font-serif text-3xl md:text-4xl">{title}</h1>
+      <p class="max-w-2xl leading-relaxed text-slate-700">{description}</p>
+    </div>
+  </header>
+  <div class="mx-auto max-w-5xl px-4 py-8 md:py-12">
+    {articles.length ? (
+      <div data-blog-index>
+        <noscript><style is:inline>[data-blog-filter] { display: none; }</style></noscript>
+        <div data-blog-filter class="invisible mb-6">
+          <label for="blog-category" class="block font-medium">{it ? 'Filtra per categoria' : 'Filter by category'}</label>
+          <select id="blog-category" class="mt-2 min-h-11 max-w-full rounded border border-slate-500 bg-white px-3">
+            <option value="">{it ? 'Tutte le categorie' : 'All categories'}</option>
+            {Object.entries(categories).map(([id, label]) => <option value={id}>{label[lang]}</option>)}
+          </select>
+          <p role="status" class="mt-3 min-h-5 text-sm text-slate-700" data-blog-count></p>
+        </div>
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {articles.map((article) => {
+            const { data } = article;
+            return (
+              <li data-category={data.category} class="min-w-0 overflow-hidden rounded-lg border border-emerald-100 bg-white">
+                {data.image && <Image src={data.image} alt={data.imageAlt ?? ''} widths={[360, 540, 720]} sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) 48vw, 315px" layout="constrained" class="aspect-[3/2] w-full object-cover" />}
+                <div class="space-y-3 p-5">
+                  <p class="text-sm font-semibold text-emerald-800">{categories[data.category][lang]}</p>
+                  <h2 class="font-serif text-xl"><a href={articlePath(article)} class="underline decoration-emerald-700 underline-offset-4 hover:text-emerald-800">{data.title}</a></h2>
+                  <p class="leading-relaxed text-slate-700">{data.description}</p>
+                  <p class="text-sm text-slate-600"><time datetime={data.publishedAt}>{articleDate(data.publishedAt, lang)}</time> · {readingTime(article)} min</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ) : (
+      <p class="max-w-2xl leading-relaxed text-slate-700">{it
+        ? 'Gli articoli sono in preparazione. Nel frattempo puoi leggere le informazioni sui percorsi di psicoterapia.'
+        : 'Articles are in preparation. In the meantime, you can read about the therapy services.'}
+        {' '}<a href={`/${lang}/#services`} class="text-emerald-800 underline">{it ? 'Esplora i servizi' : 'Explore services'}</a>
+      </p>
+    )}
+  </div>
+</BaseLayout>
+
+<script>
+  const index = document.querySelector<HTMLElement>('[data-blog-index]');
+  const filter = index?.querySelector<HTMLElement>('[data-blog-filter]');
+  const select = filter?.querySelector('select');
+  const status = filter?.querySelector('[data-blog-count]');
+  const cards = index?.querySelectorAll<HTMLElement>('[data-category]');
+  if (filter && select && status && cards) {
+    const update = () => {
+      let count = 0;
+      for (const card of cards) {
+        card.hidden = Boolean(select.value && card.dataset.category !== select.value);
+        if (!card.hidden) count++;
+      }
+      status.textContent = document.documentElement.lang === 'it'
+        ? `Articoli visualizzati: ${count}`
+        : `Articles shown: ${count}`;
+    };
+    select.addEventListener('change', update);
+    window.addEventListener('pageshow', update);
+    update();
+    filter.classList.remove('invisible');
+  }
+</script>

@@ -105,3 +105,45 @@ export function serviceStructuredData(site, { lang, url, name, description, home
     ],
   };
 }
+
+export function blogStructuredData(site, { url, lang, title, description, publishedAt, updatedAt, socialImage, blogPath }) {
+  const author = { '@id': new URL('/it/#giovanna-niola', site).href };
+  const website = { '@id': new URL('/it/#website', site).href };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': url,
+        url,
+        inLanguage: lang,
+        isPartOf: website,
+        breadcrumb: { '@id': `${url}#breadcrumbs` },
+        mainEntity: { '@id': `${url}#article` },
+      },
+      {
+        '@type': 'BlogPosting',
+        '@id': `${url}#article`,
+        headline: title,
+        description,
+        author,
+        publisher: author,
+        isPartOf: website,
+        datePublished: publishedAt,
+        ...(updatedAt && { dateModified: updatedAt }),
+        ...(socialImage && { image: new URL(socialImage, site).href }),
+        mainEntityOfPage: { '@id': url },
+        inLanguage: lang,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumbs`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: new URL(`/${lang}/`, site).href },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL(blogPath, site).href },
+          { '@type': 'ListItem', position: 3, name: title, item: url },
+        ],
+      },
+    ],
+  };
+}

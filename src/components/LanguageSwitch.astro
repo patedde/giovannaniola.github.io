@@ -1,18 +1,21 @@
 ---
 import { localizedPaths } from '../lib/localized-pages.mjs';
 
-const { lang = 'it' } = Astro.props;
+const { lang = 'it', articleHref, articleFallback = false, showHreflang = true } = Astro.props;
 const target = lang === 'it' ? 'en' : 'it';
 const paths = localizedPaths(Astro.url.pathname);
-const href = paths?.[target] ?? `/${target}/`;
+const href = articleHref ?? paths?.[target] ?? `/${target}/`;
+const fallbackLabel = lang === 'it' ? 'Blog EN' : 'Blog IT';
+const fallbackExplanation = lang === 'it' ? 'Vai al blog in inglese. Questo articolo non è disponibile in inglese.' : 'Go to the Italian blog. This article is unavailable in Italian.';
 const label = lang === 'it' ? 'English' : 'Italiano';
 ---
 
 <a
   href={href}
-  class="inline-flex self-start items-center min-h-11 md:min-h-8 px-3 py-1 border rounded text-sm hover:bg-slate-100 transition-colors"
-  hreflang={target}
-  lang={target}
+  class="inline-flex self-start items-center min-h-11 lg:min-h-8 px-3 py-1 border rounded text-sm hover:bg-slate-100 transition-colors"
+  hreflang={showHreflang && !articleFallback ? target : undefined}
+  lang={articleFallback ? lang : target}
+  aria-label={articleFallback ? `${fallbackLabel}. ${fallbackExplanation}` : undefined}
 >
-  {label}
+  {articleFallback ? fallbackLabel : label}
 </a>

@@ -1,0 +1,128 @@
+---
+import { render } from 'astro:content';
+import { getImage, Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import ArticleList from './ArticleList.astro';
+import { articleDate, articlePath, blogPaths, publishedArticles, readingTime, type Article } from '../lib/blog';
+import { categories } from '../lib/blog-categories.mjs';
+import { servicePath, services } from '../lib/localized-pages.mjs';
+import { practice } from '../lib/practice.mjs';
+import { professionalTitle } from '../lib/professional-registration.mjs';
+import { blogStructuredData } from '../lib/structured-data.mjs';
+
+const { article } = Astro.props as { article: Article };
+const { data } = article;
+const { lang, title, description, image, imageAlt, publishedAt, updatedAt, draft, category, translationKey, relatedService } = data;
+const it = lang === 'it';
+const target = it ? 'en' : 'it';
+const home = `/${lang}/`;
+const path = articlePath(article);
+const about = `${home}about/`;
+const url = new URL(path, Astro.site).href;
+const published = await publishedArticles();
+const translation = !draft && translationKey
+  ? published.find(({ data }) => data.lang === target && data.translationKey === translationKey)
+  : undefined;
+const alternates = translation ? { [lang]: path, [target]: articlePath(translation) } : undefined;
+const switchHref = translation ? articlePath(translation) : blogPaths[target];
+const related = published.filter((entry) => entry.id !== article.id && entry.data.lang === lang);
+const sameCategory = related.filter(({ data }) => data.category === category);
+const recent = [...sameCategory, ...related.filter(({ data }) => data.category !== category)].slice(0, 3);
+const { Content, headings } = await render(article);
+if (headings.some(({ depth }) => depth === 1)) throw new Error(`${article.id}: use Markdown headings starting at level 2.`);
+const minutes = readingTime(article);
+const sections = headings.filter(({ depth }) => depth === 2);
+const socialImage = image ? (await getImage({ src: image, width: 900, format: 'jpeg', quality: 85 })).src : undefined;
+const structuredData = draft ? undefined : blogStructuredData(Astro.site, {
+  url, lang, title, description, publishedAt, updatedAt, socialImage, blogPath: blogPaths[lang],
+});
+---
+<BaseLayout lang={lang} title={`${title} | Giovanna Niola`} description={description}
+  image={socialImage} preloadFonts noindex={draft} pageStructuredData={structuredData}
+  article={{ path, alternates, publishedAt, updatedAt, imageAlt }}>
+  <LanguageSwitch slot="langswitch" lang={lang} articleHref={switchHref} articleFallback={!translation} />
+  <LanguageSwitch slot="langswitch-mobile" lang={lang} articleHref={switchHref} articleFallback={!translation} />
+
+  <article class="mx-auto max-w-3xl space-y-8 px-4 py-8 md:py-12">
+    <nav aria-label={it ? 'Percorso di navigazione' : 'Breadcrumb'}>
+      <ol class="flex flex-wrap gap-2 text-sm text-slate-700">
+        <li><a href={home} class="underline">Home</a></li>
+        <li><span aria-hidden="true">/ </span><a href={blogPaths[lang]} class="underline">Blog</a></li>
+        <li aria-current="page"><span aria-hidden="true">/ </span>{title}</li>
+      </ol>
+    </nav>
+    {draft && <p class="rounded bg-amber-50 p-3 font-medium">{it ? 'Anteprima locale della bozza' : 'Local draft preview'}</p>}
+    <header class="space-y-4">
+      <p class="font-semibold text-emerald-800">{categories[category][lang]}</p>
+      <h1 class="font-serif text-3xl leading-tight md:text-5xl">{title}</h1>
+      <p class="text-lg leading-relaxed text-slate-700">{description}</p>
+      <div class="space-y-1 text-sm text-slate-700">
+        <p><a href={about} class="font-medium text-emerald-800 underline">{practice.name}</a> · {professionalTitle[lang]}</p>
+        <p>{it ? 'Pubblicato il' : 'Published'} <time datetime={publishedAt}>{articleDate(publishedAt, lang)}</time> · {minutes} {it ? 'min di lettura' : 'min read'}</p>
+        {updatedAt && <p>{it ? 'Aggiornato il' : 'Updated'} <time datetime={updatedAt}>{articleDate(updatedAt, lang)}</time></p>}
+        {!translation && <p>{it ? 'Traduzione non disponibile. ' : 'Translation unavailable. '}<a class="text-emerald-800 underline" href={switchHref}>{it ? 'Vai al blog in inglese' : 'Go to the Italian blog'}</a></p>}
+      </div>
+    </header>
+    {image && <Image src={image} alt={imageAlt ?? ''} widths={[360, 720, 1080]} sizes="(max-width: 768px) calc(100vw - 2rem), 736px" layout="constrained" loading="eager" style={`aspect-ratio: ${image.width} / ${image.height}`} class="h-auto w-full rounded-lg" />}
+    {minutes >= 3 && sections.length >= 3 && (
+      <nav class="rounded-lg bg-emerald-50 p-5" aria-labelledby="toc-heading">
+        <h2 id="toc-heading" class="font-serif text-xl">{it ? 'In questo articolo' : 'In this article'}</h2>
+        <ul class="mt-2 list-disc space-y-2 pl-5">
+          {sections.map(({ slug, text }) => <li><a href={`#${slug}`} class="text-emerald-800 underline underline-offset-4">{text}</a></li>)}
+        </ul>
+      </nav>
+    )}
+    <div class="article-copy"><Content /></div>
+    <aside class="rounded-lg bg-slate-50 p-5 leading-relaxed text-slate-700">
+      <p>{it
+        ? 'Questo articolo ha finalità informative e non sostituisce una valutazione clinica o un percorso di cura individuale.'
+        : 'This article is for general education and does not replace an individual clinical assessment or care.'}</p>
+    </aside>
+    <div class="space-y-4 rounded-lg bg-emerald-50 p-5 md:p-7">
+      <h2 class="font-serif text-2xl">{it ? 'Parlarne in un primo colloquio' : 'Talk it through in an introductory call'}</h2>
+      {relatedService && <p><a class="text-emerald-800 underline underline-offset-4" href={servicePath(lang, relatedService)}>{services[relatedService][lang].label}</a></p>}
+      <a href={`${home}#contact`} class="inline-flex min-h-11 items-center rounded bg-emerald-700 px-5 py-3 font-medium text-white hover:bg-emerald-800">{it ? 'Richiedi un colloquio conoscitivo gratuito' : 'Request a free introductory call'}</a>
+    </div>
+    <ArticleList lang={lang} articles={recent} heading={it ? 'Altri articoli' : 'Related articles'} />
+  </article>
+</BaseLayout>
+
+<script>
+  for (const table of document.querySelectorAll('.article-copy table')) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'article-table';
+    wrapper.tabIndex = 0;
+    wrapper.setAttribute('role', 'region');
+    wrapper.setAttribute('aria-label', document.documentElement.lang === 'it' ? 'Tabella scorrevole' : 'Scrollable table');
+    table.before(wrapper);
+    wrapper.append(table);
+  }
+</script>
+
+<style is:global>
+  .article-copy { color: #334155; line-height: 1.8; overflow-wrap: anywhere; }
+  .article-copy > * + * { margin-top: 1rem; }
+  .article-copy :is(h2, h3, h4, h5, h6) {
+    color: #0f172a;
+    font-family: Lora, Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.35;
+    margin-top: 2rem;
+    scroll-margin-top: 1rem;
+  }
+  .article-copy h2 { font-size: 1.6rem; }
+  .article-copy :is(ul, ol) { padding-inline-start: 1.5rem; }
+  .article-copy ul { list-style: disc; }
+  .article-copy ol { list-style: decimal; }
+  .article-copy li + li { margin-top: .35rem; }
+  .article-copy a { color: #065f46; text-decoration: underline; text-underline-offset: .15em; }
+  .article-copy blockquote { border-inline-start: 3px solid #6ee7b7; padding-inline-start: 1rem; }
+  .article-copy img { max-width: 100%; height: auto; }
+  .article-copy pre { white-space: pre-wrap; padding: 1rem; }
+  .article-copy table { width: 100%; table-layout: fixed; font-size: .9rem; }
+  .article-copy :is(th, td) { border: 1px solid #cbd5e1; padding: .35rem; text-align: start; }
+  .article-copy th { background: #ecfdf5; }
+  .article-table { overflow-x: auto; }
+  .article-table table { min-width: 28rem; table-layout: auto; }
+</style>

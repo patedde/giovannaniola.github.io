@@ -1,0 +1,21 @@
+---
+import { articlePath, type Article, type Lang } from '../lib/blog';
+
+interface Props {
+  lang: Lang;
+  articles: Article[];
+  heading: string;
+}
+const { lang, articles, heading } = Astro.props;
+---
+{articles.length > 0 && (
+  <section class="space-y-3">
+    <h2 class="font-serif text-2xl md:text-3xl">{heading}</h2>
+    <ul class="list-disc space-y-2 pl-5">
+      {articles.map((article) => (
+        <li><a class="inline-block py-1 text-emerald-800 underline underline-offset-4" href={articlePath(article)}>{article.data.title}</a></li>
+      ))}
+    </ul>
+    <a class="inline-flex min-h-11 items-center text-emerald-800 underline underline-offset-4" href={`/${lang}/blog/`}>{lang === 'it' ? 'Tutti gli articoli' : 'All articles'}</a>
+  </section>
+)}

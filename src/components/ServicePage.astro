@@ -1,4 +1,6 @@
 ---
+import ArticleList from './ArticleList.astro';
+import { publishedArticles } from '../lib/blog';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
 import ServiceIllustration from './ServiceIllustration.astro';
@@ -13,6 +15,7 @@ interface Props {
 }
 
 const { lang, service, content } = Astro.props;
+const articles = (await publishedArticles(lang)).filter(({ data }) => data.relatedService === service);
 const it = lang === 'it';
 const home = `/${lang}/`;
 const contact = `${home}#contact`;
@@ -102,6 +105,9 @@ const button = 'inline-flex min-h-11 items-center rounded bg-emerald-700 px-5 py
       </ul>
     </section>
 
+    {articles.length > 0 && (
+      <div class={section}><ArticleList lang={lang} articles={articles} heading={it ? 'Articoli sul tema' : 'Articles on this topic'} /></div>
+    )}
     <section class="bg-emerald-50">
       <div class={section}>
         <h2 class={heading}>{it ? 'Parliamo di come iniziare' : 'Talk about getting started'}</h2>

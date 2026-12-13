@@ -3,9 +3,10 @@ import '../styles/global.css';
 import ServicesNavigation from '../components/ServicesNavigation.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 
-import { languageAlternates, localizedPaths, practiceLabels, practicePaths } from '../lib/localized-pages.mjs';
+import { blogPaths, languageAlternates, localizedPaths, practiceLabels, practicePaths } from '../lib/localized-pages.mjs';
+import { publishedArticles } from '../lib/blog';
 import { practice } from '../lib/practice.mjs';
-import { professionalRegistration } from '../lib/professional-registration.mjs';
+import { professionalRegistration, professionalTitle } from '../lib/professional-registration.mjs';
 import { practiceStructuredData } from '../lib/structured-data.mjs';
 
 const {
@@ -15,11 +16,19 @@ const {
   image = '/images/about.jpg',
   noindex = false,
   pageStructuredData,
+  article,
+  preloadFonts = false,
 } = Astro.props;
 
 const paths = noindex ? null : localizedPaths(Astro.url.pathname);
-const canonical = paths ? new URL(paths[lang], Astro.site).href : null;
-const alternates = paths ? languageAlternates(paths, Astro.site) : [];
+const canonicalPath = article?.path ?? paths?.[lang];
+const canonical = !noindex && canonicalPath ? new URL(canonicalPath, Astro.site).href : null;
+const blog = blogPaths[lang];
+const published = await publishedArticles();
+const showBlog = published.some(({ data }) => data.lang === lang);
+const hasBothBlogs = showBlog && published.some(({ data }) => data.lang !== lang);
+const alternatePaths = paths?.[lang] === blog && !hasBothBlogs ? null : article?.alternates ?? paths;
+const alternates = !noindex && alternatePaths ? languageAlternates(alternatePaths, Astro.site) : [];
 const socialImage = new URL(image, Astro.site).href;
 const navigationLabel = lang === 'it' ? 'Navigazione principale' : 'Main navigation';
 const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStructuredData(Astro.site) : null);
@@ -30,6 +39,10 @@ const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStr
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {preloadFonts && <>
+      <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+      <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    </>}
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -40,10 +53,18 @@ const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStr
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical} />
-        <meta property="og:type" content="website" />
+        <meta property="og:type" content={article ? 'article' : 'website'} />
+        {article && <>
+          <meta property="article:published_time" content={article.publishedAt} />
+          {article.updatedAt && <meta property="article:modified_time" content={article.updatedAt} />}
+          {article.imageAlt && <>
+            <meta property="og:image:alt" content={article.imageAlt} />
+            <meta name="twitter:image:alt" content={article.imageAlt} />
+          </>}
+        </>}
         <meta property="og:image" content={socialImage} />
         <meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_GB'} />
-        <meta property="og:locale:alternate" content={lang === 'it' ? 'en_GB' : 'it_IT'} />
+        {alternatePaths && <meta property="og:locale:alternate" content={lang === 'it' ? 'en_GB' : 'it_IT'} />}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
@@ -67,7 +88,7 @@ const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStr
           {practice.name}
         </a>
         
-        <nav aria-label={navigationLabel} class="hidden md:flex items-center gap-3 lg:gap-6">
+        <nav aria-label={navigationLabel} class="hidden lg:flex items-center gap-4">
           <a class="hover:underline hover:text-emerald-700" href={`/${lang}/`} aria-current={paths?.[lang] === `/${lang}/` ? 'page' : undefined}>Home</a>
           <a class="hover:underline hover:text-emerald-700 transition-colors" href={`/${lang}/about/`} aria-current={paths?.[lang] === `/${lang}/about/` ? 'page' : undefined}>
             {lang === 'it' ? 'Chi sono' : 'About'}
@@ -82,6 +103,7 @@ const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStr
           <a class="hover:underline hover:text-emerald-700" href={practicePaths[lang]} aria-current={paths?.[lang] === practicePaths[lang] ? 'page' : undefined}>
             {practiceLabels[lang]}
           </a>
+          {showBlog && <a class="hover:underline hover:text-emerald-700" href={blog} aria-current={paths?.[lang] === blog ? 'page' : undefined}>Blog</a>}
           <a class="hover:underline hover:text-emerald-700" href={`/${lang}/#contact`}>{lang === 'it' ? 'Contatti' : 'Contact'}</a>
           <slot name="langswitch" />
         </nav>
@@ -89,7 +111,7 @@ const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStr
         <button 
           id="mobile-menu-button" 
           type="button"
-          class="md:hidden p-2 min-w-11 min-h-11 hover:bg-slate-100 rounded"
+          class="lg:hidden p-2 min-w-11 min-h-11 hover:bg-slate-100 rounded"
           aria-label="Menu"
           aria-controls="mobile-menu"
           aria-expanded="false"
@@ -100,7 +122,7 @@ const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStr
         </button>
       </div>
 
-      <nav id="mobile-menu" aria-label={navigationLabel} class="hidden md:hidden border-t">
+      <nav id="mobile-menu" aria-label={navigationLabel} class="hidden lg:hidden border-t">
         <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col gap-2">
           <a class="flex min-h-11 items-center hover:text-emerald-700" href={`/${lang}/`} aria-current={paths?.[lang] === `/${lang}/` ? 'page' : undefined}>Home</a>
           <a class="flex items-center min-h-11 hover:text-emerald-700 transition-colors" href={`/${lang}/about/`} aria-current={paths?.[lang] === `/${lang}/about/` ? 'page' : undefined}>
@@ -119,6 +141,7 @@ const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStr
           <a class="flex items-center min-h-11 hover:text-emerald-700 transition-colors" href={`/${lang}/privacy/`} aria-current={paths?.[lang] === `/${lang}/privacy/` ? 'page' : undefined}>
             {lang === 'it' ? 'Privacy' : 'Privacy'}
           </a>
+          {showBlog && <a class="flex min-h-11 items-center hover:text-emerald-700" href={blog} aria-current={paths?.[lang] === blog ? 'page' : undefined}>Blog</a>}
           <a class="flex min-h-11 items-center hover:text-emerald-700" href={`/${lang}/#contact`}>{lang === 'it' ? 'Contatti' : 'Contact'}</a>
           <slot name="langswitch-mobile" />
         </div>
@@ -133,11 +156,12 @@ const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStr
 
     <footer class="border-t bg-slate-50">
       <div class="max-w-5xl mx-auto px-4 py-8 text-sm">
-        <p><strong>{practice.name}</strong> · {lang === 'it' ? 'Psicoterapeuta cognitivo-comportamentale' : 'Cognitive Behavioural Psychotherapist'}</p>
+        <p><strong>{practice.name}</strong> · {professionalTitle[lang]}</p>
         <p class="mt-1">{professionalRegistration[lang === 'en' ? 'en' : 'it']}</p>
         <p class="mt-1">Email: <a href={`mailto:${practice.email}`} class="underline hover:text-emerald-700">{practice.email}</a> • {lang === 'it' ? 'Telefono' : 'Telephone'}: <a href={`tel:${practice.telephone.replaceAll(' ', '')}`} class="underline hover:text-emerald-700">{practice.telephone}</a></p>
         <div class="mt-2 flex flex-wrap gap-x-4">
           <a href={practicePaths[lang]} class="inline-flex min-h-11 items-center underline hover:text-emerald-700">{practiceLabels[lang]}</a>
+          {showBlog && <a href={blog} class="inline-flex min-h-11 items-center underline hover:text-emerald-700">Blog</a>}
           <a href={`/${lang}/privacy/`} class="inline-flex min-h-11 items-center underline hover:text-emerald-700">Privacy</a>
         </div>
         <p class="mt-1">P.IVA 03035450901</p>
@@ -181,7 +205,7 @@ const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStr
 
       mobileMenu?.querySelector('a[href$="#contact"]')?.addEventListener('click', () => setMenuOpen(false));
 
-      const desktop = matchMedia('(min-width: 768px)');
+      const desktop = matchMedia('(min-width: 1024px)');
       desktop.addEventListener('change', () => setMenuOpen(false));
     </script>
   </body>
