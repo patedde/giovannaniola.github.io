@@ -1,0 +1,32 @@
+---
+import { services, servicePath } from '../lib/localized-pages.mjs';
+
+interface Props {
+  lang: 'it' | 'en';
+  currentPath?: string;
+  mobile?: boolean;
+}
+
+const { lang, currentPath, mobile = false } = Astro.props;
+---
+<details class="relative">
+  <summary class="min-h-11 cursor-pointer py-3 hover:text-emerald-700">
+    {lang === 'it' ? 'Servizi' : 'Services'}
+  </summary>
+  <ul class:list={[
+    'border-slate-200 bg-white px-2',
+    mobile ? 'ml-2 border-l' : 'absolute right-0 z-30 w-64 rounded border py-1 shadow-sm',
+  ]}>
+    {Object.entries(services).map(([key, labels]) => {
+      const href = servicePath(lang, key);
+      return (
+        <li>
+          <a href={href} aria-current={currentPath === href ? 'page' : undefined}
+            class="flex min-h-11 items-center rounded px-2 py-2 hover:bg-emerald-50 aria-[current=page]:font-semibold">
+            {labels[lang].label}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</details>

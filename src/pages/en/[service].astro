@@ -1,0 +1,16 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import content from '../../content/services/en';
+import { services } from '../../lib/localized-pages.mjs';
+import type { ServiceKey } from '../../content/services/types';
+
+export function getStaticPaths() {
+  return (Object.keys(content) as ServiceKey[]).map(service => ({
+    params: { service: services[service].en.slug },
+    props: { service, content: content[service] },
+  }));
+}
+
+const { service, content: page } = Astro.props;
+---
+<ServicePage lang="en" service={service} content={page} />

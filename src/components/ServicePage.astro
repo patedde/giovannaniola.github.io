@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import ServiceIllustration from './ServiceIllustration.astro';
+import { services, servicePath } from '../lib/localized-pages.mjs';
+import { serviceStructuredData } from '../lib/structured-data.mjs';
+import type { ServiceContent, ServiceKey } from '../content/services/types';
+
+interface Props {
+  lang: 'it' | 'en';
+  service: ServiceKey;
+  content: ServiceContent;
+}
+
+const { lang, service, content } = Astro.props;
+const it = lang === 'it';
+const home = `/${lang}/`;
+const contact = `${home}#contact`;
+const label = services[service][lang].label;
+const cta = it ? 'Richiedi un colloquio conoscitivo gratuito' : 'Request a free introductory call';
+const callNote = it
+  ? 'Il colloquio dura 15 minuti, è gratuito e senza impegno. È un primo contatto per parlare del percorso e fare domande. La seduta di psicoterapia e la valutazione clinica si svolgono separatamente.'
+  : 'The call is free, lasts 15 minutes and comes with no obligation. It’s a chance to ask questions and talk about getting started. Therapy sessions and clinical assessments take place separately.';
+const homeLabel = 'Home';
+const pageStructuredData = serviceStructuredData(Astro.site, {
+  lang,
+  url: new URL(servicePath(lang, service), Astro.site).href,
+  name: content.heading,
+  description: content.intro,
+  homeLabel,
+  serviceLabel: label,
+});
+
+const width = 'mx-auto max-w-3xl px-4';
+const section = `${width} space-y-4 py-8 md:py-10`;
+const heading = 'font-serif text-2xl md:text-3xl';
+const paragraph = 'leading-relaxed text-slate-700';
+const link = 'inline-flex min-h-11 items-center py-2 font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-800';
+const button = 'inline-flex min-h-11 items-center rounded bg-emerald-700 px-5 py-3 font-medium text-white hover:bg-emerald-800';
+---
+
+<BaseLayout lang={lang} title={content.title} description={content.description} pageStructuredData={pageStructuredData}>
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+  </Fragment>
+  <LanguageSwitch slot="langswitch" lang={lang} />
+  <LanguageSwitch slot="langswitch-mobile" lang={lang} />
+
+  <nav aria-label={it ? 'Percorso di navigazione' : 'Breadcrumb'} class={width}>
+    <ol class="flex flex-wrap items-center gap-x-2 text-sm text-slate-700" role="list">
+      <li><a href={home} class={link}>{homeLabel}</a></li>
+      <li aria-hidden="true">/</li>
+      <li aria-current="page">{label}</li>
+    </ol>
+  </nav>
+
+  <article>
+    <header class="bg-emerald-50">
+      <div class={section}>
+        <h1 class="font-serif text-3xl md:text-4xl">{content.heading}</h1>
+        <p class:list={[paragraph, 'text-lg']}>{content.intro}</p>
+        <a href={contact} class={button}>{cta}</a>
+        <p class:list={[paragraph, 'text-sm']}>{callNote}</p>
+      </div>
+    </header>
+
+    {content.sections.map(({ heading: title, paragraphs }, index) => (
+      <section class:list={[index % 2 === 1 && 'bg-slate-50']}>
+        <div class={section}>
+          <h2 class={heading}>{title}</h2>
+          {paragraphs.map(text => <p class={paragraph}>{text}</p>)}
+          {index === (service === 'anxiety' ? 1 : 0) && <ServiceIllustration lang={lang} service={service} />}
+        </div>
+      </section>
+    ))}
+
+    <section class={section}>
+      <h2 class={heading}>{it ? 'Chi ti accompagna nel percorso' : 'Who you’ll work with'}</h2>
+      <p class={paragraph}>{content.professional}</p>
+      <a href={`${home}about/`} class={link}>{it ? 'Scopri la formazione e l’esperienza di Giovanna Niola' : 'Read about Giovanna Niola’s training and experience'}</a>
+    </section>
+
+    <section class="bg-slate-50">
+      <div class={section}>
+        <h2 class={heading}>{it ? 'Domande frequenti' : 'Frequently asked questions'}</h2>
+        {content.faq.map(([question, answer]) => (
+          <div class="space-y-2">
+            <h3 class="font-serif text-xl">{question}</h3>
+            <p class={paragraph}>{answer}</p>
+          </div>
+        ))}
+        <a href={`${home}faq/`} class={link}>{it ? 'Consulta le FAQ su costi e sedute' : 'See the FAQs about fees and appointments'}</a>
+      </div>
+    </section>
+
+    <section class={section}>
+      <h2 class={heading}>{it ? 'Altri percorsi di psicoterapia' : 'Related therapy services'}</h2>
+      <ul role="list">
+        {content.related.map(key => <li><a href={servicePath(lang, key)} class={link}>{services[key][lang].label}</a></li>)}
+      </ul>
+    </section>
+
+    <section class="bg-emerald-50">
+      <div class={section}>
+        <h2 class={heading}>{it ? 'Parliamo di come iniziare' : 'Talk about getting started'}</h2>
+        <a href={contact} class={button}>{cta}</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
