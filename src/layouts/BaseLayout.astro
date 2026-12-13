@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ServicesNavigation from '../components/ServicesNavigation.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 
 import { languageAlternates, localizedPaths } from '../lib/localized-pages.mjs';
@@ -12,6 +13,7 @@ const {
   description,
   image = '/images/about.jpg',
   noindex = false,
+  pageStructuredData,
 } = Astro.props;
 
 const paths = noindex ? null : localizedPaths(Astro.url.pathname);
@@ -19,7 +21,7 @@ const canonical = paths ? new URL(paths[lang], Astro.site).href : null;
 const alternates = paths ? languageAlternates(paths, Astro.site) : [];
 const socialImage = new URL(image, Astro.site).href;
 const navigationLabel = lang === 'it' ? 'Navigazione principale' : 'Main navigation';
-const structuredData = paths?.it === '/it/' ? practiceStructuredData(Astro.site) : null;
+const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStructuredData(Astro.site) : null);
 ---
 
 <!DOCTYPE html>
@@ -48,9 +50,10 @@ const structuredData = paths?.it === '/it/' ? practiceStructuredData(Astro.site)
       </>
     )}
     {structuredData && (
-      <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, '\u003c')} />
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
     )}
     <link rel="icon" href="/favicon.svg" />
+    <slot name="head" />
   </head>
   <body class="min-h-screen flex flex-col font-sans">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:top-4 focus:left-4 bg-emerald-700 text-white px-4 py-2 rounded">
@@ -63,19 +66,22 @@ const structuredData = paths?.it === '/it/' ? practiceStructuredData(Astro.site)
           Giovanna Niola
         </a>
         
-        <nav aria-label={navigationLabel} class="hidden md:flex items-center gap-6">
+        <nav aria-label={navigationLabel} class="hidden md:flex items-center gap-3 lg:gap-6">
+          <a class="hover:underline hover:text-emerald-700" href={`/${lang}/`} aria-current={paths?.[lang] === `/${lang}/` ? 'page' : undefined}>Home</a>
           <a class="hover:underline hover:text-emerald-700 transition-colors" href={`/${lang}/about/`} aria-current={paths?.[lang] === `/${lang}/about/` ? 'page' : undefined}>
             {lang === 'it' ? 'Chi sono' : 'About'}
           </a>
           <a class="hover:underline hover:text-emerald-700 transition-colors" href={`/${lang}/cbt/`} aria-current={paths?.[lang] === `/${lang}/cbt/` ? 'page' : undefined}>
             {lang === 'it' ? "Cos'è la CBT" : "What's CBT"}
           </a>
+          <ServicesNavigation lang={lang} currentPath={paths?.[lang]} />
           <a class="hover:underline hover:text-emerald-700 transition-colors" href={`/${lang}/faq/`} aria-current={paths?.[lang] === `/${lang}/faq/` ? 'page' : undefined}>
             FAQ
           </a>
           <a class="hover:underline hover:text-emerald-700 transition-colors" href={`/${lang}/privacy/`} aria-current={paths?.[lang] === `/${lang}/privacy/` ? 'page' : undefined}>
             {lang === 'it' ? 'Privacy' : 'Privacy'}
           </a>
+          <a class="hover:underline hover:text-emerald-700" href={`/${lang}/#contact`}>{lang === 'it' ? 'Contatti' : 'Contact'}</a>
           <slot name="langswitch" />
         </nav>
 
@@ -95,18 +101,21 @@ const structuredData = paths?.it === '/it/' ? practiceStructuredData(Astro.site)
 
       <nav id="mobile-menu" aria-label={navigationLabel} class="hidden md:hidden border-t">
         <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col gap-2">
+          <a class="flex min-h-11 items-center hover:text-emerald-700" href={`/${lang}/`} aria-current={paths?.[lang] === `/${lang}/` ? 'page' : undefined}>Home</a>
           <a class="flex items-center min-h-11 hover:text-emerald-700 transition-colors" href={`/${lang}/about/`} aria-current={paths?.[lang] === `/${lang}/about/` ? 'page' : undefined}>
             {lang === 'it' ? 'Chi sono' : 'About'}
           </a>
           <a class="flex items-center min-h-11 hover:text-emerald-700 transition-colors" href={`/${lang}/cbt/`} aria-current={paths?.[lang] === `/${lang}/cbt/` ? 'page' : undefined}>
             {lang === 'it' ? "Cos'è la CBT" : "What's CBT"}
           </a>
+          <ServicesNavigation lang={lang} currentPath={paths?.[lang]} mobile />
           <a class="flex items-center min-h-11 hover:text-emerald-700 transition-colors" href={`/${lang}/faq/`} aria-current={paths?.[lang] === `/${lang}/faq/` ? 'page' : undefined}>
             FAQ
           </a>
           <a class="flex items-center min-h-11 hover:text-emerald-700 transition-colors" href={`/${lang}/privacy/`} aria-current={paths?.[lang] === `/${lang}/privacy/` ? 'page' : undefined}>
             {lang === 'it' ? 'Privacy' : 'Privacy'}
           </a>
+          <a class="flex min-h-11 items-center hover:text-emerald-700" href={`/${lang}/#contact`}>{lang === 'it' ? 'Contatti' : 'Contact'}</a>
           <slot name="langswitch-mobile" />
         </div>
       </nav>
@@ -147,11 +156,22 @@ const structuredData = paths?.it === '/it/' ? practiceStructuredData(Astro.site)
       });
 
       document.querySelector('header')?.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
+        if (event.key !== 'Escape') return;
+
+        const disclosure = (event.target as HTMLElement)?.closest<HTMLDetailsElement>('details[open]');
+        if (disclosure) {
+          disclosure.open = false;
+          disclosure.querySelector('summary')?.focus();
+          return;
+        }
+
+        if (menuButton?.getAttribute('aria-expanded') === 'true') {
           setMenuOpen(false);
           menuButton.focus();
         }
       });
+
+      mobileMenu?.querySelector('a[href$="#contact"]')?.addEventListener('click', () => setMenuOpen(false));
 
       const desktop = matchMedia('(min-width: 768px)');
       desktop.addEventListener('change', () => setMenuOpen(false));

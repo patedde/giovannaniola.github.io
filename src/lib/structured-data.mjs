@@ -42,3 +42,29 @@ export function practiceStructuredData(site) {
     ],
   };
 }
+
+export function serviceStructuredData(site, { lang, url, name, description, homeLabel, serviceLabel }) {
+  const home = new URL(`/${lang}/`, site).href;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${url}#service`,
+        url,
+        name,
+        description,
+        provider: { '@id': new URL('/it/#practice', site).href },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumbs`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: homeLabel, item: home },
+          { '@type': 'ListItem', position: 2, name: serviceLabel, item: url },
+        ],
+      },
+    ],
+  };
+}
