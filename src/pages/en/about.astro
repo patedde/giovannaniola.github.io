@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LanguageSwitch from '../../components/LanguageSwitch.astro';
 import { professionalRegistration } from '../../lib/professional-registration.mjs';
+import { practicePaths } from '../../lib/localized-pages.mjs';
 const lang = 'en';
 ---
 
@@ -31,6 +32,10 @@ const lang = 'en';
           I support adults experiencing anxiety, stress, emotional difficulties, personal blocks, or complex moments in their lives.          
           My goal is to create a safe, welcoming, and non-judgmental space where you feel heard and supported towards greater well-being.
         </p>
+        <p class="text-slate-700 leading-relaxed mt-4">
+          I’m accredited by the British Association for Behavioural and Cognitive Psychotherapies (BABCP). I have additional training in Schema Therapy and clinical experience supporting adults with ADHD and autistic adults. I offer psychotherapy in English and Italian, in Nulvi and online.
+        </p>
+        <a href={practicePaths[lang]} class="inline-flex min-h-11 items-center font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-800">Read about in-person therapy at the Nulvi practice</a>
       </div>
     </section>
 
@@ -73,7 +78,7 @@ const lang = 'en';
         </ul>
 
         <p>
-          Working in England gave me an international perspective and a deep sensitivity towards cultural differences, which I bring to my therapeutic practice today.
+          I lived and worked in the UK for many years before returning to Sardinia. That experience has shaped how I listen to questions of language, identity and belonging when working with adults who have made a life in Italy.
         </p>
       </div>
     </section>

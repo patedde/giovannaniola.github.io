@@ -1,5 +1,5 @@
 ---
-import { servicePath, services } from '../lib/localized-pages.mjs';
+import { practicePaths, servicePath, services } from '../lib/localized-pages.mjs';
 import ContactForm from './ContactForm.astro';
 
 type Entry = [heading: string, text: string];
@@ -17,7 +17,7 @@ interface Props {
       complement: string;
     };
     about: LinkedSection;
-    options: { heading: string; entries: ServiceEntry[]; note: string };
+    options: { heading: string; inPerson: Entry; practiceLink: string; online: Entry; note: string };
     journey: { heading: string; steps: Entry[]; note: string };
     faq: { heading: string; entries: Entry[]; link: string };
     contact: { heading: string; paragraphs: string[]; formHeading: string; warning: string };
@@ -105,12 +105,15 @@ const link = 'inline-flex min-h-11 items-center font-medium text-emerald-700 und
   <div class={section}>
     <h2 class={headingClass}>{options.heading}</h2>
     <div class="grid gap-6 md:grid-cols-2 md:gap-10">
-      {options.entries.map(([heading, text, service]) => (
-        <div>
-          <h3 class="mb-2 font-serif text-xl">{service ? <a href={servicePath(lang, service)} class={link}>{heading}</a> : heading}</h3>
-          <p class={paragraph}>{text}</p>
-        </div>
-      ))}
+      <div>
+        <h3 class="mb-2 font-serif text-xl">{options.inPerson[0]}</h3>
+        <p class={paragraph}>{options.inPerson[1]}</p>
+        <a href={practicePaths[lang]} class={link}>{options.practiceLink}</a>
+      </div>
+      <div>
+        <h3 class="mb-2 font-serif text-xl"><a href={servicePath(lang, 'online')} class={link}>{options.online[0]}</a></h3>
+        <p class={paragraph}>{options.online[1]}</p>
+      </div>
     </div>
     <p class:list={[paragraph, 'mt-6 max-w-3xl font-medium']}>{options.note}</p>
   </div>

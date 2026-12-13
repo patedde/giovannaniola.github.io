@@ -129,8 +129,8 @@ export default {
   online: {
     title: 'Online Therapy in English | Giovanna Niola',
     description: 'Individual 50-minute online psychotherapy appointments in English or Italian, including CBT and Schema Therapy. Based in Nulvi, Sardinia.',
-    heading: 'Online therapy in English and Italian',
-    intro: 'If you live in Italy and would prefer to speak English in therapy, or would like appointments in Italian without travelling to Nulvi, we can meet by video. Online psychotherapy offers a way to fit regular appointments around your circumstances when the format suits your needs.',
+    heading: 'Online therapy in English and Italian for adults in Italy',
+    intro: 'If you live in Italy and would prefer to speak English in therapy, you can arrange individual video appointments from wherever you live in the country. I also offer sessions in Italian. We can talk about whether regular video appointments would work for you.',
     sections: [
       {
         heading: 'How online psychotherapy works',

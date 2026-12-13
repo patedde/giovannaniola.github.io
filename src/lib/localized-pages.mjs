@@ -17,6 +17,9 @@ export const services = {
   },
 };
 
+export const practicePaths = { it: '/it/studio/', en: '/en/practice/' };
+export const practiceLabels = { it: 'Lo studio', en: 'The practice' };
+
 const pageSlugs = new Set(['', 'about/', 'cbt/', 'faq/', 'privacy/']);
 
 export function servicePath(lang, service) {
@@ -29,6 +32,7 @@ export function localizedPaths(pathname) {
 
   const [, lang, segment] = match;
   const slug = segment ? segment.replace(/\/?$/, '/') : '';
+  if (practicePaths[lang] === `/${lang}/${slug}`) return practicePaths;
   if (pageSlugs.has(slug)) return { it: `/it/${slug}`, en: `/en/${slug}` };
 
   const service = Object.keys(services).find((key) => servicePath(lang, key) === `/${lang}/${slug}`);

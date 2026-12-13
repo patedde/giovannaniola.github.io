@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LanguageSwitch from '../../components/LanguageSwitch.astro';
 import { professionalRegistration } from '../../lib/professional-registration.mjs';
+import { practicePaths } from '../../lib/localized-pages.mjs';
 const lang = 'it';
 ---
 
@@ -31,6 +32,10 @@ const lang = 'it';
           Mi occupo di supportare adulti che vivono ansia, stress, difficoltà emotive, blocchi personali o momenti complessi della propria vita.          
           Il mio obiettivo è creare uno spazio sicuro, accogliente e senza giudizio, dove sentirti ascoltato e accompagnato verso un maggiore benessere.
         </p>
+        <p class="text-slate-700 leading-relaxed mt-4">
+          Sono accreditata BABCP, ho una formazione in Schema Therapy ed esperienza clinica con adulti con ADHD e persone adulte autistiche. Dopo aver vissuto e lavorato nel Regno Unito per molti anni, sono tornata in Sardegna, dove offro psicoterapia in italiano e in inglese, in presenza e online.
+        </p>
+        <a href={practicePaths[lang]} class="inline-flex min-h-11 items-center font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-800">Scopri lo studio di Nulvi</a>
       </div>
     </section>
 

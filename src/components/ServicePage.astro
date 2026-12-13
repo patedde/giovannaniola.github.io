@@ -29,6 +29,7 @@ const pageStructuredData = serviceStructuredData(Astro.site, {
   description: content.intro,
   homeLabel,
   serviceLabel: label,
+  online: service === 'online',
 });
 
 const width = 'mx-auto max-w-3xl px-4';

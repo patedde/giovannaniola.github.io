@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import { practiceLabels, practicePaths, servicePath, services } from '../lib/localized-pages.mjs';
+import { practice, practiceAddress } from '../lib/practice.mjs';
+import { breadcrumbStructuredData, practiceStructuredData } from '../lib/structured-data.mjs';
+
+interface Props {
+  lang: 'it' | 'en';
+}
+
+const { lang } = Astro.props;
+const it = lang === 'it';
+const home = `/${lang}/`;
+const label = practiceLabels[lang];
+const directions = new URL('https://www.google.com/maps/dir/');
+directions.searchParams.set('api', '1');
+directions.searchParams.set('destination', `${practiceAddress}, ${practice.country}`);
+const title = it
+  ? 'Studio di Psicoterapia a Nulvi (Sassari) | Giovanna Niola'
+  : 'Psychotherapy Practice in Nulvi, Sardinia | Giovanna Niola';
+const description = it
+  ? 'Studio di psicoterapia a Nulvi, in provincia di Sassari. Sedute individuali di CBT e Schema Therapy, in italiano e inglese.'
+  : 'Individual psychotherapy in English and Italian in Nulvi, Sardinia. CBT and Schema Therapy with a BABCP-accredited psychotherapist.';
+const cta = it ? 'Richiedi un colloquio conoscitivo gratuito' : 'Request a free introductory call';
+const pageStructuredData = practiceStructuredData(Astro.site);
+pageStructuredData['@graph'].push(breadcrumbStructuredData(Astro.site, {
+  lang,
+  url: new URL(practicePaths[lang], Astro.site).href,
+  homeLabel: 'Home',
+  pageLabel: label,
+}));
+
+const width = 'mx-auto max-w-3xl px-4';
+const section = `${width} space-y-4 py-8 md:py-10`;
+const heading = 'font-serif text-2xl text-slate-900 md:text-3xl';
+const link = 'inline-flex min-h-11 items-center py-2 font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-800';
+---
+
+<BaseLayout lang={lang} title={title} description={description} pageStructuredData={pageStructuredData}>
+  <LanguageSwitch slot="langswitch" lang={lang} />
+  <LanguageSwitch slot="langswitch-mobile" lang={lang} />
+  <nav aria-label={it ? 'Percorso di navigazione' : 'Breadcrumb'} class={width}>
+    <ol role="list" class="flex flex-wrap items-center gap-x-2 text-sm text-slate-700">
+      <li><a href={home} class={link}>Home</a></li>
+      <li aria-hidden="true">/</li>
+      <li aria-current="page">{label}</li>
+    </ol>
+  </nav>
+
+  <article class="leading-relaxed text-slate-700">
+    <header class="bg-emerald-50">
+      <div class={section}>
+        <h1 class="font-serif text-3xl text-slate-900 md:text-4xl">{it ? 'Studio di psicoterapia a Nulvi' : 'Psychotherapy practice in Nulvi, Sardinia'}</h1>
+        <p class="text-lg">{it
+          ? 'Sono Giovanna Niola, psicoterapeuta accreditata BABCP. Nel mio studio a Nulvi offro psicoterapia individuale in presenza per adulti, in italiano e in inglese. Integro la terapia cognitivo-comportamentale (CBT) con la Schema Therapy in base alle esigenze della persona.'
+          : 'I’m Giovanna Niola, a BABCP-accredited psychotherapist. I offer individual, in-person therapy for adults in English and Italian. My training includes cognitive behavioural therapy (CBT) and Schema Therapy.'}</p>
+        <a href={`${home}#contact`} class="inline-flex min-h-11 items-center rounded bg-emerald-700 px-5 py-3 font-medium text-white hover:bg-emerald-800">{cta}</a>
+        <p class="text-sm">{it ? 'Una chiamata di 15 minuti per conoscerci e fare domande sul percorso.' : 'A 15-minute call to get to know each other and ask questions about starting therapy.'}</p>
+      </div>
+    </header>
+
+    <section class={section}>
+      <h2 class={heading}>{it ? 'Dove si trova lo studio' : 'Where the practice is based'}</h2>
+      <div class="grid gap-6 md:grid-cols-2 md:items-start">
+        <div class="space-y-4">
+          <p>{it
+            ? `Lo studio si trova a ${practice.town}, in provincia di ${practice.province}, nel nord della Sardegna.`
+            : `The practice is in ${practice.town}, in the province of ${practice.province} in northern Sardinia.`}</p>
+          <div>
+            <p class="font-medium">{practiceAddress}</p>
+            <a href={directions.href} class={link}>{it ? 'Indicazioni su Google Maps' : 'Get directions on Google Maps'}</a>
+          </div>
+          <p>{it
+            ? 'Gli incontri si svolgono su appuntamento. Puoi usare il colloquio conoscitivo per parlare di eventuali esigenze prima di concordare il primo incontro.'
+            : 'Sessions are by appointment. You can use the introductory call to discuss any practical needs before arranging your first visit.'}</p>
+        </div>
+        <figure>
+          <img
+            src="/images/practice-illustration-800.webp"
+            srcset="/images/practice-illustration-400.webp 400w, /images/practice-illustration-800.webp 800w"
+            sizes="(min-width: 768px) 356px, calc(100vw - 32px)"
+            width="800"
+            height="533"
+            loading="lazy"
+            decoding="async"
+            alt=""
+            class="h-auto w-full rounded-lg"
+          />
+          <figcaption class="mt-2 text-sm">{it ? 'Illustrazione generata con IA, a scopo illustrativo.' : 'AI-generated concept illustration.'}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="bg-slate-50">
+      <div class={section}>
+        <h2 class={heading}>{it ? 'Come si svolgono le sedute' : 'What to expect at an appointment'}</h2>
+        <p>{it
+          ? 'Le sedute sono individuali e durano 50 minuti. Nei primi incontri parliamo di ciò che ti porta in terapia, di come le difficoltà si presentano nella vita quotidiana e di cosa vorresti cambiare.'
+          : 'Each individual appointment lasts 50 minutes. In the first sessions we talk about what brings you to therapy, how your difficulties show up in daily life and what you’d like to change.'}</p>
+        <p>{it
+          ? 'Puoi scegliere la lingua in cui ti senti più a tuo agio. Se per te è più pratico incontrarci in video, possiamo valutare se la psicoterapia online è adatta alle tue esigenze.'
+          : 'If you live in Italy and feel more comfortable talking about personal matters in English, you can choose English for your sessions. If travelling to Nulvi is difficult, we can discuss whether meeting online would suit you.'}</p>
+        <a href={`${home}about/`} class={link}>{it ? 'Scopri la mia formazione ed esperienza clinica' : 'Read about my training and clinical experience'}</a>
+      </div>
+    </section>
+
+    <section class={section}>
+      <h2 class={heading}>{it ? 'Percorsi di psicoterapia' : 'Explore therapy services'}</h2>
+      <ul role="list">
+        {Object.keys(services).map((service) => (
+          <li><a href={servicePath(lang, service)} class={link}>{services[service][lang].label}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="bg-slate-50">
+      <div class={section}>
+        <h2 class={heading}>{it ? 'Domande frequenti' : 'Frequently asked questions'}</h2>
+        <h3 class="font-serif text-xl text-slate-900">{it ? 'Posso prenotare una seduta in inglese?' : 'Can I book a session in English?'}</h3>
+        <p>{it ? 'Sì. Puoi indicare nel primo contatto se preferisci svolgere le sedute in inglese o in italiano.' : 'Yes. When you get in touch, you can tell me whether you’d prefer to have your sessions in English or Italian.'}</p>
+        <h3 class="font-serif text-xl text-slate-900">{it ? 'Il colloquio conoscitivo si svolge in studio?' : 'Do I come to the practice for the introductory call?'}</h3>
+        <p>{it ? 'Il primo contatto è una breve chiamata. Se decidiamo di proseguire in presenza, concordiamo il primo appuntamento a Nulvi.' : 'We start with a short call. If we decide to work together in person, we’ll arrange your first appointment in Nulvi.'}</p>
+        <a href={`${home}faq/`} class={link}>{it ? 'Consulta le FAQ su costi e appuntamenti' : 'See the FAQs about fees and appointments'}</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

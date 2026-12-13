@@ -3,7 +3,8 @@ import '../styles/global.css';
 import ServicesNavigation from '../components/ServicesNavigation.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 
-import { languageAlternates, localizedPaths } from '../lib/localized-pages.mjs';
+import { languageAlternates, localizedPaths, practiceLabels, practicePaths } from '../lib/localized-pages.mjs';
+import { practice } from '../lib/practice.mjs';
 import { professionalRegistration } from '../lib/professional-registration.mjs';
 import { practiceStructuredData } from '../lib/structured-data.mjs';
 
@@ -63,7 +64,7 @@ const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStr
     <header class="border-b">
       <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
         <a href={lang === 'it' ? '/it/' : '/en/'} class="font-serif text-xl hover:text-emerald-700 transition-colors">
-          Giovanna Niola
+          {practice.name}
         </a>
         
         <nav aria-label={navigationLabel} class="hidden md:flex items-center gap-3 lg:gap-6">
@@ -78,8 +79,8 @@ const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStr
           <a class="hover:underline hover:text-emerald-700 transition-colors" href={`/${lang}/faq/`} aria-current={paths?.[lang] === `/${lang}/faq/` ? 'page' : undefined}>
             FAQ
           </a>
-          <a class="hover:underline hover:text-emerald-700 transition-colors" href={`/${lang}/privacy/`} aria-current={paths?.[lang] === `/${lang}/privacy/` ? 'page' : undefined}>
-            {lang === 'it' ? 'Privacy' : 'Privacy'}
+          <a class="hover:underline hover:text-emerald-700" href={practicePaths[lang]} aria-current={paths?.[lang] === practicePaths[lang] ? 'page' : undefined}>
+            {practiceLabels[lang]}
           </a>
           <a class="hover:underline hover:text-emerald-700" href={`/${lang}/#contact`}>{lang === 'it' ? 'Contatti' : 'Contact'}</a>
           <slot name="langswitch" />
@@ -109,6 +110,9 @@ const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStr
             {lang === 'it' ? "Cos'è la CBT" : "What's CBT"}
           </a>
           <ServicesNavigation lang={lang} currentPath={paths?.[lang]} mobile />
+          <a class="flex items-center min-h-11 hover:text-emerald-700" href={practicePaths[lang]} aria-current={paths?.[lang] === practicePaths[lang] ? 'page' : undefined}>
+            {practiceLabels[lang]}
+          </a>
           <a class="flex items-center min-h-11 hover:text-emerald-700 transition-colors" href={`/${lang}/faq/`} aria-current={paths?.[lang] === `/${lang}/faq/` ? 'page' : undefined}>
             FAQ
           </a>
@@ -129,9 +133,13 @@ const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStr
 
     <footer class="border-t bg-slate-50">
       <div class="max-w-5xl mx-auto px-4 py-8 text-sm">
-        <p><strong>Giovanna Niola</strong> · {lang === 'it' ? 'Psicoterapeuta cognitivo-comportamentale' : 'Cognitive Behavioural Psychotherapist'}</p>
+        <p><strong>{practice.name}</strong> · {lang === 'it' ? 'Psicoterapeuta cognitivo-comportamentale' : 'Cognitive Behavioural Psychotherapist'}</p>
         <p class="mt-1">{professionalRegistration[lang === 'en' ? 'en' : 'it']}</p>
-        <p lang="it" class="mt-1">Email: <a href="mailto:info@niolaterapia.com" class="underline hover:text-emerald-700">info@niolaterapia.com </a> • Telefono: +39 351 863 5200</p>
+        <p class="mt-1">Email: <a href={`mailto:${practice.email}`} class="underline hover:text-emerald-700">{practice.email}</a> • {lang === 'it' ? 'Telefono' : 'Telephone'}: <a href={`tel:${practice.telephone.replaceAll(' ', '')}`} class="underline hover:text-emerald-700">{practice.telephone}</a></p>
+        <div class="mt-2 flex flex-wrap gap-x-4">
+          <a href={practicePaths[lang]} class="inline-flex min-h-11 items-center underline hover:text-emerald-700">{practiceLabels[lang]}</a>
+          <a href={`/${lang}/privacy/`} class="inline-flex min-h-11 items-center underline hover:text-emerald-700">Privacy</a>
+        </div>
         <p class="mt-1">P.IVA 03035450901</p>
         
         <p class="mt-2 text-slate-600">

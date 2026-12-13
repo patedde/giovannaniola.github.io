@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LanguageSwitch from '../../components/LanguageSwitch.astro';
+import { registrationNumber } from '../../lib/professional-registration.mjs';
 const lang = 'en';
 ---
 
@@ -17,7 +18,7 @@ const lang = 'en';
       <h2 class="font-serif text-2xl mb-4">1. Data Controller</h2>
       <p>
         The Data Controller for personal data is <strong>Giovanna Niola</strong>, 
-        Cognitive Behavioural Psychotherapist, registered with the Order of Psychologists of Sardinia (1/SPS).
+        Cognitive Behavioural Psychotherapist, registered with the Order of Psychologists of Sardinia ({registrationNumber}).
       </p>
       <p>
         Email: <a href="mailto:info@niolaterapia.com" class="underline">info@niolaterapia.com</a>
