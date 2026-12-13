@@ -3,6 +3,7 @@ import '../styles/global.css';
 import CookieConsent from '../components/CookieConsent.astro';
 
 import { languageAlternates, localizedPaths } from '../lib/localized-pages.mjs';
+import { professionalRegistration } from '../lib/professional-registration.mjs';
 import { practiceStructuredData } from '../lib/structured-data.mjs';
 
 const {
@@ -119,7 +120,8 @@ const structuredData = paths?.it === '/it/' ? practiceStructuredData(Astro.site)
 
     <footer class="border-t bg-slate-50">
       <div class="max-w-5xl mx-auto px-4 py-8 text-sm">
-        <p lang="it"><strong>Giovanna Niola</strong> - Psicoterapeuta cognitivo-comportamentale • Iscrizione: A/4497, Albo degli Psicologi Sardegna</p>
+        <p><strong>Giovanna Niola</strong> · {lang === 'it' ? 'Psicoterapeuta cognitivo-comportamentale' : 'Cognitive Behavioural Psychotherapist'}</p>
+        <p class="mt-1">{professionalRegistration[lang === 'en' ? 'en' : 'it']}</p>
         <p lang="it" class="mt-1">Email: <a href="mailto:info@niolaterapia.com" class="underline hover:text-emerald-700">info@niolaterapia.com </a> • Telefono: +39 351 863 5200</p>
         <p class="mt-1">P.IVA 03035450901</p>
         

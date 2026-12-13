@@ -1,49 +1,115 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LanguageSwitch from '../../components/LanguageSwitch.astro';
-import ContactForm from '../../components/ContactForm.astro';
+import Homepage from '../../components/Homepage.astro';
+import { professionalRegistration } from '../../lib/professional-registration.mjs';
 const lang = 'it';
+
+const content = {
+  hero: {
+    heading: "Psicoterapia cognitivo-comportamentale a Nulvi e online",
+    paragraphs: [
+      "Uno spazio per comprendere le tue difficoltà, ritrovare il tuo equilibrio e costruire un cambiamento significativo.",
+      "Sono Giovanna Niola, psicoterapeuta cognitivo-comportamentale con formazione in Schema Therapy e oltre dieci anni di esperienza nell'ambito della salute mentale.",
+      "Offro percorsi di psicoterapia individuale per adulti, in presenza a Nulvi (Sassari) e online, in italiano e in inglese."
+    ],
+    cta: "Richiedi un colloquio conoscitivo gratuito",
+    note: "15 minuti per conoscerci, ricevere informazioni e capire se il mio approccio può rispondere alle tue esigenze."
+  },
+  credentials: [
+    professionalRegistration[lang],
+    "Accreditamento BABCP",
+    "Esperienza clinica nel NHS",
+    "Psicoterapia in italiano e inglese"
+  ],
+  expertise: {
+    heading: "Come posso aiutarti",
+    intro: "Ci sono momenti nella vita in cui affrontare le difficoltà da soli può diventare faticoso. La psicoterapia offre uno spazio in cui esplorare ciò che stai vivendo, comprendere meglio te stesso e sviluppare nuove strategie per affrontare le difficoltà.",
+    entries: [
+      ["Ansia e stress", "Preoccupazioni persistenti, attacchi di panico, ansia sociale, fobie e difficoltà nella gestione dello stress."],
+      ["Depressione e umore", "Tristezza, perdita di interesse, scarsa motivazione e difficoltà nel ritrovare un senso di equilibrio nella quotidianità."],
+      ["ADHD e neurodivergenza", "Supporto psicoterapeutico per adulti con ADHD o autismo, con particolare attenzione alla regolazione emotiva, alle difficoltà organizzative, all'autostima e all'adattamento dopo una diagnosi."],
+      ["Autostima e relazioni", "Autocritica, senso di inadeguatezza, difficoltà interpersonali e schemi relazionali che tendono a ripetersi nel tempo."],
+      ["Disturbo ossessivo-compulsivo", "Pensieri intrusivi, rituali, compulsioni e difficoltà nel tollerare l'incertezza."],
+      ["Cambiamenti e difficoltà della vita", "Periodi di transizione, difficoltà lavorative, convivenza con condizioni croniche di salute ed esperienze emotivamente complesse."]
+    ]
+  },
+  approach: {
+    heading: "Il mio approccio",
+    paragraphs: [
+      "Credo che ogni persona abbia una storia unica e che la psicoterapia debba adattarsi alle sue esigenze, non il contrario.",
+      "Il mio approccio è accogliente, collaborativo e basato su evidenze scientifiche. Integro la terapia cognitivo-comportamentale (CBT) con la Schema Therapy, adattando il percorso terapeutico alle difficoltà, alla storia personale e agli obiettivi di ciascuna persona."
+    ],
+    methods: [
+      {
+        heading: "Terapia cognitivo-comportamentale (CBT)",
+        paragraphs: ["La CBT aiuta a comprendere il legame tra pensieri, emozioni e comportamenti, sviluppando strategie concrete per affrontare le difficoltà emotive e promuovere il cambiamento."],
+      },
+      {
+        heading: "Schema Therapy",
+        paragraphs: [
+          "La Schema Therapy è un approccio integrato che permette di esplorare come le esperienze del passato possano influenzare il modo in cui ci percepiamo, viviamo le emozioni e ci relazioniamo con gli altri.",
+          "È particolarmente indicata per lavorare su difficoltà emotive persistenti, autocritica, bassa autostima, bisogni emotivi insoddisfatti e schemi relazionali ricorrenti.",
+        ],
+      },
+    ],
+    complement: "Il mio lavoro si arricchisce inoltre di elementi di Acceptance and Commitment Therapy (ACT) e Compassion Focused Therapy (CFT).",
+    link: "Scopri come funziona la terapia cognitivo-comportamentale"
+  },
+  about: {
+    heading: "Mi presento",
+    paragraphs: [
+      "Sono Giovanna Niola, originaria della Sardegna. Ho vissuto e lavorato per molti anni nel Regno Unito, dove mi sono specializzata in psicoterapia cognitivo-comportamentale e ho maturato esperienza clinica nel servizio sanitario nazionale britannico (NHS).",
+      "Sono accreditata presso la British Association for Behavioural and Cognitive Psychotherapies (BABCP) e ho un particolare interesse per l'ADHD e la neurodivergenza in età adulta.",
+      "La mia esperienza internazionale ha contribuito a sviluppare una particolare sensibilità verso le differenze individuali, culturali e i diversi modi di vivere e interpretare il mondo."
+    ],
+    link: "Scopri di più su di me e sulla mia formazione"
+  },
+  options: {
+    heading: "Come possiamo lavorare insieme",
+    entries: [
+      ["Psicoterapia in presenza", "Ti accolgo nel mio studio a Nulvi, in provincia di Sassari, in uno spazio riservato e dedicato al tuo percorso terapeutico."],
+      ["Psicoterapia online", "Puoi intraprendere un percorso di psicoterapia anche a distanza, da qualsiasi parte d'Italia, attraverso incontri in videochiamata."]
+    ],
+    note: "Le sedute individuali durano 50 minuti e possono svolgersi in italiano o in inglese."
+  },
+  journey: {
+    heading: "Come iniziare",
+    steps: [
+      ["Contattami", "Compila il modulo di contatto indicando le tue preferenze e come posso ricontattarti."],
+      ["Colloquio conoscitivo gratuito", "Concordiamo una breve chiamata di 15 minuti per conoscerci, chiarire eventuali dubbi e valutare se il mio approccio può essere adatto alle tue esigenze."],
+      ["Iniziamo il percorso", "Se decideremo di lavorare insieme, concorderemo il primo incontro e definiremo progressivamente gli obiettivi del tuo percorso terapeutico."]
+    ],
+    note: "Non è necessario avere già le idee chiare su ciò che desideri affrontare."
+  },
+  faq: {
+    heading: "Hai qualche domanda?",
+    entries: [
+      ["Quanto dura una seduta?", "Le sedute individuali hanno una durata di 50 minuti."],
+      ["Il colloquio conoscitivo è gratuito?", "Sì. È una breve chiamata di 15 minuti, senza impegno, pensata per conoscerci e ricevere informazioni. Non costituisce una seduta di psicoterapia."],
+      ["Posso svolgere le sedute online?", "Sì, offro percorsi di psicoterapia sia online sia in presenza presso il mio studio a Nulvi."]
+    ],
+    link: "Scopri tutte le domande frequenti, comprese le informazioni sui costi delle sedute."
+  },
+  contact: {
+    heading: "Facciamo un primo passo",
+    paragraphs: [
+      "Se stai pensando di iniziare un percorso di psicoterapia o desideri ricevere maggiori informazioni, puoi contattarmi attraverso il modulo qui sotto.",
+      "Possiamo concordare un breve colloquio conoscitivo gratuito, senza impegno."
+    ],
+    formHeading: "Richiedi un colloquio conoscitivo",
+    warning: "Per tutelare la tua riservatezza, ti invito a non inserire informazioni cliniche, diagnosi o altri dati sanitari nel modulo di contatto."
+  }
+} satisfies import('astro').ComponentProps<typeof Homepage>['content'];
 ---
 
-<BaseLayout 
-  lang={lang} 
-  title="Giovanna Niola - Psicoterapeuta CBT" 
-  description="Psicoterapia cognitivo-comportamentale a distanza o in presenza."
+<BaseLayout
+  lang={lang}
+  title="Psicoterapeuta a Nulvi (Sassari) e Online | Giovanna Niola"
+  description="Psicoterapeuta a Nulvi (Sassari) e online. CBT e Schema Therapy per ansia, ADHD, autostima e difficoltà emotive. Colloquio conoscitivo gratuito."
 >
   <Fragment slot="langswitch"><LanguageSwitch lang={lang} /></Fragment>
   <Fragment slot="langswitch-mobile"><LanguageSwitch lang={lang} /></Fragment>
-   
-  <section class="max-w-5xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-8 items-center">
-    <img
-      src="/images/hero-768.webp"
-      srcset="/images/hero-480.webp 480w, /images/hero-768.webp 768w, /images/hero-1024.webp 1024w"
-      sizes="(min-width: 1024px) 480px, (min-width: 768px) calc(50vw - 32px), calc(100vw - 32px)"
-      alt="Giovanna Niola"
-      width="768"
-      height="1152"
-      class="rounded-2xl object-cover object-top w-full h-96 md:h-[550px] shadow-lg"
-      fetchpriority="high"
-    />
-    <div>
-      <h1 class="font-serif text-3xl md:text-4xl mb-4">Ciao</h1>
-      <p class="text-lg text-slate-700 leading-relaxed">
-        Sono <strong>Giovanna Niola</strong>, psicoterapeuta cognitivo-comportamentale con oltre sette anni di esperienza clinica maturata nel Regno Unito all’interno del sistema NHS e in contesti privati. Nel mio lavoro supporto adulti e giovani adulti che vivono ansia, stress, difficoltà emotive, relazionali o momenti di blocco personale.
 
-      </p>
-      <p class="text-lg text-slate-700 leading-relaxed mt-4">
-        Mi sono formata in diverse prestigiose università londinesi — Birkbeck College, University of Surrey e Royal Holloway University of London — e ho lavorato per anni nei servizi IAPT del Sistema Sanitario Pubblico (NHS), svolgendo ruoli di crescente responsabilità fino a quello di Senior CBT Therapist.
-      </p>
-      <p class="text-lg text-slate-700 leading-relaxed mt-4">
-        Offro percorsi individuali online o in presenza nel mio studio a Nulvi (SS). Creo uno spazio sicuro, accogliente e senza giudizio, dove lavorare insieme su ciò che stai vivendo e trovare strumenti per stare meglio.
-      </p>
-
-    </div>
-  </section>
-
-  <section class="max-w-5xl mx-auto px-4 py-12 border-t">
-    <h2 class="font-serif text-2xl md:text-3xl mb-8 text-center">Contattami</h2>
-    <div class="flex justify-center">
-      <ContactForm lang={lang} />
-    </div>
-  </section>
+  <Homepage lang={lang} content={content} />
 </BaseLayout>

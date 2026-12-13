@@ -1,53 +1,57 @@
 ---
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mrbwpqka';
-const { lang = 'it' } = Astro.props;
+const { lang = 'it', warning } = Astro.props;
 
-// Define the reasons for contact with translations
-const contactReasons = [
-  { value: 'Requesting info', label_en: 'Requesting info', label_it: 'Richiesta informazioni' },
-  { value: 'Anxiety', label_en: 'Anxiety', label_it: 'Ansia' },
-  { value: 'Low mood or depression', label_en: 'Low mood or depression', label_it: 'Umore basso o depressione' },
-  { value: 'Sleep difficulties', label_en: 'Sleep difficulties', label_it: 'Disturbi del sonno' },
-  { value: 'Trauma', label_en: 'Trauma', label_it: 'Trauma' },
-  { value: 'Health Anxiety', label_en: 'Health Anxiety', label_it: 'Ansia della salute' },
-  { value: 'Obsessive thoughts / compulsive behaviours', label_en: 'Obsessive thoughts / compulsive behaviours', label_it: 'Pensieri ossessivi / comportamenti compulsivi' },
-  { value: 'ADHD', label_en: 'ADHD', label_it: 'ADHD' },
-  { value: 'Autism', label_en: 'Autism', label_it: 'Autismo' },
-  { value: 'Low self-esteem', label_en: 'Low self-esteem', label_it: 'Bassa autostima' },
-  { value: 'Something else', label_en: 'Something else', label_it: 'Altro' },
+const isItalian = lang === 'it';
+const status = isItalian
+  ? { sending: 'Invio in corso…', success: 'La richiesta è stata inviata.', error: 'Non è stato possibile confermare l’invio. Riprova tra poco.' }
+  : { sending: 'Sending…', success: 'Your request has been sent.', error: 'We could not confirm submission. Please try again in a moment.' };
+const formats = [
+  { value: 'in-person', it: 'In presenza a Nulvi', en: 'In person in Nulvi' },
+  { value: 'online', it: 'Online', en: 'Online' },
+  { value: 'undecided', it: 'Non ho ancora deciso', en: 'Not sure yet' },
 ];
 ---
 
-<form action={FORMSPREE_ENDPOINT} method="POST" class="space-y-4 max-w-xl">
+<form
+  action={FORMSPREE_ENDPOINT}
+  method="POST"
+  class="w-full max-w-xl space-y-4"
+  aria-labelledby="contact-form-heading"
+  data-contact-form
+  data-sending={status.sending}
+  data-success={status.success}
+  data-error={status.error}
+>
   <input type="hidden" name="_subject" value="Nuovo messaggio dal sito (Giovanna Niola)" />
   <input type="text" name="_gotcha" hidden autocomplete="off" />
 
   <p class="text-sm text-slate-700">
     {lang === 'it' ? 'I campi contrassegnati con * sono obbligatori.' : 'Fields marked with * are required.'}
   </p>
-  
+
   <div>
     <label for="name" class="block text-sm font-medium mb-1">
       {lang === 'it' ? 'Nome' : 'Name'} <span aria-hidden="true" class="text-red-700">*</span>
     </label>
-    <input 
-      required 
-      type="text" 
+    <input
+      required
+      type="text"
       id="name"
       name="name"
       autocomplete="name"
       class="w-full min-h-11 border border-slate-500 rounded px-3 py-2 focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700"
     />
   </div>
-  
+
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div>
       <label for="email" class="block text-sm font-medium mb-1">
         Email <span aria-hidden="true" class="text-red-700">*</span>
       </label>
-      <input 
-        required 
-        type="email" 
+      <input
+        required
+        type="email"
         id="email"
         name="email"
         autocomplete="email"
@@ -57,10 +61,10 @@ const contactReasons = [
 
     <div>
       <label for="phone" class="block text-sm font-medium mb-1">
-        {lang === 'it' ? 'Telefono' : 'Phone Number'}
+        {lang === 'it' ? 'Telefono (facoltativo)' : 'Telephone (optional)'}
       </label>
-      <input 
-        type="tel" 
+      <input
+        type="tel"
         id="phone"
         name="phone"
         autocomplete="tel"
@@ -70,61 +74,100 @@ const contactReasons = [
   </div>
 
   <div>
-    <label for="reason" class="block text-sm font-medium mb-1">
-      {lang === 'it' ? 'Motivo del contatto' : 'Reason for contact'} <span aria-hidden="true" class="text-red-700">*</span>
+    <label for="therapy-format" class="block text-sm font-medium mb-1">
+      {isItalian ? 'Modalità di terapia preferita (facoltativa)' : 'Preferred therapy format (optional)'}
     </label>
-    <select 
-      required
-      id="reason"
-      name="reason"
+    <select
+      id="therapy-format"
+      name="therapy_format"
       class="w-full min-h-11 border border-slate-500 rounded px-3 py-2 focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700 bg-white"
     >
-      <option value="" disabled selected>
-        {lang === 'it' ? 'Seleziona un\'opzione...' : 'Select an option...'}
-      </option>
-      {contactReasons.map((reason) => (
-        <option value={reason.value}>
-          {lang === 'it' ? reason.label_it : reason.label_en}
-        </option>
+      <option value="">{isItalian ? "Seleziona un'opzione" : 'Select an option'}</option>
+      {formats.map((format) => (
+        <option value={format.value}>{isItalian ? format.it : format.en}</option>
       ))}
     </select>
   </div>
-  
+
   <div>
     <label for="message" class="block text-sm font-medium mb-1">
-      {lang === 'it' ? 'Messaggio' : 'Message'} <span aria-hidden="true" class="text-red-700">*</span>
+      {isItalian ? 'Messaggio (facoltativo)' : 'Message (optional)'}
     </label>
-    <textarea 
-      required 
+    <p id="message-guidance" class="mb-2 text-sm text-slate-700">
+      {warning}
+    </p>
+    <textarea
       id="message"
-      name="message" 
-      rows="5" 
+      name="message"
+      aria-describedby="message-guidance"
+      rows="5"
       class="w-full min-h-11 border border-slate-500 rounded px-3 py-2 focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700"
     ></textarea>
   </div>
-  
+
   <div class="flex items-start gap-2">
-    <input 
-      required 
-      id="consent" 
-      type="checkbox" 
-      name="consent" 
+    <input
+      required
+      id="privacy-acknowledgement"
+      type="checkbox"
+      name="privacy_acknowledgement"
+      value="yes"
       class="mt-0.5 size-6 shrink-0 accent-emerald-700"
     />
-    <label for="consent" class="text-sm">
+    <label for="privacy-acknowledgement" class="text-sm">
       {lang === 'it'
-        ? 'Acconsento al trattamento dei dati personali per essere ricontattato/a. Ho letto la '
-        : 'I consent to the processing of my personal data to be contacted back. I have read the '}
+        ? 'Ho letto l’'
+        : 'I have read the '}
       <a class="underline hover:text-emerald-700" href={lang === 'it' ? '/it/privacy/' : '/en/privacy/'}>
-        {lang === 'it' ? 'Informativa Privacy' : 'Privacy Policy'}
+        {lang === 'it' ? 'informativa privacy' : 'Privacy Policy'}
       </a>. <span aria-hidden="true" class="text-red-700">*</span>
     </label>
   </div>
-  
-  <button 
-    type="submit" 
-    class="min-h-11 px-6 py-2 rounded bg-emerald-700 text-white hover:bg-emerald-800 transition-colors focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2"
+
+  <button
+    type="submit"
+    class="min-h-11 px-6 py-2 rounded bg-emerald-700 text-white hover:bg-emerald-800 aria-disabled:bg-emerald-800 aria-disabled:cursor-wait focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2"
   >
     {lang === 'it' ? 'Invia' : 'Send'}
   </button>
+  <p data-contact-status role="status" class="text-sm text-slate-700"></p>
 </form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const status = form?.querySelector<HTMLElement>('[data-contact-status]');
+
+  if (form && button && status) {
+    let sending = false;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (sending) return;
+
+      sending = true;
+      button.setAttribute('aria-disabled', 'true');
+      status.textContent = form.dataset.sending ?? '';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+
+        if (!response.ok) {
+          status.textContent = form.dataset.error ?? '';
+          return;
+        }
+
+        form.reset();
+        status.textContent = form.dataset.success ?? '';
+      } catch {
+        status.textContent = form.dataset.error ?? '';
+      } finally {
+        sending = false;
+        button.removeAttribute('aria-disabled');
+      }
+    });
+  }
+</script>

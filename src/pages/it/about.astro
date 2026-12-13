@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LanguageSwitch from '../../components/LanguageSwitch.astro';
+import { professionalRegistration } from '../../lib/professional-registration.mjs';
 const lang = 'it';
 ---
 
@@ -23,7 +24,7 @@ const lang = 'it';
       <h1 class="font-serif text-3xl md:text-4xl mb-6">Chi sono</h1>
       <div class="prose prose-lg max-w-none">
         <p class="text-slate-700 leading-relaxed">
-          Mi chiamo Giovanna Niola e sono una psicoterapeuta cognitivo-comportamentale iscritta all'Albo degli Psicologi della Sardegna (A/4497).
+          Mi chiamo Giovanna Niola e sono una psicoterapeuta cognitivo-comportamentale. {professionalRegistration[lang]}
         </p>
         <p class="text-slate-700 leading-relaxed mt-4">
           Con oltre sette anni di esperienza clinica maturata nel Servizio Sanitario Nazionale inglese (NHS), in contesti ospedalieri e nel settore privato.

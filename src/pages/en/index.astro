@@ -1,48 +1,115 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LanguageSwitch from '../../components/LanguageSwitch.astro';
-import ContactForm from '../../components/ContactForm.astro';
+import Homepage from '../../components/Homepage.astro';
+import { professionalRegistration } from '../../lib/professional-registration.mjs';
 const lang = 'en';
+
+const content = {
+  hero: {
+    heading: "Cognitive behavioural therapy in Sardinia and online",
+    paragraphs: [
+      "A space to better understand yourself, navigate life's challenges and work towards meaningful change.",
+      "I'm Giovanna Niola, a BABCP-accredited CBT therapist with additional training in Schema Therapy and over ten years of experience in mental health.",
+      "I offer individual therapy for adults, both in person in Nulvi, Sardinia, and online, in English and Italian."
+    ],
+    cta: "Request a free introductory call",
+    note: "A 15-minute conversation to get to know each other, ask questions and explore whether my approach might be right for you."
+  },
+  credentials: [
+    professionalRegistration[lang],
+    "BABCP accredited",
+    "NHS clinical experience",
+    "Therapy in English and Italian"
+  ],
+  expertise: {
+    heading: "How I can help",
+    intro: "There are times in life when managing difficulties on your own can feel overwhelming. Therapy offers a space to explore your experiences, better understand yourself and develop new ways of responding to life's challenges.",
+    entries: [
+      ["Anxiety and stress", "Persistent worries, panic attacks, social anxiety, phobias and difficulties managing stress."],
+      ["Depression and low mood", "Low mood, loss of interest, reduced motivation and difficulties finding balance in everyday life."],
+      ["ADHD and neurodivergence", "Neurodiversity-informed therapy for adults with ADHD or autism, including support with emotional regulation, executive functioning, self-esteem and post-diagnostic adjustment."],
+      ["Self-esteem and relationships", "Self-criticism, feelings of inadequacy, interpersonal difficulties and recurring relationship patterns."],
+      ["Obsessive-compulsive disorder (OCD)", "Intrusive thoughts, compulsions, rituals and difficulties tolerating uncertainty."],
+      ["Life transitions and emotional difficulties", "Periods of change, work-related difficulties, living with long-term health conditions and emotionally challenging experiences."]
+    ]
+  },
+  approach: {
+    heading: "My approach",
+    paragraphs: [
+      "I believe that every person has a unique story and that therapy should be adapted to your individual needs.",
+      "My approach is warm, curious, collaborative and evidence-based. I integrate cognitive behavioural therapy (CBT) with Schema Therapy, tailoring our work to your difficulties, personal experiences and therapy goals."
+    ],
+    methods: [
+      {
+        heading: "Cognitive behavioural therapy (CBT)",
+        paragraphs: ["CBT helps you understand the relationship between your thoughts, emotions and behaviours, developing practical strategies to manage emotional difficulties and work towards meaningful change."],
+      },
+      {
+        heading: "Schema Therapy",
+        paragraphs: [
+          "Schema Therapy is an integrative therapeutic approach that explores how earlier life experiences can influence the way we see ourselves, experience emotions and relate to others.",
+          "It can be particularly helpful when working with longstanding emotional difficulties, self-criticism, low self-esteem, unmet emotional needs and recurring relationship patterns.",
+        ],
+      },
+    ],
+    complement: "I also draw on Acceptance and Commitment Therapy (ACT) and Compassion Focused Therapy (CFT) to complement our work.",
+    link: "Learn more about cognitive behavioural therapy"
+  },
+  about: {
+    heading: "A little about me",
+    paragraphs: [
+      "I'm originally from Sardinia and spent many years living and working in the UK, where I specialised in cognitive behavioural therapy and gained clinical experience within the NHS.",
+      "I'm accredited by the British Association for Behavioural and Cognitive Psychotherapies (BABCP) and have a particular interest in adult ADHD and neurodivergence.",
+      "My international experience has shaped my appreciation of how culture, identity, belonging and individual differences can influence our emotional wellbeing."
+    ],
+    link: "Find out more about me and my qualifications"
+  },
+  options: {
+    heading: "Ways to work with me",
+    entries: [
+      ["In-person therapy", "I offer face-to-face appointments at my private practice in Nulvi, in the province of Sassari, Sardinia."],
+      ["Online therapy", "Online appointments offer a flexible way to access therapy in English or Italian from the comfort of your own space."]
+    ],
+    note: "Individual therapy sessions last 50 minutes. Online appointments are subject to availability and applicable professional requirements in your country of residence."
+  },
+  journey: {
+    heading: "Getting started",
+    steps: [
+      ["Get in touch", "Complete the contact form and let me know how best to contact you."],
+      ["Free introductory call", "We'll arrange a brief 15-minute call to get to know each other, discuss any questions you may have and explore whether my approach could be a good fit."],
+      ["Begin therapy", "If we decide to work together, we'll arrange your first appointment and begin developing a shared understanding of your difficulties and therapy goals."]
+    ],
+    note: "You don't need to have everything figured out before reaching out."
+  },
+  faq: {
+    heading: "Frequently asked questions",
+    entries: [
+      ["How long is a therapy session?", "Individual therapy sessions last 50 minutes."],
+      ["Is the introductory call free?", "Yes. It is a free, no-obligation 15-minute conversation to get to know each other and ask questions. It is not a therapy session."],
+      ["Can I access therapy online?", "Yes. I offer both online appointments and in-person appointments at my practice in Nulvi, Sardinia."]
+    ],
+    link: "View all frequently asked questions, including information about session fees."
+  },
+  contact: {
+    heading: "Take the first step",
+    paragraphs: [
+      "If you're considering therapy or would like to find out more about how I work, you're welcome to get in touch using the contact form below.",
+      "We can arrange a free, no-obligation introductory call."
+    ],
+    formHeading: "Request an introductory call",
+    warning: "To protect your privacy, please avoid including clinical information, diagnoses or other sensitive health information in the contact form."
+  }
+} satisfies import('astro').ComponentProps<typeof Homepage>['content'];
 ---
 
-<BaseLayout 
-  lang={lang} 
-  title="Giovanna Niola - CBT Psychotherapist" 
-  description="Cognitive Behavioural Psychotherapy online or in person."
+<BaseLayout
+  lang={lang}
+  title="CBT Therapist in Sardinia & Online | Giovanna Niola"
+  description="BABCP-accredited CBT therapist in Sardinia. CBT and Schema Therapy in English and Italian for anxiety, ADHD and emotional difficulties."
 >
   <Fragment slot="langswitch"><LanguageSwitch lang={lang} /></Fragment>
   <Fragment slot="langswitch-mobile"><LanguageSwitch lang={lang} /></Fragment>
-    
-  <section class="max-w-5xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-8 items-center">
-    <img
-      src="/images/hero-768.webp"
-      srcset="/images/hero-480.webp 480w, /images/hero-768.webp 768w, /images/hero-1024.webp 1024w"
-      sizes="(min-width: 1024px) 480px, (min-width: 768px) calc(50vw - 32px), calc(100vw - 32px)"
-      alt="Giovanna Niola"
-      width="768"
-      height="1152"
-      class="rounded-2xl object-cover object-top w-full h-96 md:h-[550px] shadow-lg"
-      fetchpriority="high"
-    />
-    <div>
-      <h1 class="font-serif text-3xl md:text-4xl mb-4">Hello</h1>
-      <p class="text-lg text-slate-700 leading-relaxed">
-        I am <strong>Giovanna Niola</strong>, a Cognitive Behavioural Psychotherapist with over seven years of clinical experience gained in the UK within the NHS and private settings. In my work, I support adults and young adults experiencing anxiety, stress, emotional difficulties, relationship issues, or periods of feeling stuck.
-      </p>
-      <p class="text-lg text-slate-700 leading-relaxed mt-4">
-        I trained at prestigious London universities — Birkbeck College, University of Surrey, and Royal Holloway University of London — and worked for years in the NHS IAPT services, holding roles of increasing responsibility up to Senior CBT Therapist.
-      </p>
-      <p class="text-lg text-slate-700 leading-relaxed mt-4">
-        I offer individual sessions online or in person at my practice in Nulvi (SS). I create a safe, welcoming, and non-judgmental space where we can work together on what you are experiencing and find tools to feel better.
-      </p>
 
-    </div>
-  </section>
-
-  <section class="max-w-5xl mx-auto px-4 py-12 border-t">
-    <h2 class="font-serif text-2xl md:text-3xl mb-8 text-center">Contact Me</h2>
-    <div class="flex justify-center">
-      <ContactForm lang={lang} />
-    </div>
-  </section>
+  <Homepage lang={lang} content={content} />
 </BaseLayout>

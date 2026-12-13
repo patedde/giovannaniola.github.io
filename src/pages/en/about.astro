@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LanguageSwitch from '../../components/LanguageSwitch.astro';
+import { professionalRegistration } from '../../lib/professional-registration.mjs';
 const lang = 'en';
 ---
 
@@ -23,7 +24,7 @@ const lang = 'en';
       <h1 class="font-serif text-3xl md:text-4xl mb-6">About Me</h1>
       <div class="prose prose-lg max-w-none">
         <p class="text-slate-700 leading-relaxed">
-          My name is Giovanna Niola and I am a Cognitive Behavioural Psychotherapist registered with the Order of Psychologists of Sardinia (A/4497).
+          My name is Giovanna Niola and I am a Cognitive Behavioural Psychotherapist. {professionalRegistration[lang]}
         </p>
         <p class="text-slate-700 leading-relaxed mt-4">
           I have over seven years of clinical experience gained in the English National Health Service (NHS), in hospital settings, and in the private sector.
