@@ -1,0 +1,184 @@
+---
+import HomeIcon from './HomeIcon.astro';
+import { practicePaths, servicePath } from '../lib/localized-pages.mjs';
+import { professionalRegistration } from '../lib/professional-registration.mjs';
+
+type Method = [heading: string, text: string, link: string];
+interface Props {
+  lang: 'it' | 'en';
+  content: {
+    hero: { heading: string; subtitle: string; intro: string };
+    credentials: { accreditation: string; experience: string; languages: string };
+    approach: { heading: string; intro: string; cbt: Method; schema: Method; complement: string };
+    education: { heading: string; intro: string; entries: [heading: string, text?: string][] };
+    clinical: { heading: string; intro: string; culture: string; practiceLink: string };
+    development: { heading: string; intro: string; summary: string; courses: string[] };
+    contact: { heading: string; text: string; cta: string };
+  };
+}
+
+const { lang, content } = Astro.props;
+const { hero, credentials, approach, education, clinical, development, contact } = content;
+const credentialEntries = [
+  ['registration', professionalRegistration[lang]],
+  ['accreditation', credentials.accreditation],
+  ['experience', credentials.experience],
+  ['languages', credentials.languages],
+] as const;
+const methods = [
+  { entry: approach.cbt, art: 'cbt', href: `/${lang}/cbt/` },
+  { entry: approach.schema, art: 'schema', href: servicePath(lang, 'schema') },
+];
+const section = 'mx-auto max-w-6xl px-4 py-10 sm:px-8 md:py-14';
+const headingClass = 'mb-4 text-balance font-serif text-2xl text-emerald-950 md:text-3xl';
+const paragraph = 'leading-relaxed text-slate-700';
+const link = 'font-semibold text-emerald-800 underline underline-offset-4 hover:text-emerald-950';
+---
+<article>
+  <section class="cream">
+    <div class:list={[section, 'grid items-center gap-8 md:grid-cols-[1fr_1.05fr] md:gap-10 lg:gap-14']}>
+      <div>
+        <h1 class="text-balance font-serif text-[clamp(2.5rem,5vw,4rem)] leading-[1.08] text-emerald-950">{hero.heading}</h1>
+        <p class="mt-4 max-w-lg font-serif text-xl leading-snug text-emerald-900 lg:text-2xl">{hero.subtitle}</p>
+        <p class:list={[paragraph, 'mt-4 max-w-prose']}>{hero.intro}</p>
+      </div>
+      <div class="portrait-frame mx-auto w-full max-w-[540px]">
+        <img
+          src="/images/about-880.webp"
+          srcset="/images/about-480.webp 480w, /images/about-880.webp 880w, /images/about-1600.webp 1600w"
+          sizes="(min-width: 1152px) 516px, (min-width: 768px) 45vw, (min-width: 572px) 524px, calc(100vw - 48px)"
+          alt="Giovanna Niola"
+          width="880" height="584"
+          fetchpriority="high"
+          class="h-auto w-full rounded-[1.25rem]"
+        />
+      </div>
+    </div>
+  </section>
+
+  <div class="sage">
+    <ul class="mx-auto grid max-w-6xl gap-x-7 gap-y-4 px-4 py-5 text-emerald-950 sm:grid-cols-2 sm:px-8 lg:grid-cols-[2.4fr_1fr_1fr_1fr] lg:items-center">
+      {credentialEntries.map(([icon, text]) => (
+        <li class="flex items-center gap-3">
+          <span class="shrink-0 text-emerald-800"><HomeIcon name={icon} /></span>
+          <span class="font-medium">{text}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <section class={section}>
+    <h2 class={headingClass}>{approach.heading}</h2>
+    <p class:list={[paragraph, 'mb-6 max-w-prose']}>{approach.intro}</p>
+    <div class="grid gap-5 md:grid-cols-2">
+      {methods.map(({ entry: [name, text, label], art, href }) => (
+        <div class="cream flex flex-col overflow-hidden rounded-2xl">
+          <img src={`/images/home/${art}.svg`} alt="" width="480" height="192" loading="lazy" class="h-auto w-full" />
+          <div class="flex flex-1 flex-col gap-2 p-5">
+            <h3 class="font-serif text-xl text-emerald-950">{name}</h3>
+            <p class={paragraph}>{text}</p>
+            <a href={href} class:list={[link, 'mt-auto self-start py-2']}>{label}</a>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class:list={[paragraph, 'mt-5 max-w-prose']}>{approach.complement}</p>
+  </section>
+
+  <section class="cream">
+    <div class:list={[section, 'grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-10']}>
+      <div>
+        <h2 class={headingClass}>{education.heading}</h2>
+        <p class:list={[paragraph, 'max-w-prose']}>{education.intro}</p>
+      </div>
+      <ol class="timeline min-w-0">
+        {education.entries.map(([name, text]) => (
+          <li>
+            <h3 class="font-serif text-xl text-emerald-950">{name}</h3>
+            {text && <p class:list={[paragraph, 'mt-1']}>{text}</p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class:list={[section, 'grid gap-4 md:grid-cols-[0.8fr_1.2fr] md:gap-10']}>
+    <div>
+      <span class="icon-tile mb-3"><HomeIcon name="experience" /></span>
+      <h2 class={headingClass}>{clinical.heading}</h2>
+    </div>
+    <div class:list={[paragraph, 'max-w-prose space-y-3']}>
+      <p>{clinical.intro}</p>
+      <p><slot name="clinical-experience" /></p>
+      <p>{clinical.culture}</p>
+      <a href={practicePaths[lang]} class:list={[link, 'inline-block py-2']}>{clinical.practiceLink}</a>
+    </div>
+  </section>
+
+  <section class="cream">
+    <div class:list={[section, 'grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:gap-10']}>
+      <div>
+        <h2 class={headingClass}>{development.heading}</h2>
+        <p class:list={[paragraph, 'max-w-prose']}>{development.intro}</p>
+      </div>
+      <details class="self-start rounded-2xl bg-white px-4 sm:px-5">
+        <summary class="cursor-pointer rounded-sm py-4 font-semibold text-emerald-950">{development.summary}</summary>
+        <ul class:list={[paragraph, 'list-disc space-y-2 pb-5 pl-5']}>
+          {development.courses.map(course => <li>{course}</li>)}
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="sage">
+    <div class:list={[section, 'flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between']}>
+      <div>
+        <h2 class={headingClass}>{contact.heading}</h2>
+        <p class:list={[paragraph, 'max-w-prose']}>{contact.text}</p>
+      </div>
+      <a href={`/${lang}/#contact`} class="inline-flex min-h-11 shrink-0 items-center rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-950">
+        {contact.cta}
+      </a>
+    </div>
+  </section>
+</article>
+
+<style>
+  .cream { background: #f8f4ec; }
+  .sage { background: #e6efe6; }
+  .portrait-frame {
+    padding: 0.5rem;
+    background: #d7e5d7;
+    border-radius: 1.65rem;
+  }
+  .icon-tile {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    background: #e0ebdf;
+    color: #155740;
+  }
+  .timeline li {
+    position: relative;
+    margin-inline-start: 0.375rem;
+    padding: 0 0 1.25rem 1.25rem;
+  }
+  .timeline li:not(:last-child) {
+    border-inline-start: 1px solid #8faa99;
+    padding-inline-start: calc(1.25rem - 1px);
+  }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: -0.375rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid #047857;
+    border-radius: 50%;
+    background: #f8f4ec;
+  }
+</style>

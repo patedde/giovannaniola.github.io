@@ -1,99 +1,80 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CbtPage from '../../components/CbtPage.astro';
 import LanguageSwitch from '../../components/LanguageSwitch.astro';
 const lang = 'en';
----
 
+const content = {
+  hero: {
+    heading: 'What is CBT?',
+    lead: 'Understanding our experiences and finding new ways forward.',
+    intro: 'Cognitive behavioural therapy (CBT) is a practical, collaborative and evidence-based form of psychotherapy. It explores how thoughts, emotions, physical sensations and behaviours affect each other. Together we can make sense of what keeps a difficulty going and try out different ways of responding.',
+  },
+  model: {
+    heading: 'How does CBT work?',
+    intro: 'We start with a situation and look at the context around it: what was happening, what mattered to you and what else was going on in your life. This helps us understand your reactions and find a place to start.',
+    context: 'Situation and context',
+    areas: ['Thoughts', 'Emotions', 'Physical sensations', 'Behaviours'],
+    description: 'The two-way arrows show how thoughts, emotions, physical sensations and behaviours can influence one another. The situation and its context shape those responses, and what we do can change the situation in turn.',
+  },
+  example: {
+    heading: 'An everyday example',
+    situation: 'Imagine sending a message to someone important to you and getting no reply. In this fictional example, you might notice some of the following responses.',
+    responses: ['“Perhaps I’ve said something wrong.”', 'Anxiety, sadness or insecurity.', 'Muscle tension or restlessness.', 'Checking your phone repeatedly or seeking reassurance.'],
+    explanation: 'Checking your phone might bring a moment’s relief. When there’s still no reply, you might feel more tense, take the silence as a sign you said something wrong and feel an even stronger urge to check.',
+    experiment: 'In therapy, we might consider what else could explain the delay and agree on a small experiment, such as getting back to what you were doing and checking later. Afterwards we can compare what you expected with what actually happened and how it felt.',
+  },
+  applications: {
+    heading: 'When can CBT help?',
+    intro: 'CBT offers ways to work on a range of difficulties. Which strategies we use depends on what you’re experiencing and what you want to work towards.',
+    categories: [
+      ['Anxiety, panic and phobias', 'Persistent worry, social anxiety, panic attacks and situations you avoid because of fear.', 'anxiety'],
+      ['Depression and low mood', 'Feeling low, losing interest or finding it hard to get back into activities you care about.'],
+      ['Obsessive-compulsive difficulties', 'Intrusive thoughts, rituals and the urge to seek reassurance.'],
+      ['Self-esteem and perfectionism', 'Self-criticism, rigid standards and putting things off for fear of getting them wrong.'],
+      ['Stress and burnout', 'Pressure at work or in daily life, feeling overloaded and finding it hard to recover.'],
+      ['Emotions and relationships', 'Anger, acting on impulse, dwelling on worries and patterns that keep coming up in relationships.'],
+    ],
+    protocolsHeading: 'Specific interventions',
+    protocols: 'CBT for obsessive-compulsive disorder (OCD) can include exposure and response prevention (ERP), which involves gradually facing a trigger without carrying out the ritual. Trauma-focused CBT for post-traumatic stress disorder (PTSD) and CBT for insomnia (CBT-I) are distinct interventions.',
+    references: ['NICE guidance on OCD', 'NICE guidance on PTSD', 'NICE discussion of CBT-I'],
+  },
+  journey: {
+    heading: 'What does therapy involve?',
+    intro: 'These stages often overlap. We’ll adapt the work to your needs and revisit the goals together as therapy progresses.',
+    steps: [
+      ['Understanding difficulties', 'We talk about what brings you to therapy, your history and what you’d like to change. Together we build a picture of what might be keeping things difficult and agree on goals.'],
+      ['Working together', 'We use that shared understanding to choose practical strategies. We might look at when a pattern tends to recur, explore other interpretations or try out a different response in a session.'],
+      ['Practising in everyday life', 'If it would help, we’ll agree on something manageable to try between sessions. That might mean making a note of a situation, practising a relaxation technique or taking a small step towards something you’ve been avoiding.'],
+      ['Consolidating changes', 'We review what’s changing and what still feels difficult. We’ll identify strategies you want to keep using and think about how you might respond if difficulties come up again.'],
+    ],
+  },
+  collaboration: {
+    heading: 'A collaborative approach',
+    text: 'CBT isn’t about talking yourself into thinking positively. We make sense of your responses in the context of your life and look for realistic alternatives you can test. Your feedback helps us review progress and change course when something isn’t helping.',
+    complement: 'Where it fits the work we’re doing, I integrate Schema Therapy and draw on Acceptance and Commitment Therapy (ACT) and Compassion Focused Therapy (CFT).',
+    schema: 'About Schema Therapy',
+    about: 'More about how I work',
+  },
+  faq: {
+    heading: 'Common questions about CBT',
+    entries: [
+      ['How long does CBT take?', 'It depends on your difficulties, goals and how the work develops. We’ll talk about this at the start and review it together as we go.'],
+      ['Does CBT involve practice between sessions?', 'Sometimes it helps to notice a pattern or try a strategy in daily life. If we decide to do this, we’ll agree on something that fits your needs.'],
+      ['Can I have CBT online?', 'If you live in Italy, we can discuss whether video appointments would suit your needs.'],
+    ],
+    all: 'Read all frequently asked questions',
+    online: 'Find out about online therapy',
+  },
+  contact: {
+    heading: 'Could CBT be right for you?',
+    text: 'You’re welcome to request a free, no-obligation 15-minute introductory call to ask questions and talk about how we might work together.',
+    cta: 'Request a free introductory call',
+  },
+} satisfies import('astro').ComponentProps<typeof CbtPage>['content'];
+---
 <BaseLayout lang={lang} title="What is CBT - Giovanna Niola" description="Introduction to Cognitive Behavioural Therapy">
   <Fragment slot="langswitch"><LanguageSwitch lang={lang} /></Fragment>
   <Fragment slot="langswitch-mobile"><LanguageSwitch lang={lang} /></Fragment>
-    
-  <article class="max-w-4xl mx-auto px-4 py-12">
-    <img
-      src="/images/cbt_en-880.webp"
-      srcset="/images/cbt_en-480.webp 480w, /images/cbt_en-880.webp 880w, /images/cbt_en-1280.webp 1280w, /images/cbt_en-1760.webp 1760w"
-      sizes="(min-width: 896px) 864px, calc(100vw - 32px)"
-      alt="CBT connects thoughts, feelings and behaviours. It is a structured, practical approach that helps people identify and change negative thought patterns and behaviours to improve mental well-being."
-      width="880"
-      height="480"
-      class="rounded-2xl w-full h-auto mb-10 shadow-sm"
-      fetchpriority="high"
-    />
-    
-    <header class="mb-10">
-      <h1 class="font-serif text-3xl md:text-4xl mb-6 text-slate-900">What is Cognitive Behavioural Therapy</h1>
-      <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed">
-        <p class="mb-4">
-          Cognitive Behavioural Therapy (CBT) is a highly effective form of psychotherapy that focuses on identifying and modifying dysfunctional patterns of thinking and behaviour. 
-        </p>
-        <p>
-          It is based on the understanding that our thoughts, emotions, and behaviours are interconnected: by addressing and changing these patterns, it is possible to improve general well-being.
-          Originating in the 1960s, CBT is today a first-line treatment recommended by international guidelines (such as NICE in the UK) for various psychological disorders.
-        </p>
-      </div>
-    </header>
-
-    <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed">
-      <h2 class="font-serif text-2xl text-slate-900 mb-4">Who is it for?</h2>
-      <p>
-        The goal of CBT is to help individuals develop effective coping strategies. It is a time-limited and goal-oriented therapy, effective for:
-      </p>
-      <ul class="list-disc pl-5 my-6 space-y-2">
-        <li>Anxiety disorders (Generalised Anxiety, Panic Attacks, Social Anxiety, Phobias)</li>
-        <li>Depression</li>
-        <li>Obsessive-Compulsive Disorder (OCD)</li>
-        <li>Self-esteem issues</li>
-        <li>Post-Traumatic Stress Disorder (PTSD)</li>
-        <li>Stress and burnout management</li>
-        <li>Emotional regulation difficulties (anger, impulsivity, rumination)</li>
-        <li>Insomnia (CBT-I)</li>
-        <li>Relationship issues or dysfunctional behaviours (perfectionism, procrastination, emotional dependency)</li>
-      </ul>
-      <p>
-        By learning new skills, you can gain greater control over your thoughts and behaviours, improving your self-esteem and quality of life.
-      </p>
-
-      <hr class="border-slate-200 my-12" />
-
-      <h2 class="font-serif text-2xl text-slate-900 mb-6">What to expect</h2>
-      <p class="mb-8">
-        Here is generally what you can expect during the three main phases of our work together:
-      </p>
-
-      <div class="space-y-10">
-        
-        <div>
-          <h3 class="font-serif text-xl text-slate-900 font-medium mb-2">1. The Assessment</h3>
-          <p>
-            In the initial phase, we will work together to gather information about your current difficulties, symptoms, and goals. 
-            We will discuss your personal history and explore the factors contributing to the problem. This stage serves to build a shared "map" and a treatment plan tailored to your needs.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="font-serif text-xl text-slate-900 font-medium mb-2">2. The Treatment</h3>
-          <p>
-            During sessions, we will engage in active discussion. We will explore the thoughts and beliefs that fuel painful emotions and learn to reframe them. 
-            We will identify "mental traps" (cognitive distortions) and use practical techniques to address them. The goal is not just to talk, but to provide you with a toolkit to manage stress.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="font-serif text-xl text-slate-900 font-medium mb-2">3. Home Practice</h3>
-          <p>
-            CBT is an active therapy. Between sessions, I will invite you to do small exercises to reinforce what we have learned. 
-            This might involve keeping a thought diary, practicing a relaxation technique, or testing a new behaviour. This work is crucial for bringing changes out of the therapy room and into your real life.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="bg-slate-50 p-6 rounded-xl mt-12 border-l-4 border-slate-300">
-        <p class="text-base italic m-0">
-          <strong>Please note:</strong> The process is highly collaborative. Your active involvement is the main engine of change. The structure of the sessions will always be adapted to your unique circumstances and pace.
-        </p>
-      </div>
-
-    </div>
-  </article>
+  <CbtPage lang={lang} content={content} />
 </BaseLayout>

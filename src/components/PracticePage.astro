@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
-import { practiceLabels, practicePaths, servicePath, services } from '../lib/localized-pages.mjs';
+import HomeIcon from './HomeIcon.astro';
+import { practiceLabels, practicePaths, servicePath } from '../lib/localized-pages.mjs';
 import { practice, practiceAddress } from '../lib/practice.mjs';
 import { breadcrumbStructuredData, practiceStructuredData } from '../lib/structured-data.mjs';
 
@@ -31,98 +32,192 @@ pageStructuredData['@graph'].push(breadcrumbStructuredData(Astro.site, {
   pageLabel: label,
 }));
 
-const width = 'mx-auto max-w-3xl px-4';
-const section = `${width} space-y-4 py-8 md:py-10`;
-const heading = 'font-serif text-2xl text-slate-900 md:text-3xl';
-const link = 'inline-flex min-h-11 items-center py-2 font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-800';
+const contact = `${home}#contact`;
+const facts = [
+  ['location', it ? `${practice.town}, ${practice.region}` : `${practice.town}, Sardinia`],
+  ['time', it ? 'Sedute di 50 minuti' : '50-minute sessions'],
+  ['languages', it ? 'Italiano e inglese' : 'Italian and English'],
+] as const;
+const steps = [
+  {
+    icon: 'call',
+    heading: it ? 'Conosciamoci' : "Let's get to know each other",
+    text: it
+      ? 'Iniziamo con una chiamata gratuita di 15 minuti per conoscerci e rispondere alle tue domande. La psicoterapia inizia in un incontro separato.'
+      : 'We start with a free 15-minute call to get to know each other and answer your questions. Therapy takes place in a separate appointment.',
+  },
+  {
+    icon: 'time',
+    heading: it ? 'Fissiamo un incontro' : 'Arrange an appointment',
+    text: it
+      ? 'Se decidiamo di proseguire, concordiamo il primo appuntamento a Nulvi. Puoi indicarmi la lingua che preferisci e parlarmi di eventuali esigenze pratiche.'
+      : 'If we decide to go ahead, we’ll arrange a first appointment in Nulvi. You can tell me which language you prefer and let me know about any practical needs.',
+  },
+  {
+    icon: 'begin',
+    heading: it ? 'Iniziamo il percorso' : 'Begin therapy',
+    text: it
+      ? 'Nella prima seduta individuale, di 50 minuti, parliamo di ciò che ti porta in terapia, di come vivi le difficoltà nella quotidianità e di ciò che vorresti cambiare.'
+      : 'In your first 50-minute individual session, we’ll talk about what brings you to therapy, how things affect your daily life and what you’d like to change.',
+  },
+] as const;
+const services = [
+  ['adhd', 'attention', it ? 'ADHD e neurodivergenza' : 'ADHD and neurodivergence'],
+  ['schema', 'begin', 'Schema Therapy'],
+  ['anxiety', 'anxiety', it ? 'Ansia e stress' : 'Anxiety and stress'],
+  ['online', 'video', it ? 'Psicoterapia online' : 'Online therapy'],
+] as const;
+const questions = it ? [
+  ['Posso prenotare una seduta in inglese?', 'Sì. Puoi indicare nel primo contatto se preferisci svolgere le sedute in inglese o in italiano.'],
+  ['Il colloquio conoscitivo si svolge in studio?', 'Il primo contatto è una breve chiamata. Se decidiamo di proseguire in presenza, concordiamo il primo appuntamento a Nulvi.'],
+] : [
+  ['Can I book a session in English?', 'Yes. When you get in touch, you can tell me whether you’d prefer to have your sessions in English or Italian.'],
+  ['Do I come to the practice for the introductory call?', 'We start with a short call. If we decide to work together in person, we’ll arrange your first appointment in Nulvi.'],
+];
+const width = 'mx-auto max-w-6xl px-4 sm:px-8';
+const section = `${width} py-9 md:py-12`;
+const split = 'grid items-center gap-6 md:grid-cols-2 md:gap-9 lg:gap-12';
+const heading = 'mb-4 text-balance font-serif text-2xl text-emerald-950 md:text-3xl';
+const paragraph = 'leading-relaxed text-slate-700';
+const link = 'inline-flex min-h-11 items-center py-2 font-semibold text-emerald-800 underline underline-offset-4 hover:text-emerald-950';
+const button = 'inline-flex min-h-11 items-center rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-950';
 ---
 
 <BaseLayout lang={lang} title={title} description={description} pageStructuredData={pageStructuredData}>
   <LanguageSwitch slot="langswitch" lang={lang} />
   <LanguageSwitch slot="langswitch-mobile" lang={lang} />
-  <nav aria-label={it ? 'Percorso di navigazione' : 'Breadcrumb'} class={width}>
-    <ol role="list" class="flex flex-wrap items-center gap-x-2 text-sm text-slate-700">
-      <li><a href={home} class={link}>Home</a></li>
-      <li aria-hidden="true">/</li>
-      <li aria-current="page">{label}</li>
-    </ol>
-  </nav>
 
-  <article class="leading-relaxed text-slate-700">
-    <header class="bg-emerald-50">
-      <div class={section}>
-        <h1 class="font-serif text-3xl text-slate-900 md:text-4xl">{it ? 'Studio di psicoterapia a Nulvi' : 'Psychotherapy practice in Nulvi, Sardinia'}</h1>
-        <p class="text-lg">{it
-          ? 'Sono Giovanna Niola, psicoterapeuta accreditata BABCP. Nel mio studio a Nulvi offro psicoterapia individuale in presenza per adulti, in italiano e in inglese. Integro la terapia cognitivo-comportamentale (CBT) con la Schema Therapy in base alle esigenze della persona.'
-          : 'I’m Giovanna Niola, a BABCP-accredited psychotherapist. I offer individual, in-person therapy for adults in English and Italian. My training includes cognitive behavioural therapy (CBT) and Schema Therapy.'}</p>
-        <a href={`${home}#contact`} class="inline-flex min-h-11 items-center rounded bg-emerald-700 px-5 py-3 font-medium text-white hover:bg-emerald-800">{cta}</a>
-        <p class="text-sm">{it ? 'Una chiamata di 15 minuti per conoscerci e fare domande sul percorso.' : 'A 15-minute call to get to know each other and ask questions about starting therapy.'}</p>
+  <article>
+    <header class="cream">
+      <nav aria-label={it ? 'Percorso di navigazione' : 'Breadcrumb'} class={width}>
+        <ol role="list" class="flex flex-wrap items-center gap-x-2 text-sm text-slate-700">
+          <li><a href={home} class={link}>Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{label}</li>
+        </ol>
+      </nav>
+      <div class:list={[width, split, 'pb-9 pt-2 md:pb-12']}>
+        <div>
+          <h1 class="text-balance font-serif text-[clamp(2.5rem,5vw,4rem)] leading-[1.08] text-emerald-950">{it ? 'Lo studio' : 'The practice'}</h1>
+          <p class="mt-3 font-serif text-xl text-emerald-900 lg:text-2xl">{it ? 'Uno spazio per te.' : 'A space for you.'}</p>
+          <p class:list={[paragraph, 'mb-5 mt-3 max-w-prose']}>{it
+            ? 'Ti accolgo nel mio studio a Nulvi, dove offro percorsi individuali di psicoterapia per adulti, in italiano e in inglese. Possiamo lavorare insieme sulle difficoltà che stai vivendo, rispettando i tuoi tempi e le tue esigenze.'
+            : 'I offer individual psychotherapy for adults at my practice in Nulvi, in English and Italian. We can work through what’s been difficult for you, at a pace that feels right and with your needs in mind.'}</p>
+          <a href={contact} class={button}>{cta}</a>
+          <p class:list={[paragraph, 'mt-2']}>{it
+            ? 'Una chiamata di 15 minuti per conoscerci e fare domande.'
+            : 'A 15-minute call to get to know each other and ask questions.'}</p>
+        </div>
+        <img src="/images/practice/therapy-setting.svg" alt="" width="560" height="360"
+          fetchpriority="high" class="h-auto w-full max-w-[560px] rounded-2xl"
+        />
       </div>
     </header>
 
-    <section class={section}>
-      <h2 class={heading}>{it ? 'Dove si trova lo studio' : 'Where the practice is based'}</h2>
-      <div class="grid gap-6 md:grid-cols-2 md:items-start">
-        <div class="space-y-4">
-          <p>{it
-            ? `Lo studio si trova a ${practice.town}, in provincia di ${practice.province}, nel nord della Sardegna.`
-            : `The practice is in ${practice.town}, in the province of ${practice.province} in northern Sardinia.`}</p>
-          <div>
-            <p class="font-medium">{practiceAddress}</p>
-            <a href={directions.href} class={link}>{it ? 'Indicazioni su Google Maps' : 'Get directions on Google Maps'}</a>
-          </div>
-          <p>{it
-            ? 'Gli incontri si svolgono su appuntamento. Puoi usare il colloquio conoscitivo per parlare di eventuali esigenze prima di concordare il primo incontro.'
-            : 'Sessions are by appointment. You can use the introductory call to discuss any practical needs before arranging your first visit.'}</p>
+    <div class="sage">
+      <ul role="list" class:list={[width, 'grid gap-x-6 gap-y-3 py-4 font-medium text-emerald-950 sm:grid-cols-3 sm:py-5']}>
+        {facts.map(([icon, text]) => (
+          <li class="flex items-center gap-3">
+            <span class="shrink-0 text-emerald-800"><HomeIcon name={icon} /></span>{text}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <section class:list={[section, split]}>
+      <div class="cream rounded-2xl p-4 sm:p-6">
+        <h2 class={heading}>{it ? 'Dove trovarmi' : 'Where to find me'}</h2>
+        <div class="mb-3 flex items-start gap-3 text-emerald-950">
+          <span class="shrink-0 text-emerald-800"><HomeIcon name="location" /></span>
+          <address class="font-semibold not-italic">{practiceAddress}</address>
         </div>
-        <figure>
-          <img
-            src="/images/practice-illustration-800.webp"
-            srcset="/images/practice-illustration-400.webp 400w, /images/practice-illustration-800.webp 800w"
-            sizes="(min-width: 768px) 356px, calc(100vw - 32px)"
-            width="800"
-            height="533"
-            loading="lazy"
-            decoding="async"
-            alt=""
-            class="h-auto w-full rounded-lg"
-          />
-          <figcaption class="mt-2 text-sm">{it ? 'Illustrazione generata con IA, a scopo illustrativo.' : 'AI-generated concept illustration.'}</figcaption>
-        </figure>
+        <p class:list={[paragraph, 'max-w-prose']}>{it
+          ? 'Lo studio è nel nord della Sardegna. Le sedute si svolgono su appuntamento. Durante il colloquio conoscitivo possiamo parlare di ciò che ti serve per organizzare il primo incontro.'
+          : 'The practice is in northern Sardinia. Appointments are arranged in advance. We can talk through any practical needs on the introductory call before you come in.'}</p>
+        <a href={directions.href} class:list={[link, 'mt-2']}>{it ? 'Indicazioni su Google Maps' : 'Get directions on Google Maps'}</a>
       </div>
+      <img src="/images/practice/village.svg" alt="" width="560" height="320"
+        loading="lazy" decoding="async" class="h-auto w-full max-w-[560px] rounded-2xl"
+      />
     </section>
 
-    <section class="bg-slate-50">
+    <section class="cream">
       <div class={section}>
-        <h2 class={heading}>{it ? 'Come si svolgono le sedute' : 'What to expect at an appointment'}</h2>
-        <p>{it
-          ? 'Le sedute sono individuali e durano 50 minuti. Nei primi incontri parliamo di ciò che ti porta in terapia, di come le difficoltà si presentano nella vita quotidiana e di cosa vorresti cambiare.'
-          : 'Each individual appointment lasts 50 minutes. In the first sessions we talk about what brings you to therapy, how your difficulties show up in daily life and what you’d like to change.'}</p>
-        <p>{it
-          ? 'Puoi scegliere la lingua in cui ti senti più a tuo agio. Se per te è più pratico incontrarci in video, possiamo valutare se la psicoterapia online è adatta alle tue esigenze.'
-          : 'If you live in Italy and feel more comfortable talking about personal matters in English, you can choose English for your sessions. If travelling to Nulvi is difficult, we can discuss whether meeting online would suit you.'}</p>
-        <a href={`${home}about/`} class={link}>{it ? 'Scopri la mia formazione ed esperienza clinica' : 'Read about my training and clinical experience'}</a>
+        <h2 class={heading}>{it ? 'Il tuo primo incontro' : 'Your first appointment'}</h2>
+        <ol role="list" class="grid gap-3 md:grid-cols-3">
+          {steps.map(({ icon, heading: stepHeading, text }) => (
+            <li class="rounded-xl bg-white p-4 sm:p-5">
+              <span class="icon-tile mb-2"><HomeIcon name={icon} /></span>
+              <h3 class="mb-1 font-serif text-xl text-emerald-950">{stepHeading}</h3>
+              <p class={paragraph}>{text}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="mt-5">
+          <p class:list={[paragraph, 'max-w-[75ch]']}>{it
+            ? 'Sono Giovanna Niola, psicoterapeuta accreditata BABCP. Lavoro con la terapia cognitivo-comportamentale (CBT) e integro la Schema Therapy in base alle tue esigenze.'
+            : 'I’m Giovanna Niola, a BABCP-accredited psychotherapist. I work with cognitive behavioural therapy (CBT) and draw on Schema Therapy where it suits your needs.'}</p>
+          <a href={`${home}about/`} class={link}>{it ? 'Scopri la mia formazione ed esperienza clinica' : 'Read about my training and clinical experience'}</a>
+        </div>
       </div>
     </section>
 
     <section class={section}>
       <h2 class={heading}>{it ? 'Percorsi di psicoterapia' : 'Explore therapy services'}</h2>
-      <ul role="list">
-        {Object.keys(services).map((service) => (
-          <li><a href={servicePath(lang, service)} class={link}>{services[service][lang].label}</a></li>
+      <ul role="list" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {services.map(([service, icon, name]) => (
+          <li>
+            <a href={servicePath(lang, service)} class:list={[link, 'cream flex h-full w-full gap-3 rounded-xl px-4 py-3']}>
+              <span class="shrink-0"><HomeIcon name={icon} /></span>
+              <span>{name}</span>
+              <span class="ms-auto" aria-hidden="true">→</span>
+            </a>
+          </li>
         ))}
       </ul>
     </section>
 
-    <section class="bg-slate-50">
-      <div class={section}>
+    <section class="cream">
+      <div class:list={[section, 'grid items-start gap-4 md:grid-cols-[0.8fr_1.2fr] md:gap-10']}>
         <h2 class={heading}>{it ? 'Domande frequenti' : 'Frequently asked questions'}</h2>
-        <h3 class="font-serif text-xl text-slate-900">{it ? 'Posso prenotare una seduta in inglese?' : 'Can I book a session in English?'}</h3>
-        <p>{it ? 'Sì. Puoi indicare nel primo contatto se preferisci svolgere le sedute in inglese o in italiano.' : 'Yes. When you get in touch, you can tell me whether you’d prefer to have your sessions in English or Italian.'}</p>
-        <h3 class="font-serif text-xl text-slate-900">{it ? 'Il colloquio conoscitivo si svolge in studio?' : 'Do I come to the practice for the introductory call?'}</h3>
-        <p>{it ? 'Il primo contatto è una breve chiamata. Se decidiamo di proseguire in presenza, concordiamo il primo appuntamento a Nulvi.' : 'We start with a short call. If we decide to work together in person, we’ll arrange your first appointment in Nulvi.'}</p>
-        <a href={`${home}faq/`} class={link}>{it ? 'Consulta le FAQ su costi e appuntamenti' : 'See the FAQs about fees and appointments'}</a>
+        <div>
+          {questions.map(([question, answer]) => (
+            <details class="faq-item">
+              <summary class="cursor-pointer rounded-sm py-3 font-semibold text-emerald-950">{question}</summary>
+              <p class:list={[paragraph, 'pb-4']}>{answer}</p>
+            </details>
+          ))}
+          <a href={`${home}faq/`} class:list={[link, 'mt-2']}>{it ? 'Consulta le FAQ su costi e appuntamenti' : 'See the FAQs about fees and appointments'}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sage">
+      <div class:list={[section, 'flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between']}>
+        <div>
+          <h2 class={heading}>{it ? 'Conosciamoci' : "Let's get to know each other"}</h2>
+          <p class:list={[paragraph, 'max-w-prose']}>{it
+            ? 'Se stai pensando di iniziare un percorso, possiamo sentirci per una chiamata conoscitiva di 15 minuti, gratuita e senza impegno.'
+            : 'If you’re thinking about starting therapy, we can arrange a free, no-obligation 15-minute introductory call.'}</p>
+        </div>
+        <a href={contact} class:list={[button, 'md:shrink-0']}>{cta}</a>
       </div>
     </section>
   </article>
 </BaseLayout>
+
+<style>
+  .cream { background: #f8f4ec; }
+  .sage { background: #e6efe6; }
+  .icon-tile {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    background: #e0ebdf;
+    color: #155740;
+  }
+  .faq-item { border-block-end: 1px solid #b6c8b7; }
+  .faq-item:first-child { border-block-start: 1px solid #b6c8b7; }
+</style>

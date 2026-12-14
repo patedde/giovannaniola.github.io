@@ -44,3 +44,10 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Niola Terapia visual and editorial guidelines
+
+- Use Lora for headings and Inter for body and interface text. Keep the emerald, sage and warm cream palette, genuine portrait photography, and restrained editorial illustrations.
+- Give each page one visible H1. Write concise, welcoming headings that describe the page in natural Italian or British English. Keep the same editorial approach across both languages.
+- Maintain descriptive SEO titles and meta descriptions separately. Place relevant services and locations in visible supporting copy where they help readers, and avoid repeating geographic terms across headings.
+- Apply this guidance when each page comes up for individual review.

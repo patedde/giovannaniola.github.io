@@ -1,0 +1,50 @@
+---
+interface Props {
+  lang: 'it' | 'en';
+  thoughts: string;
+  emotions: string;
+  behaviours: string;
+}
+const { lang, thoughts, emotions, behaviours } = Astro.props;
+const description = lang === 'it'
+  ? 'Tre cerchi disposti a triangolo, collegati da frecce a doppia punta. Pensieri, emozioni e comportamenti possono influenzarsi a vicenda.'
+  : 'Three circles form a triangle with two-way arrows between them. Thoughts, emotions and behaviours can influence one another.';
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="480" height="344" viewBox="0 0 480 344"
+  role="img" aria-labelledby="cbt-hero-title" aria-describedby="cbt-hero-description"
+  class="h-auto w-full max-w-[35rem] rounded-2xl"
+>
+  <title id="cbt-hero-title">{thoughts} · {emotions} · {behaviours}</title>
+  <desc id="cbt-hero-description">{description}</desc>
+  <defs>
+    <marker id="cbt-hero-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="m2 1 5 4-5 4" fill="none" stroke="#28634e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+  <path fill="#e1eadf" d="M0 0h480v344H0z" />
+  <path fill="#d2e1d1" d="M0 77c54-21 91-14 129 12 38 25 43 48 111 53C154 167 78 132 0 171z" />
+  <path fill="#d2e1d1" d="M480 141c-67-18-109-4-160 45-52 50-110 48-164 44 74 40 158 18 215-16 34-21 65-32 109-25zM0 306c78-30 131-9 204 15 79 27 177 1 276-18v41H0z" />
+  <g fill="none" stroke="#28634e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g marker-start="url(#cbt-hero-arrow)" marker-end="url(#cbt-hero-arrow)">
+      <path d="M194 112l-48 62" />
+      <path d="M286 112l48 62" />
+      <path d="M182 234h116" />
+    </g>
+    <g fill="#faf4e9">
+      <circle cx="240" cy="68" r="51" />
+      <circle cx="110" cy="234" r="57" />
+      <circle cx="370" cy="234" r="57" />
+    </g>
+    <path d="M219 54h42v24h-22l-12 9v-9h-8zM228 63h24m-24 6h16" />
+    <path d="M110 252s-21-13-21-26c0-11 13-15 21-4 8-11 21-7 21 4 0 13-21 26-21 26z" />
+    <circle cx="376" cy="213" r="5" />
+    <path d="m363 235 9-12 8 6 8-3m-16-3-10-2-7 6m14 1 6 13 13 9m-19-19-7 12-13 3M345 233h9m-12 6h7" />
+  </g>
+  <g aria-hidden="true" fill="#123d30" font-size="24" font-weight="600" text-anchor="middle">
+    <text x="240" y="146">{thoughts}</text>
+    <text x="110" y="321">{emotions}</text>
+    <text x="370" y="321">{behaviours}</text>
+  </g>
+</svg>

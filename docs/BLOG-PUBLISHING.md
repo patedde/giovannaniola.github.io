@@ -34,7 +34,7 @@ Write below the second marker. Use `##` for sections and `###` for subsections. 
 - To publish a translation, approve it independently and repeat the same process. One language may go live before the other. When both are live the site links them directly.
 - To update an article, edit its Markdown and set `updatedAt` for substantive changes. Keep the slug stable so existing links continue to work.
 - To withdraw an article, set `draft: true` again. The next deployment removes its page and public references. Search engines may take time to update their records.
-- Run `npm run build` and then `npm run preview` to check the static output locally. After review, use the repository’s existing GitHub Actions deployment process. An empty blog index remains available by direct address with a localised message. Publishing the first article in a language automatically adds that language’s Blog navigation and footer links and includes its index in the sitemap.
+- Run `npm run build` and then `npm run preview` to check the static output locally. After review, use the repository’s existing GitHub Actions deployment process. The Blog links in navigation and the footer always open the localised index. An empty index shows a coming-soon message, uses `noindex` and stays out of the sitemap. Publishing the first article in a language makes that index indexable and adds both the index and article to the sitemap.
 
 ## Copyable template
 

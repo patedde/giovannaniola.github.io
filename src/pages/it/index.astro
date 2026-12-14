@@ -7,14 +7,12 @@ const lang = 'it';
 
 const content = {
   hero: {
-    heading: "Psicoterapia cognitivo-comportamentale a Nulvi e online",
-    paragraphs: [
-      "Uno spazio per comprendere le tue difficoltà, ritrovare il tuo equilibrio e costruire un cambiamento significativo.",
-      "Sono Giovanna Niola, psicoterapeuta cognitivo-comportamentale con formazione in Schema Therapy e oltre dieci anni di esperienza nell'ambito della salute mentale.",
-      "Offro percorsi di psicoterapia individuale per adulti, in presenza a Nulvi (Sassari) e online, in italiano e in inglese."
-    ],
+    subtitle: "Psicoterapeuta CBT",
+    location: "Nulvi · Sardegna · Online",
+    statement: "Uno spazio per capire cosa stai vivendo e trovare nuovi modi di affrontarlo.",
+    intro: "Offro percorsi individuali di terapia cognitivo-comportamentale e Schema Therapy per adulti, in italiano e in inglese.",
     cta: "Richiedi un colloquio conoscitivo gratuito",
-    note: "15 minuti per conoscerci, ricevere informazioni e capire se il mio approccio può rispondere alle tue esigenze."
+    note: "Una chiamata di 15 minuti per conoscerci."
   },
   credentials: [
     professionalRegistration[lang],
@@ -24,79 +22,52 @@ const content = {
   ],
   expertise: {
     heading: "Come posso aiutarti",
-    intro: "Ci sono momenti nella vita in cui affrontare le difficoltà da soli può diventare faticoso. La psicoterapia offre uno spazio in cui esplorare ciò che stai vivendo, comprendere meglio te stesso e sviluppare nuove strategie per affrontare le difficoltà.",
     entries: [
-      ["Ansia e stress", "Preoccupazioni persistenti, attacchi di panico, ansia sociale, fobie e difficoltà nella gestione dello stress.", "anxiety"],
-      ["Depressione e umore", "Tristezza, perdita di interesse, scarsa motivazione e difficoltà nel ritrovare un senso di equilibrio nella quotidianità."],
-      ["ADHD e neurodivergenza", "Supporto psicoterapeutico per adulti con ADHD o autismo, con particolare attenzione alla regolazione emotiva, alle difficoltà organizzative, all'autostima e all'adattamento dopo una diagnosi.", "adhd"],
-      ["Autostima e relazioni", "Autocritica, senso di inadeguatezza, difficoltà interpersonali e schemi relazionali che tendono a ripetersi nel tempo."],
-      ["Disturbo ossessivo-compulsivo", "Pensieri intrusivi, rituali, compulsioni e difficoltà nel tollerare l'incertezza."],
-      ["Cambiamenti e difficoltà della vita", "Periodi di transizione, difficoltà lavorative, convivenza con condizioni croniche di salute ed esperienze emotivamente complesse."]
+      ["anxiety", "Ansia e stress", "Per affrontare preoccupazioni persistenti, panico, ansia sociale, fobie e stress.", "anxiety"],
+      ["mood", "Depressione e umore", "Per lavorare su tristezza, perdita di interesse e poca motivazione nella vita quotidiana."],
+      ["attention", "ADHD e neurodivergenza", "Supporto per adulti con ADHD o autismo, anche dopo la diagnosi, per lavorare su emozioni, organizzazione e autostima.", "adhd"],
+      ["relationships", "Autostima e relazioni", "Per esplorare autocritica, senso di inadeguatezza e difficoltà che si ripetono nelle relazioni."],
+      ["ocd", "Disturbo ossessivo-compulsivo", "Per lavorare su pensieri intrusivi, rituali, compulsioni e difficoltà a tollerare l’incertezza."],
+      ["change", "Cambiamenti e difficoltà della vita", "Un sostegno nei periodi di cambiamento, nelle difficoltà lavorative o nella convivenza con una condizione cronica."]
     ]
   },
   approach: {
     heading: "Il mio approccio",
-    paragraphs: [
-      "Credo che ogni persona abbia una storia unica e che la psicoterapia debba adattarsi alle sue esigenze, non il contrario.",
-      "Il mio approccio è accogliente, collaborativo e basato su evidenze scientifiche. Integro la terapia cognitivo-comportamentale (CBT) con la Schema Therapy, adattando il percorso terapeutico alle difficoltà, alla storia personale e agli obiettivi di ciascuna persona."
-    ],
-    methods: [
-      {
-        heading: "Terapia cognitivo-comportamentale (CBT)",
-        paragraphs: ["La CBT aiuta a comprendere il legame tra pensieri, emozioni e comportamenti, sviluppando strategie concrete per affrontare le difficoltà emotive e promuovere il cambiamento."],
-      },
-      {
-        heading: "Schema Therapy",
-        service: "schema",
-        paragraphs: [
-          "La Schema Therapy è un approccio integrato che permette di esplorare come le esperienze del passato possano influenzare il modo in cui ci percepiamo, viviamo le emozioni e ci relazioniamo con gli altri.",
-          "È particolarmente indicata per lavorare su difficoltà emotive persistenti, autocritica, bassa autostima, bisogni emotivi insoddisfatti e schemi relazionali ricorrenti.",
-        ],
-      },
-    ],
-    complement: "Il mio lavoro si arricchisce inoltre di elementi di Acceptance and Commitment Therapy (ACT) e Compassion Focused Therapy (CFT).",
-    link: "Scopri come funziona la terapia cognitivo-comportamentale"
+    cbt: ["Terapia cognitivo-comportamentale (CBT)", "Esploriamo il legame tra pensieri, emozioni e comportamenti e sperimentiamo strategie da usare nella quotidianità.", "Come funziona la CBT"],
+    schema: ["Schema Therapy", "Esploriamo come le esperienze passate influenzano le emozioni e le relazioni di oggi, prestando attenzione ai bisogni emotivi.", "Come funziona la Schema Therapy"],
+    complement: "Quando utile, integro elementi di Acceptance and Commitment Therapy (ACT) e Compassion Focused Therapy (CFT)."
   },
   about: {
     heading: "Mi presento",
-    paragraphs: [
-      "Sono Giovanna Niola, originaria della Sardegna. Ho vissuto e lavorato per molti anni nel Regno Unito, dove mi sono specializzata in psicoterapia cognitivo-comportamentale e ho maturato esperienza clinica nel servizio sanitario nazionale britannico (NHS).",
-      "Sono accreditata presso la British Association for Behavioural and Cognitive Psychotherapies (BABCP) e ho un particolare interesse per l'ADHD e la neurodivergenza in età adulta.",
-      "La mia esperienza internazionale ha contribuito a sviluppare una particolare sensibilità verso le differenze individuali, culturali e i diversi modi di vivere e interpretare il mondo."
-    ],
-    link: "Scopri di più su di me e sulla mia formazione"
+    text: "Sono sarda e ho vissuto e lavorato a lungo nel Regno Unito, anche nel servizio sanitario britannico (NHS). In terapia lavoriamo insieme per capire che cosa conta per te e concordare obiettivi che tengano conto della tua storia.",
+    link: "Il mio percorso e la mia formazione"
   },
   options: {
-    heading: "Come possiamo lavorare insieme",
-    inPerson: ["Psicoterapia in presenza", "Ricevo nel mio studio a Nulvi, in provincia di Sassari. Se abiti nel nord Sardegna e preferisci incontrarmi di persona, puoi consultare le informazioni sulle sedute in studio."],
-    practiceLink: "Scopri lo studio di Nulvi",
-    online: ["Psicoterapia online", "Puoi intraprendere un percorso di psicoterapia anche a distanza, da qualsiasi parte d’Italia, attraverso incontri in videochiamata."],
-    note: "Le sedute individuali durano 50 minuti e possono svolgersi in italiano o in inglese."
+    heading: "In studio o online",
+    inPerson: ["Psicoterapia in presenza", "Ricevo nel mio studio a Nulvi, in provincia di Sassari.", "Scopri lo studio di Nulvi"],
+    online: ["Psicoterapia online", "Se vivi in Italia, possiamo valutare insieme se incontrarci in videochiamata.", "Scopri la psicoterapia online"],
+    note: "Le sedute individuali durano 50 minuti, in italiano o in inglese."
   },
   journey: {
     heading: "Come iniziare",
     steps: [
-      ["Contattami", "Compila il modulo di contatto indicando le tue preferenze e come posso ricontattarti."],
-      ["Colloquio conoscitivo gratuito", "Concordiamo una breve chiamata di 15 minuti per conoscerci, chiarire eventuali dubbi e valutare se il mio approccio può essere adatto alle tue esigenze."],
-      ["Iniziamo il percorso", "Se decideremo di lavorare insieme, concorderemo il primo incontro e definiremo progressivamente gli obiettivi del tuo percorso terapeutico."]
-    ],
-    note: "Non è necessario avere già le idee chiare su ciò che desideri affrontare."
+      ["message", "Contattami", "Usa il modulo per indicarmi come posso ricontattarti."],
+      ["call", "Colloquio conoscitivo gratuito", "In 15 minuti possiamo conoscerci, chiarire dubbi e valutare se il mio approccio è adatto a te."],
+      ["begin", "Iniziamo il percorso", "Se decidiamo di lavorare insieme, fissiamo il primo incontro e iniziamo a definire gli obiettivi."]
+    ]
   },
   faq: {
-    heading: "Hai qualche domanda?",
+    heading: "Domande frequenti",
     entries: [
-      ["Quanto dura una seduta?", "Le sedute individuali hanno una durata di 50 minuti."],
-      ["Il colloquio conoscitivo è gratuito?", "Sì. È una breve chiamata di 15 minuti, senza impegno, pensata per conoscerci e ricevere informazioni. Non costituisce una seduta di psicoterapia."],
-      ["Posso svolgere le sedute online?", "Sì, offro percorsi di psicoterapia sia online sia in presenza presso il mio studio a Nulvi."]
+      ["Quanto dura una seduta?", "Una seduta individuale dura 50 minuti."],
+      ["Il colloquio conoscitivo è gratuito?", "Sì. È una chiamata di 15 minuti senza impegno, distinta da una seduta di psicoterapia."],
+      ["Posso svolgere le sedute online?", "Sì, possiamo valutare insieme se le sedute online fanno al caso tuo."]
     ],
-    link: "Scopri tutte le domande frequenti, comprese le informazioni sui costi delle sedute."
+    link: "Tutte le domande frequenti, incluse le tariffe"
   },
   contact: {
     heading: "Facciamo un primo passo",
-    paragraphs: [
-      "Se stai pensando di iniziare un percorso di psicoterapia o desideri ricevere maggiori informazioni, puoi contattarmi attraverso il modulo qui sotto.",
-      "Possiamo concordare un breve colloquio conoscitivo gratuito, senza impegno."
-    ],
+    text: "Scrivimi per chiedere informazioni o concordare un colloquio conoscitivo gratuito e senza impegno.",
     formHeading: "Richiedi un colloquio conoscitivo",
     warning: "Per tutelare la tua riservatezza, ti invito a non inserire informazioni cliniche, diagnosi o altri dati sanitari nel modulo di contatto."
   }

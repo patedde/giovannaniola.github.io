@@ -1,99 +1,80 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CbtPage from '../../components/CbtPage.astro';
 import LanguageSwitch from '../../components/LanguageSwitch.astro';
 const lang = 'it';
----
 
+const content = {
+  hero: {
+    heading: "Cos'è la CBT?",
+    lead: 'Comprendere ciò che viviamo, trovare nuovi modi di affrontarlo.',
+    intro: 'La terapia cognitivo-comportamentale (CBT) è una forma di psicoterapia pratica, collaborativa e basata sulla ricerca. Esplora come si intrecciano pensieri, emozioni, sensazioni fisiche e comportamenti. Insieme possiamo capire che cosa mantiene una difficoltà e sperimentare modi diversi di affrontarla.',
+  },
+  model: {
+    heading: 'Come funziona?',
+    intro: 'Partiamo da una situazione concreta e dal suo contesto: che cosa stava succedendo, che cosa contava per te e che cosa stavi vivendo in quel periodo. Questo ci aiuta a capire perché una reazione ha senso per te e a individuare da dove iniziare il lavoro.',
+    context: 'Situazione e contesto',
+    areas: ['Pensieri', 'Emozioni', 'Sensazioni fisiche', 'Comportamenti'],
+    description: 'Le frecce a doppia punta mostrano che pensieri, emozioni, sensazioni fisiche e comportamenti possono influenzarsi a vicenda. La situazione e il contesto danno senso a queste reazioni, e il modo in cui rispondiamo può a sua volta cambiare la situazione.',
+  },
+  example: {
+    heading: 'Un esempio nella vita quotidiana',
+    situation: 'Immagina di mandare un messaggio a una persona importante per te e di non ricevere risposta. In questo esempio inventato, potresti accorgerti di alcune di queste reazioni.',
+    responses: ['«Forse ho detto qualcosa di sbagliato.»', 'Ansia, tristezza o insicurezza.', 'Tensione muscolare o irrequietezza.', 'Controllare spesso il telefono o cercare rassicurazioni.'],
+    explanation: 'Controllare il telefono può dare un sollievo momentaneo. Se la risposta non arriva, però, anche la tensione può aumentare e far sembrare più plausibile il timore di aver detto qualcosa di sbagliato, alimentando la voglia di controllare ancora.',
+    experiment: 'In terapia potremmo chiederci quali altre spiegazioni sono plausibili e concordare un piccolo esperimento, per esempio riprendere ciò che stavi facendo e controllare il telefono più tardi. Poi potremmo confrontare ciò che temevi con ciò che è successo e con quello che hai provato.',
+  },
+  applications: {
+    heading: 'Quando può essere utile?',
+    intro: 'La CBT può offrire strumenti per difficoltà diverse. La scelta delle strategie dipende da ciò che stai vivendo e dagli obiettivi che concordiamo.',
+    categories: [
+      ['Ansia, panico e fobie', 'Preoccupazioni persistenti, ansia sociale, attacchi di panico e situazioni che la paura porta a evitare.', 'anxiety'],
+      ['Depressione e umore basso', 'Tristezza, perdita di interesse e fatica a riprendere attività che per te hanno valore.'],
+      ['Difficoltà ossessivo-compulsive', 'Pensieri intrusivi, rituali e bisogno di rassicurazione.'],
+      ['Autostima e perfezionismo', 'Autocritica, standard molto rigidi e tendenza a rimandare per paura di sbagliare.'],
+      ['Stress e burnout', 'Pressioni sul lavoro o nella vita quotidiana, sovraccarico e difficoltà a recuperare.'],
+      ['Emozioni e relazioni', 'Rabbia, impulsività, rimuginio e schemi che si ripetono nelle relazioni.'],
+    ],
+    protocolsHeading: 'Interventi specifici',
+    protocols: 'Per il disturbo ossessivo-compulsivo (DOC), la CBT può includere l’esposizione con prevenzione della risposta (ERP), che aiuta ad affrontare gradualmente ciò che provoca disagio senza ricorrere al rituale. La CBT focalizzata sul trauma per il disturbo da stress post-traumatico (PTSD) e la CBT per l’insonnia (CBT-I) sono interventi distinti.',
+    references: ['NICE sul DOC', 'NICE sul PTSD', 'NICE sulla CBT-I'],
+  },
+  journey: {
+    heading: 'Come si svolge il percorso?',
+    intro: 'Queste fasi possono sovrapporsi. Adattiamo il percorso alle tue esigenze e rivediamo insieme gli obiettivi man mano che il lavoro procede.',
+    steps: [
+      ['Comprendere le difficoltà', 'Nei primi incontri parliamo di ciò che ti porta in terapia, della tua storia e di cosa vorresti cambiare. Costruiamo insieme una mappa di ciò che può contribuire alla difficoltà e concordiamo gli obiettivi.'],
+      ['Lavorare insieme', 'Usiamo questa mappa per scegliere strategie pratiche. Possiamo per esempio osservare quando una reazione si ripete, considerare altre interpretazioni o provare in seduta un modo diverso di rispondere.'],
+      ['Sperimentare nella quotidianità', 'Se ti è utile, concordiamo qualcosa da provare tra le sedute, come annotare una situazione, sperimentare una tecnica di rilassamento o fare un piccolo passo verso un’attività che stai evitando.'],
+      ['Consolidare i cambiamenti', 'Rivediamo cosa sta cambiando e cosa resta difficile. Individuiamo le strategie che vuoi continuare a usare e pensiamo a come affrontare eventuali difficoltà future.'],
+    ],
+  },
+  collaboration: {
+    heading: 'Un percorso costruito insieme',
+    text: 'In CBT non serve convincersi a pensare positivo. Partiamo dalla tua esperienza, ci chiediamo che cosa rende comprensibili le tue reazioni e sperimentiamo alternative realistiche. Le tue osservazioni guidano il lavoro: rivediamo insieme i progressi e cambiamo strategia quando serve.',
+    complement: 'Quando è utile, integro la CBT con la Schema Therapy e con elementi di Acceptance and Commitment Therapy (ACT) e Compassion Focused Therapy (CFT).',
+    schema: 'Scopri la Schema Therapy',
+    about: 'Scopri come lavoro',
+  },
+  faq: {
+    heading: 'Domande frequenti sulla CBT',
+    entries: [
+      ['Quanto dura un percorso di CBT?', 'Dipende dalle difficoltà, dagli obiettivi e da come procede la terapia. Ne parliamo all’inizio e rivediamo insieme la durata man mano che il lavoro procede.'],
+      ['La CBT prevede esercizi tra le sedute?', 'A volte può essere utile osservare una situazione o provare una strategia tra le sedute. Se decidiamo di farlo, concordiamo un’attività adatta alle tue esigenze.'],
+      ['Posso svolgere la CBT online?', 'Se vivi in Italia, possiamo valutare insieme se le sedute in videochiamata sono adatte alle tue esigenze.'],
+    ],
+    all: 'Leggi tutte le domande frequenti',
+    online: 'Informazioni sulla psicoterapia online',
+  },
+  contact: {
+    heading: 'La CBT potrebbe fare al caso tuo?',
+    text: 'Se vuoi parlarne, possiamo concordare un colloquio conoscitivo di 15 minuti, gratuito e senza impegno, per rispondere alle tue domande e capire come potremmo lavorare insieme.',
+    cta: 'Richiedi un colloquio conoscitivo gratuito',
+  },
+} satisfies import('astro').ComponentProps<typeof CbtPage>['content'];
+---
 <BaseLayout lang={lang} title="Cos'è la CBT - Giovanna Niola" description="Introduzione alla terapia cognitivo-comportamentale">
   <Fragment slot="langswitch"><LanguageSwitch lang={lang} /></Fragment>
   <Fragment slot="langswitch-mobile"><LanguageSwitch lang={lang} /></Fragment>
-   
-  <article class="max-w-4xl mx-auto px-4 py-12">
-    <img
-      src="/images/cbt_it-880.webp"
-      srcset="/images/cbt_it-480.webp 480w, /images/cbt_it-880.webp 880w, /images/cbt_it-1280.webp 1280w, /images/cbt_it-1760.webp 1760w"
-      sizes="(min-width: 896px) 864px, calc(100vw - 32px)"
-      alt="La CBT collega pensieri, sentimenti e comportamenti. È un approccio strutturato e pratico che aiuta a identificare e cambiare schemi di pensiero e comportamenti negativi per migliorare il benessere mentale."
-      width="880"
-      height="480"
-      class="rounded-2xl w-full h-auto mb-10 shadow-sm"
-      fetchpriority="high"
-    />
-    
-    <header class="mb-10">
-      <h1 class="font-serif text-3xl md:text-4xl mb-6 text-slate-900">Cos'è la terapia cognitivo-comportamentale</h1>
-      <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed">
-        <p class="mb-4">
-          La Terapia Cognitivo-Comportamentale (CBT) è una forma altamente efficace di psicoterapia che si concentra sull'identificazione e la modifica dei modelli di pensiero e comportamento disfunzionali. 
-        </p>
-        <p>
-          Si basa sulla comprensione che i nostri pensieri, emozioni e comportamenti sono interconnessi: affrontando e modificando questi schemi è possibile migliorare il benessere generale.
-          Originata negli anni '60, la CBT è oggi un trattamento di prima linea raccomandato dalle linee guida internazionali (come il NICE nel Regno Unito) per diversi disturbi psicologici.
-        </p>
-      </div>
-    </header>
-
-    <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed">
-      <h2 class="font-serif text-2xl text-slate-900 mb-4">A chi si rivolge</h2>
-      <p>
-        L'obiettivo della CBT è aiutare gli individui a sviluppare strategie di coping efficaci. Si tratta di una terapia a tempo limitato e orientata agli obiettivi, efficace per:
-      </p>
-      <ul class="list-disc pl-5 my-6 space-y-2">
-        <li>Disturbi d’ansia (ansia generalizzata, attacchi di panico, ansia sociale, fobie)</li>
-        <li>Depressione</li>
-        <li>Disturbo ossessivo-compulsivo (DOC)</li>
-        <li>Problemi di autostima</li>
-        <li>Disturbo da stress post-traumatico (PTSD)</li>
-        <li>Gestione dello stress e del burnout</li>
-        <li>Difficoltà nella regolazione emotiva (rabbia, impulsività, rimuginio)</li>
-        <li>Insonnia (CBT-I)</li>
-        <li>Problemi relazionali o comportamenti disfunzionali (perfezionismo, procrastinazione, dipendenza affettiva)</li>
-      </ul>
-      <p>
-        Attraverso l'apprendimento di nuove abilità, puoi acquisire un maggiore controllo sui tuoi pensieri e comportamenti, migliorando l'autostima e la qualità della tua vita.
-      </p>
-
-      <hr class="border-slate-200 my-12" />
-
-      <h2 class="font-serif text-2xl text-slate-900 mb-6">In cosa consiste il percorso</h2>
-      <p class="mb-8">
-        Ecco cosa puoi generalmente aspettarti nelle tre fasi principali del lavoro insieme:
-      </p>
-
-      <div class="space-y-10">
-        
-        <div>
-          <h3 class="font-serif text-xl text-slate-900 font-medium mb-2">1. La Valutazione</h3>
-          <p>
-            Nella fase iniziale lavoreremo insieme per raccogliere informazioni sulle difficoltà attuali, i sintomi e i tuoi obiettivi. 
-            Discuteremo la tua storia personale ed esploreremo i fattori che contribuiscono al problema. Questa fase serve a costruire una "mappa" condivisa e un piano di trattamento su misura per le tue esigenze.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="font-serif text-xl text-slate-900 font-medium mb-2">2. Il Trattamento</h3>
-          <p>
-            Durante le sedute ci impegneremo in discussioni attive. Esploreremo i pensieri e le credenze che alimentano le emozioni dolorose e impareremo a riformularli. 
-            Identificheremo le "trappole mentali" (distorsioni cognitive) e utilizzeremo tecniche pratiche per affrontarle. L'obiettivo non è solo parlare, ma fornirti una cassetta degli attrezzi per gestire lo stress.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="font-serif text-xl text-slate-900 font-medium mb-2">3. I Compiti a casa (Home practice)</h3>
-          <p>
-            La CBT è una terapia attiva. Tra una seduta e l'altra ti inviterò a svolgere piccoli esercizi per rafforzare ciò che abbiamo imparato. 
-            Potrebbe trattarsi di tenere un diario dei pensieri, praticare una tecnica di rilassamento o sperimentare un nuovo comportamento. Questo lavoro è cruciale per portare i cambiamenti fuori dalla stanza di terapia, nella tua vita reale.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="bg-slate-50 p-6 rounded-xl mt-12 border-l-4 border-slate-300">
-        <p class="text-base italic m-0">
-          <strong>Nota bene:</strong> Il processo è altamente collaborativo. Il tuo coinvolgimento attivo è il motore principale del cambiamento. La struttura delle sedute sarà sempre adattata alle tue circostanze uniche e ai tuoi ritmi.
-        </p>
-      </div>
-
-    </div>
-  </article>
+  <CbtPage lang={lang} content={content} />
 </BaseLayout>

@@ -4,6 +4,9 @@ import { publishedArticles } from '../lib/blog';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
 import ServiceIllustration from './ServiceIllustration.astro';
+import ServiceJourney from './ServiceJourney.astro';
+import ServiceTherapist from './ServiceTherapist.astro';
+import HomeIcon, { type HomeIconName } from './HomeIcon.astro';
 import { services, servicePath } from '../lib/localized-pages.mjs';
 import { serviceStructuredData } from '../lib/structured-data.mjs';
 import type { ServiceContent, ServiceKey } from '../content/services/types';
@@ -15,32 +18,50 @@ interface Props {
 }
 
 const { lang, service, content } = Astro.props;
+const { hero, recognition, education, approach, journey, coping } = content;
 const articles = (await publishedArticles(lang)).filter(({ data }) => data.relatedService === service);
 const it = lang === 'it';
+const online = service === 'online';
 const home = `/${lang}/`;
 const contact = `${home}#contact`;
 const label = services[service][lang].label;
 const cta = it ? 'Richiedi un colloquio conoscitivo gratuito' : 'Request a free introductory call';
 const callNote = it
-  ? 'Il colloquio dura 15 minuti, è gratuito e senza impegno. È un primo contatto per parlare del percorso e fare domande. La seduta di psicoterapia e la valutazione clinica si svolgono separatamente.'
-  : 'The call is free, lasts 15 minutes and comes with no obligation. It’s a chance to ask questions and talk about getting started. Therapy sessions and clinical assessments take place separately.';
+  ? '15 minuti, gratuito e senza impegno. La valutazione clinica e la psicoterapia si svolgono separatamente.'
+  : '15 minutes, free and without obligation. Clinical assessment and therapy take place separately.';
 const homeLabel = 'Home';
 const pageStructuredData = serviceStructuredData(Astro.site, {
   lang,
   url: new URL(servicePath(lang, service), Astro.site).href,
-  name: content.heading,
-  description: content.intro,
+  name: content.structuredName,
+  description: content.structuredDescription,
   homeLabel,
   serviceLabel: label,
-  online: service === 'online',
+  online,
 });
+const icons: Record<ServiceKey, HomeIconName[]> = {
+  adhd: ['begin', 'attention', 'time', 'anxiety', 'mood', 'relationships'],
+  schema: ['relationships', 'message', 'mood', 'privacy', 'ocd'],
+  anxiety: ['message', 'anxiety', 'attention', 'change', 'relationships', 'ocd'],
+  online: ['privacy', 'device', 'video', 'connection'],
+};
+const relatedIcons: Record<ServiceKey, HomeIconName> = {
+  adhd: 'attention', schema: 'begin', anxiety: 'anxiety', online: 'video',
+};
+const onlineFacts: [HomeIconName, string][] = [
+  ['time', it ? 'Sedute individuali di 50 minuti' : '50-minute individual sessions'],
+  ['languages', it ? 'In italiano o in inglese' : 'In English or Italian'],
+  ['video', it ? 'Appuntamenti in video' : 'Video appointments'],
+  ['call', it ? 'Colloquio gratuito di 15 minuti' : 'Free 15-minute introductory call'],
+];
 
-const width = 'mx-auto max-w-3xl px-4';
-const section = `${width} space-y-4 py-8 md:py-10`;
-const heading = 'font-serif text-2xl md:text-3xl';
+const width = 'mx-auto max-w-6xl px-4 sm:px-8';
+const section = `${width} py-9 md:py-11`;
+const split = 'grid min-w-0 items-start gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12';
+const heading = 'mb-3 text-balance font-serif text-2xl text-emerald-950 md:text-3xl';
 const paragraph = 'leading-relaxed text-slate-700';
-const link = 'inline-flex min-h-11 items-center py-2 font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-800';
-const button = 'inline-flex min-h-11 items-center rounded bg-emerald-700 px-5 py-3 font-medium text-white hover:bg-emerald-800';
+const link = 'font-semibold text-emerald-800 underline underline-offset-4 hover:text-emerald-950';
+const button = 'inline-flex min-h-11 items-center rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-950';
 ---
 
 <BaseLayout lang={lang} title={content.title} description={content.description} pageStructuredData={pageStructuredData}>
@@ -51,68 +72,145 @@ const button = 'inline-flex min-h-11 items-center rounded bg-emerald-700 px-5 py
   <LanguageSwitch slot="langswitch" lang={lang} />
   <LanguageSwitch slot="langswitch-mobile" lang={lang} />
 
-  <nav aria-label={it ? 'Percorso di navigazione' : 'Breadcrumb'} class={width}>
-    <ol class="flex flex-wrap items-center gap-x-2 text-sm text-slate-700" role="list">
-      <li><a href={home} class={link}>{homeLabel}</a></li>
-      <li aria-hidden="true">/</li>
-      <li aria-current="page">{label}</li>
-    </ol>
-  </nav>
-
   <article>
-    <header class="bg-emerald-50">
-      <div class={section}>
-        <h1 class="font-serif text-3xl md:text-4xl">{content.heading}</h1>
-        <p class:list={[paragraph, 'text-lg']}>{content.intro}</p>
-        <a href={contact} class={button}>{cta}</a>
-        <p class:list={[paragraph, 'text-sm']}>{callNote}</p>
+    <header class="cream">
+      <nav aria-label={it ? 'Percorso di navigazione' : 'Breadcrumb'} class={width}>
+        <ol class="flex flex-wrap items-center gap-x-2 text-sm text-slate-700" role="list">
+          <li><a href={home} class:list={[link, 'inline-flex min-h-11 items-center']}>{homeLabel}</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{label}</li>
+        </ol>
+      </nav>
+      <div class:list={[width, 'grid items-center gap-6 pb-9 pt-2 md:grid-cols-2 md:gap-8 md:pb-11 lg:gap-12']}>
+        <div class="space-y-4">
+          <h1 class="text-balance font-serif text-[clamp(2rem,4.6vw,3.75rem)] leading-[1.08] text-emerald-950">{hero.heading}</h1>
+          <p class="max-w-lg font-serif text-xl leading-snug text-emerald-900 lg:text-2xl">{hero.lead}</p>
+          <p class:list={[paragraph, 'max-w-prose']}>{hero.intro}</p>
+          <div>
+            <a href={contact} class={button}>{cta}</a>
+            <p class:list={[paragraph, 'mt-2 max-w-prose']}>{callNote}</p>
+          </div>
+        </div>
+        <img src={`/images/services/${service}.svg`} alt={hero.art} width="520" height="340"
+          fetchpriority="high" class="h-auto w-full max-w-[540px] rounded-2xl" />
       </div>
     </header>
 
-    {content.sections.map(({ heading: title, paragraphs }, index) => (
-      <section class:list={[index % 2 === 1 && 'bg-slate-50']}>
-        <div class={section}>
-          <h2 class={heading}>{title}</h2>
-          {paragraphs.map(text => <p class={paragraph}>{text}</p>)}
-          {index === (service === 'anxiety' ? 1 : 0) && <ServiceIllustration lang={lang} service={service} />}
-        </div>
-      </section>
-    ))}
+    {online && (
+      <div class="sage">
+        <ul class:list={[width, 'grid gap-x-6 gap-y-3 py-5 font-medium text-emerald-950 sm:grid-cols-2 lg:grid-cols-4']} role="list">
+          {onlineFacts.map(([icon, text]) => <li class="flex items-center gap-2"><span class="shrink-0 text-emerald-800"><HomeIcon name={icon} /></span>{text}</li>)}
+        </ul>
+      </div>
+      <ServiceJourney journey={journey} horizontal />
+    )}
 
-    <section class={section}>
-      <h2 class={heading}>{it ? 'Chi ti accompagna nel percorso' : 'Who you’ll work with'}</h2>
-      <p class={paragraph}>{content.professional}</p>
-      <a href={`${home}about/`} class={link}>{it ? 'Scopri la formazione e l’esperienza di Giovanna Niola' : 'Read about Giovanna Niola’s training and experience'}</a>
+    <section class:list={[online && 'cream']}>
+      <div class={section}>
+        <h2 class={heading}>{recognition.heading}</h2>
+        {recognition.intro && <p class:list={[paragraph, 'mb-5 max-w-[72ch]']}>{recognition.intro}</p>}
+        <ul role="list" class:list={['grid gap-3 sm:grid-cols-2', !online && 'lg:grid-cols-3']}>
+          {recognition.entries.map(([title, text], index) => (
+            <li class:list={[online ? 'bg-white' : 'cream', 'rounded-xl p-4']}>
+              <h3 class="mb-1 flex items-start gap-2 font-serif text-xl text-emerald-950">
+                <span class="shrink-0 text-emerald-800"><HomeIcon name={icons[service][index]} /></span>{title}
+              </h3>
+              <p class={paragraph}>{text}</p>
+            </li>
+          ))}
+        </ul>
+        {recognition.note && <p class:list={[paragraph, 'mt-4 max-w-[75ch] border-s-2 border-emerald-800/40 ps-3']}>{recognition.note}</p>}
+      </div>
     </section>
 
-    <section class="bg-slate-50">
-      <div class={section}>
+    <section class="sage">
+      <div class:list={[section, split, online && 'lg:grid-cols-[0.65fr_1.35fr]']}>
+        <div>
+          <h2 class={heading}>{education.heading}</h2>
+          {!online && <div class:list={[paragraph, 'max-w-prose space-y-3']}>{education.paragraphs.map(text => <p>{text}</p>)}</div>}
+        </div>
+        {service === 'online'
+          ? <div class:list={[paragraph, 'max-w-[72ch] space-y-3']}>{education.paragraphs.map(text => <p>{text}</p>)}</div>
+          : <ServiceIllustration lang={lang} service={service} />}
+      </div>
+    </section>
+
+    {coping && (
+      <section class={section}>
+        <h2 class={heading}>{coping.heading}</h2>
+        <p class:list={[paragraph, 'mb-5 max-w-[75ch]']}>{coping.intro}</p>
+        <ul role="list" class="grid gap-3 md:grid-cols-3">
+          {coping.entries.map(([title, text]) => (
+            <li class="cream rounded-xl p-4">
+              <h3 class="mb-1 font-serif text-xl text-emerald-950">{title}</h3>
+              <p class={paragraph}>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class:list={[online ? 'bg-white' : 'cream']}>
+      <div class:list={[section, split]}>
+        <h2 class={heading}>{approach.heading}</h2>
+        <div class:list={[paragraph, 'max-w-[72ch] space-y-3']}>{approach.paragraphs.map(text => <p>{text}</p>)}</div>
+      </div>
+    </section>
+
+    {!online && <ServiceJourney journey={journey} />}
+
+    <ServiceTherapist lang={lang} introduction={content.professional} />
+
+    <section class="sage">
+      <div class:list={[section, split]}>
         <h2 class={heading}>{it ? 'Domande frequenti' : 'Frequently asked questions'}</h2>
-        {content.faq.map(([question, answer]) => (
-          <div class="space-y-2">
-            <h3 class="font-serif text-xl">{question}</h3>
-            <p class={paragraph}>{answer}</p>
-          </div>
-        ))}
-        <a href={`${home}faq/`} class={link}>{it ? 'Consulta le FAQ su costi e sedute' : 'See the FAQs about fees and appointments'}</a>
+        <div class="min-w-0">
+          {content.faq.map(([question, answer]) => (
+            <details class="faq-item">
+              <summary class="cursor-pointer rounded-sm py-3 font-semibold text-emerald-950">{question}</summary>
+              <p class:list={[paragraph, 'pb-4']}>{answer}</p>
+            </details>
+          ))}
+          <a href={`${home}faq/`} class:list={[link, 'mt-2 inline-flex min-h-11 items-center']}>{it ? 'Consulta tutte le domande frequenti' : 'Read all frequently asked questions'}</a>
+        </div>
       </div>
     </section>
 
     <section class={section}>
       <h2 class={heading}>{it ? 'Altri percorsi di psicoterapia' : 'Related therapy services'}</h2>
-      <ul role="list">
-        {content.related.map(key => <li><a href={servicePath(lang, key)} class={link}>{services[key][lang].label}</a></li>)}
+      <ul role="list" class="grid gap-3 sm:grid-cols-2">
+        {content.related.map(key => (
+          <li>
+            <a href={servicePath(lang, key)} class:list={[link, 'cream flex min-h-11 items-center gap-3 rounded-xl p-4']}>
+              <span class="shrink-0"><HomeIcon name={relatedIcons[key]} /></span>
+              <span>{services[key][lang].label}</span>
+              <span class="ms-auto" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </section>
 
     {articles.length > 0 && (
       <div class={section}><ArticleList lang={lang} articles={articles} heading={it ? 'Articoli sul tema' : 'Articles on this topic'} /></div>
     )}
-    <section class="bg-emerald-50">
-      <div class={section}>
-        <h2 class={heading}>{it ? 'Parliamo di come iniziare' : 'Talk about getting started'}</h2>
-        <a href={contact} class={button}>{cta}</a>
+    <section class="cream">
+      <div class:list={[section, 'flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between']}>
+        <div>
+          <h2 class={heading}>{it ? 'Parliamo di come iniziare' : "Let's talk about getting started"}</h2>
+          <p class:list={[paragraph, 'max-w-prose']}>{it
+            ? 'Se vuoi parlarne, possiamo concordare un colloquio conoscitivo di 15 minuti, gratuito e senza impegno.'
+            : 'If you’d like to explore working together, we can arrange a free, no-obligation 15-minute introductory call.'}</p>
+        </div>
+        <a href={contact} class:list={[button, 'md:shrink-0']}>{cta}</a>
       </div>
     </section>
   </article>
 </BaseLayout>
+
+<style>
+  .cream { background: #f8f4ec; }
+  .sage { background: #e6efe6; }
+  .faq-item { border-block-end: 1px solid #9db5a5; }
+  .faq-item:first-child { border-block-start: 1px solid #9db5a5; }
+</style>

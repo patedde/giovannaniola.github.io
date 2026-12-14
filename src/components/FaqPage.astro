@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import HomeIcon from './HomeIcon.astro';
+
+interface Props {
+  lang: 'it' | 'en';
+  groups: { heading: string; questions: [question: string, answer: string][]; showSessionInfo?: boolean }[];
+}
+
+const { lang, groups } = Astro.props;
+const it = lang === 'it';
+const title = it ? 'FAQ - Domande frequenti' : 'FAQ - Frequently Asked Questions';
+const description = it ? 'Risposte alle domande più comuni sulla psicoterapia' : 'Answers to common questions about psychotherapy';
+const width = 'mx-auto max-w-6xl px-4 sm:px-8';
+const section = `${width} py-9 md:py-12`;
+const heading = 'mb-3 text-balance font-serif text-2xl text-emerald-950 md:text-3xl';
+const paragraph = 'leading-relaxed text-slate-700';
+---
+<BaseLayout lang={lang} title={title} description={description}>
+  <LanguageSwitch slot="langswitch" lang={lang} />
+  <LanguageSwitch slot="langswitch-mobile" lang={lang} />
+  <article>
+    <header class="bg-[#f8f4ec]">
+      <div class:list={[section, 'grid items-center gap-6 md:grid-cols-2 md:gap-9 lg:gap-12']}>
+        <div>
+          <h1 class="text-balance font-serif text-[clamp(2.5rem,5vw,4rem)] leading-[1.08] text-emerald-950">
+            {it ? 'Domande frequenti' : 'Frequently asked questions'}
+          </h1>
+          <p class="mt-3 font-serif text-xl text-emerald-900 lg:text-2xl">{it ? 'Prima di iniziare.' : 'Before getting started.'}</p>
+          <p class:list={[paragraph, 'mt-3 max-w-prose']}>{it
+            ? 'È naturale avere qualche domanda prima di intraprendere un percorso di psicoterapia. Qui trovi alcune informazioni che possono esserti utili.'
+            : 'It’s natural to have a few questions before starting psychotherapy. Here are some answers you might find helpful.'}</p>
+        </div>
+        <img src="/images/faq/conversation.webp" alt="" width="840" height="560" fetchpriority="high" class="h-auto w-full max-w-[560px] rounded-2xl" />
+      </div>
+    </header>
+
+    {groups.map(({ heading: groupHeading, questions, showSessionInfo }) => (
+      <section class:list={[showSessionInfo && 'bg-[#f8f4ec]']}>
+        <div class:list={[section, 'grid items-start gap-4 md:grid-cols-[0.8fr_1.2fr] md:gap-10 lg:gap-14']}>
+          <div>
+            <h2 class={heading}>{groupHeading}</h2>
+            {showSessionInfo && (
+              <dl class="mt-4 grid grid-cols-2 gap-2 sm:gap-3">
+                <div class="rounded-xl bg-white p-3 sm:p-4">
+                  <dt class="leading-snug text-slate-700">
+                    <span class="mb-2 flex text-emerald-800"><HomeIcon name="time" /></span>
+                    {it ? 'Durata della seduta' : 'Session length'}
+                  </dt>
+                  <dd class="mt-1 font-serif text-xl text-emerald-950">{it ? '50 minuti' : '50 minutes'}</dd>
+                </div>
+                <div class="rounded-xl bg-white p-3 sm:p-4">
+                  <dt class="leading-snug text-slate-700">
+                    <span class="mb-2 flex text-emerald-800"><HomeIcon name="payment" /></span>
+                    {it ? 'Costo per seduta' : 'Fee per session'}
+                  </dt>
+                  <dd class="mt-1 font-serif text-xl text-emerald-950">€70</dd>
+                </div>
+              </dl>
+            )}
+          </div>
+          <div class="min-w-0">
+            {questions.map(([question, answer]) => (
+              <details class="faq-item">
+                <summary class="min-h-11 cursor-pointer rounded-sm py-3 font-semibold text-emerald-950">{question}</summary>
+                <p class:list={[paragraph, 'max-w-[72ch] pb-4']}>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <section class="bg-[#e6efe6]">
+      <div class:list={[section, 'flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between']}>
+        <div>
+          <h2 class={heading}>{it ? 'Hai altre domande?' : 'Have any other questions?'}</h2>
+          <p class:list={[paragraph, 'max-w-prose']}>{it
+            ? 'Possiamo parlarne in una chiamata di 15 minuti, gratuita e senza impegno.'
+            : 'We can talk them through in a free, no-obligation 15-minute call.'}</p>
+        </div>
+        <a href={`/${lang}/#contact`} class="inline-flex min-h-11 items-center rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-950 md:shrink-0">
+          {it ? 'Richiedi un colloquio conoscitivo gratuito' : 'Request a free introductory call'}
+        </a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .faq-item { border-block-end: 1px solid #b6c8b7; }
+  .faq-item:first-child { border-block-start: 1px solid #b6c8b7; }
+  .faq-item[open] summary { color: #065f46; }
+</style>

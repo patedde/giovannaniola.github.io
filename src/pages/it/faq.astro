@@ -1,97 +1,34 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import LanguageSwitch from '../../components/LanguageSwitch.astro';
-const lang = 'it';
+import FaqPage from '../../components/FaqPage.astro';
 
-const faqs = [
+const groups = [
   {
-    question: "Come funziona la terapia con Giovanna?",
-    answer: `Mi impegno a creare un ambiente di supporto e confidenziale, dove potrai esplorare liberamente i tuoi pensieri, emozioni ed esperienze. Il mio obiettivo è adattare il percorso terapeutico alle tue esigenze specifiche e aiutarti a raggiungere i tuoi obiettivi.`
+    heading: 'Iniziare un percorso',
+    questions: [
+      ['Il colloquio conoscitivo è gratuito?', 'Sì. È una chiamata gratuita di 15 minuti, senza impegno, per conoscerci e fare domande. La seduta di psicoterapia si svolge in un incontro separato.'],
+      ['Come posso sapere se la terapia è adatta a me?', 'Puoi considerare la terapia se stai vivendo una difficoltà o se vuoi capire meglio qualcosa di te. Puoi contattarmi anche senza una diagnosi. Nei primi incontri possiamo capire insieme se il percorso risponde alle tue esigenze.'],
+      ['Cosa posso aspettarmi dal primo appuntamento?', 'Parleremo di ciò che ti porta in terapia, della tua storia e di quello che vorresti cambiare. Ti proporrò un questionario sull’umore per aiutarci a capire da dove partire. L’incontro è anche un’occasione per chiederti se ti senti a tuo agio a lavorare con me.'],
+    ],
   },
   {
-    question: "Come posso sapere se la terapia è adatta a me?",
-    answer: `La terapia può essere utile per chiunque, che tu stia affrontando difficoltà significative o desideri semplicemente un percorso di crescita personale. Non esiste una "condizione" specifica per iniziare: se la curiosità ti spinge, spesso è un buon motivo per provare.
-
-Durante la prima sessione, ti chiederò di compilare un questionario sull'umore per aiutarci a capire meglio le tue necessità. Questo ci permetterà di concentrarci sulle aree che vuoi esplorare, e di costruire insieme un approccio personalizzato.`
+    heading: 'Sedute e costi',
+    showSessionInfo: true,
+    questions: [
+      ['Quali sono i costi della terapia?', 'Una seduta individuale di 50 minuti costa €70. Se hai domande sulle modalità di pagamento, puoi chiedermelo quando mi contatti.'],
+      ['Cosa succede se devo cancellare o riprogrammare un appuntamento?', 'Per evitare eventuali addebiti, ti chiedo di avvisarmi almeno 48 ore prima. Le cancellazioni con meno di 48 ore di preavviso o gli appuntamenti mancati possono comportare un addebito. Se devo spostare un incontro, cercherò di darti il massimo preavviso possibile.'],
+    ],
   },
   {
-    question: "Ciò che condivido è confidenziale?",
-    answer: `Sì, la confidenzialità è una base fondamentale della terapia. Ti spiegherò i limiti della riservatezza durante il primo incontro, affinché tu possa sentirti sicuro nel condividere i tuoi pensieri e le tue esperienze.
-
-Tuttavia, esistono alcune circostanze in cui la confidenzialità potrebbe essere limitata, come nel caso di rischi per la tua incolumità o obblighi legali. Discuterò apertamente di queste situazioni, per garantire chiarezza e trasparenza.`
+    heading: 'Il percorso terapeutico',
+    questions: [
+      ['Come funziona la terapia con Giovanna?', 'Ti offro uno spazio accogliente e riservato in cui parlare di ciò che pensi, provi e vivi. Concordiamo gli obiettivi e adattiamo il lavoro alle tue esigenze.'],
+      ['Ciò che condivido è confidenziale?', 'Sì. Al primo incontro ti spiegherò i limiti della riservatezza, per esempio quando ci sono rischi per la tua incolumità o obblighi di legge. Possiamo parlarne insieme e chiarire i tuoi dubbi.'],
+      ['Di quante sessioni avrò bisogno?', 'Dipende dalle tue esigenze e dai tuoi obiettivi. Possiamo concordare un percorso breve o più lungo. In genere propongo di rivedere i progressi ogni 6–10 sedute per capire insieme come proseguire.'],
+      ['Perché usiamo i questionari?', 'I questionari possono aiutarci a capire come ti senti, scegliere da dove partire e osservare i cambiamenti nel tempo. Se preferisci non compilarli, troveremo insieme un’alternativa.'],
+      ['Cosa succede se voglio terminare la terapia?', 'Puoi interrompere il percorso in qualsiasi momento. Se ti va, possiamo parlarne in seduta e affrontare eventuali dubbi prima di concludere. Puoi anche comunicarmelo via email.'],
+    ],
   },
-  {
-    question: "Di quante sessioni avrò bisogno?",
-    answer: `Il numero di sessioni dipende dalle tue esigenze personali e dagli obiettivi che desideri raggiungere. Per alcuni, bastano poche sessioni per affrontare un problema specifico, mentre altri potrebbero trarre beneficio da un supporto più lungo.
-
-Generalmente, raccomando di fare una valutazione dei progressi ogni 6-10 sessioni per monitorare l'andamento della terapia e pianificare i passaggi successivi. Offro sia percorsi brevi che lunghi, a seconda delle tue preferenze.`
-  },
-  {
-    question: "Quali sono i costi della terapia?",
-    answer: `Il costo di una sessione individuale di 50 minuti è di 70 euro. Se hai domande sul prezzo o sulle modalità di pagamento, non esitare a contattarmi.`
-  },
-  {
-    question: "Il colloquio conoscitivo è gratuito?",
-    answer: `Sì. È una breve chiamata di 15 minuti, senza impegno, pensata per conoscerci e ricevere informazioni. Non costituisce una seduta di psicoterapia.`
-  },
-  {
-    question: "Cosa posso aspettarmi dal primo appuntamento?",
-    answer: `Il primo incontro è un'opportunità per esplorare insieme i tuoi obiettivi e le difficoltà che desideri affrontare. Ti farò delle domande per comprendere meglio il tuo background e le tue esperienze, in modo da sviluppare un piano personalizzato che risponda alle tue necessità.
-
-Questa sessione ti permette anche di valutare se sono la persona giusta per te. Costruire una solida relazione terapeutica è cruciale per il successo della terapia, e sarò qui per supportarti in questo processo.`
-  },
-  {
-    question: "Perché usiamo i questionari?",
-    answer: `I questionari ci aiutano a comprendere meglio il tuo stato emotivo e mentale, individuando le aree in cui potresti crescere. Servono anche a monitorare i progressi nel tempo.
-
-Se preferisci non compilare i questionari, rispetterò la tua scelta e troveremo insieme un altro modo per rendere il percorso terapeutico efficace e confortevole.`
-  },
-  {
-    question: "Cosa succede se devo cancellare o riprogrammare un appuntamento?",
-    answer: `Comprendo che la vita può essere imprevedibile. Se hai bisogno di cancellare o riprogrammare un appuntamento, ti chiedo di avvisarmi almeno 48 ore prima, per evitare eventuali addebiti.
-
-Le cancellazioni con meno di 48 ore di preavviso o gli appuntamenti mancati potrebbero comportare un addebito. In caso di necessità da parte mia di riprogrammare un incontro, cercherò di darti il massimo preavviso possibile.`
-  },
-  {
-    question: "Cosa succede se voglio terminare la terapia?",
-    answer: `Se desideri interrompere la terapia, sei libero di farlo in qualsiasi momento. Ti invito, se possibile, a parlarne insieme durante una sessione, così da favorire una chiusura serena e affrontare eventuali dubbi o preoccupazioni. Se preferisci, puoi anche comunicarmelo via email, nel modo per te più semplice e comodo.`
-  }
-];
+] satisfies import('astro').ComponentProps<typeof FaqPage>['groups'];
 ---
 
-<BaseLayout lang={lang} title="FAQ - Domande frequenti" description="Risposte alle domande più comuni sulla psicoterapia">
-  <Fragment slot="langswitch"><LanguageSwitch lang={lang} /></Fragment>
-  <Fragment slot="langswitch-mobile"><LanguageSwitch lang={lang} /></Fragment>
-   
-  <article class="max-w-4xl mx-auto px-4 py-12">
-    <img
-      src="/images/faq-880.webp"
-      srcset="/images/faq-480.webp 480w, /images/faq-880.webp 880w, /images/faq-1760.webp 1760w"
-      sizes="(min-width: 896px) 864px, calc(100vw - 32px)"
-      alt=""
-      width="880"
-      height="219"
-      class="rounded-2xl w-full h-auto mb-10 shadow-sm"
-    />
-    
-    <div class="mb-12">
-      <h1 class="font-serif text-3xl md:text-4xl mb-6">Domande Frequenti sulla Terapia</h1>
-      <p class="text-lg text-slate-700 leading-relaxed">Qui sotto troverai le risposte ad alcune delle domande più comuni sui miei servizi di terapia.</p>
-    </div>
-    
-    <div class="space-y-8">
-      {faqs.map((faq) => (
-        <div class="border-b pb-8">
-          <h2 class="font-serif text-xl md:text-2xl mb-4 text-slate-900">{faq.question}</h2>
-          <p class="text-slate-700 leading-relaxed whitespace-pre-line">{faq.answer}</p>
-        </div>
-      ))}
-    </div>
-
-    <div class="mt-12 p-6 bg-slate-50 rounded-xl border border-slate-200">
-      <a href="/it/#contact" class="inline-flex min-h-11 items-center rounded bg-emerald-700 px-5 py-3 font-medium text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
-        Richiedi un colloquio conoscitivo gratuito
-      </a>
-    </div>
-  </article>
-</BaseLayout>
+<FaqPage lang="it" groups={groups} />

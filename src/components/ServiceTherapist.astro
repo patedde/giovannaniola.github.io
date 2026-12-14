@@ -1,0 +1,30 @@
+---
+import { professionalRegistration } from '../lib/professional-registration.mjs';
+
+interface Props {
+  lang: 'it' | 'en';
+  introduction: string;
+}
+
+const { lang, introduction } = Astro.props;
+const it = lang === 'it';
+---
+<section class="bg-[#f8f4ec]">
+  <div class="mx-auto grid max-w-6xl gap-5 px-4 py-9 sm:grid-cols-[minmax(0,200px)_minmax(0,1fr)] sm:items-center sm:px-8 md:gap-9 md:py-11">
+    <img src="/images/about-480.webp" srcset="/images/about-480.webp 480w, /images/about-880.webp 880w"
+      sizes="(min-width: 640px) 200px, (min-width: 292px) 260px, calc(100vw - 32px)"
+      alt="Giovanna Niola" width="480" height="319" loading="lazy"
+      class="h-auto w-full max-w-[260px] rounded-2xl"
+    />
+    <div class="max-w-[72ch]">
+      <h2 class="mb-3 text-balance font-serif text-2xl text-emerald-950 md:text-3xl">
+        {it ? 'Chi ti accompagna nel percorso' : "Who you'll be working with"}
+      </h2>
+      <p class="leading-relaxed text-slate-700">{introduction}</p>
+      <p class="mt-2 leading-relaxed text-slate-700">{professionalRegistration[lang]}</p>
+      <a href={`/${lang}/about/`} class="mt-2 inline-flex min-h-11 items-center font-semibold text-emerald-800 underline underline-offset-4 hover:text-emerald-950">
+        {it ? 'Scopri di più su di me' : 'More about me and my training'}
+      </a>
+    </div>
+  </div>
+</section>

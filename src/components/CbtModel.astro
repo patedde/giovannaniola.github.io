@@ -1,0 +1,88 @@
+---
+interface Props {
+  context: string;
+  areas: [string, string, string, string];
+  description: string;
+}
+const { context, areas, description } = Astro.props;
+---
+<figure class="rounded-2xl bg-white p-2 sm:p-5">
+  <div aria-hidden="true" class="rounded-xl bg-[#e6efe6] p-3 text-center font-semibold text-emerald-950 sm:p-4">
+    {context}
+  </div>
+  <div aria-hidden="true" class="flex justify-center py-1 text-emerald-800">
+    <svg width="20" height="28" viewBox="0 0 20 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 3v22M6 7l4-4 4 4m-8 14 4 4 4-4" />
+    </svg>
+  </div>
+  <div aria-hidden="true" class="model-grid rounded-xl border border-emerald-800 bg-[#f8f4ec] p-2 text-emerald-950 sm:p-4">
+    {areas.map((area, index) => (
+      <div class:list={['model-area', `area-${index + 1}`]}>{area}</div>
+    ))}
+    <div class="arrow horizontal top-arrow"></div>
+    <div class="arrow horizontal bottom-arrow"></div>
+    <div class="arrow vertical left-arrow"></div>
+    <div class="arrow vertical right-arrow"></div>
+  </div>
+  <figcaption class="mt-4 leading-relaxed text-slate-700">{description}</figcaption>
+</figure>
+
+<style>
+  .model-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(1.75rem, 5vw, 3rem) minmax(0, 1fr);
+    grid-template-rows: 1fr 2rem 1fr;
+    align-items: stretch;
+  }
+  .model-area {
+    display: grid;
+    place-items: center;
+    min-height: 3.75rem;
+    padding: 0.4rem;
+    border-radius: 0.65rem;
+    background: white;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .area-1 { grid-area: 1 / 1; }
+  .area-2 { grid-area: 1 / 3; }
+  .area-3 { grid-area: 3 / 1; }
+  .area-4 { grid-area: 3 / 3; }
+  .top-arrow { grid-area: 1 / 2; }
+  .bottom-arrow { grid-area: 3 / 2; }
+  .left-arrow { grid-area: 2 / 1; }
+  .right-arrow { grid-area: 2 / 3; }
+  .arrow {
+    position: relative;
+    place-self: center;
+    width: 68%;
+    height: 2px;
+    background: currentColor;
+    color: #28634e;
+  }
+  .vertical {
+    width: 2px;
+    height: 58%;
+  }
+  .arrow::before,
+  .arrow::after {
+    position: absolute;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-block-start: 2px solid;
+    border-inline-end: 2px solid;
+    content: "";
+  }
+  .horizontal::before { inset: -2px auto auto 0; transform: rotate(-135deg); }
+  .horizontal::after { inset: -2px 0 auto auto; transform: rotate(45deg); }
+  .vertical::before { inset: 0 auto auto -2px; transform: rotate(-45deg); }
+  .vertical::after { inset: auto auto 0 -2px; transform: rotate(135deg); }
+  @media (max-width: 420px) {
+    .model-grid {
+      grid-template-columns: minmax(0, 0.94fr) 1rem minmax(0, 1.06fr);
+      padding-inline: 0.25rem;
+    }
+    .model-area { padding-inline: 0.125rem; }
+  }
+</style>

@@ -3,149 +3,189 @@ import ArticleList from './ArticleList.astro';
 import { publishedArticles } from '../lib/blog';
 import { practicePaths, servicePath, services } from '../lib/localized-pages.mjs';
 import ContactForm from './ContactForm.astro';
+import HomeIcon, { type HomeIconName } from './HomeIcon.astro';
 
 type Entry = [heading: string, text: string];
-type ServiceKey = keyof typeof services;
-type ServiceEntry = [...Entry, service?: ServiceKey];
-type LinkedSection = { heading: string; paragraphs: string[]; link: string };
+type LinkedEntry = [...Entry, link: string];
+type IconEntry = [icon: HomeIconName, ...Entry];
+type ServiceEntry = [...IconEntry, service?: keyof typeof services];
+
 interface Props {
   lang: 'it' | 'en';
   content: {
-    hero: { heading: string; paragraphs: string[]; cta: string; note: string };
+    hero: { subtitle: string; location: string; statement: string; intro: string; cta: string; note: string };
     credentials: string[];
-    expertise: { heading: string; intro: string; entries: ServiceEntry[] };
-    approach: LinkedSection & {
-      methods: { heading: string; paragraphs: string[]; service?: ServiceKey }[];
-      complement: string;
-    };
-    about: LinkedSection;
-    options: { heading: string; inPerson: Entry; practiceLink: string; online: Entry; note: string };
-    journey: { heading: string; steps: Entry[]; note: string };
+    expertise: { heading: string; entries: ServiceEntry[] };
+    approach: { heading: string; cbt: LinkedEntry; schema: LinkedEntry; complement: string };
+    about: { heading: string; text: string; link: string };
+    options: { heading: string; inPerson: LinkedEntry; online: LinkedEntry; note: string };
+    journey: { heading: string; steps: IconEntry[] };
     faq: { heading: string; entries: Entry[]; link: string };
-    contact: { heading: string; paragraphs: string[]; formHeading: string; warning: string };
+    contact: { heading: string; text: string; formHeading: string; warning: string };
   };
 }
 
 const { lang, content } = Astro.props;
 const recent = (await publishedArticles(lang)).slice(0, 3);
 const { hero, credentials, expertise, approach, about, options, journey, faq, contact } = content;
-const section = 'mx-auto max-w-5xl px-4 py-10 md:py-14';
-const headingClass = 'mb-4 font-serif text-2xl md:text-3xl';
+const credentialIcons = ['registration', 'accreditation', 'experience', 'languages'] as const;
+const methods = [
+  { entry: approach.cbt, art: 'cbt', href: `/${lang}/cbt/` },
+  { entry: approach.schema, art: 'schema', href: servicePath(lang, 'schema') },
+];
+const formats = [
+  { entry: options.inPerson, href: practicePaths[lang], studio: true },
+  { entry: options.online, href: servicePath(lang, 'online'), studio: false },
+];
+const section = 'mx-auto max-w-6xl px-4 py-10 sm:px-8 md:py-14';
+const headingClass = 'mb-6 font-serif text-2xl text-emerald-950 md:text-3xl';
 const paragraph = 'leading-relaxed text-slate-700';
-const link = 'inline-flex min-h-11 items-center font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-800';
+const link = 'font-semibold text-emerald-800 underline underline-offset-4 hover:text-emerald-950';
+const cardLink = `${link} mt-auto self-start py-2`;
 ---
-<section class="mx-auto grid max-w-5xl items-center gap-8 px-4 py-8 md:grid-cols-2 md:gap-10 md:py-12">
-  <div class="space-y-4">
-    <h1 class="font-serif text-3xl md:text-4xl">{hero.heading}</h1>
-    {hero.paragraphs.map((text, index) => (
-      <p class:list={[paragraph, index === 0 && 'text-lg font-medium']}>{text}</p>
-    ))}
-    <a href="#contact" class="inline-flex min-h-11 items-center rounded bg-emerald-700 px-5 py-3 font-medium text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
-      {hero.cta}
-    </a>
-    <p class="text-sm text-slate-700">{hero.note}</p>
+<section class="cream">
+  <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-8 md:grid-cols-[1.15fr_1fr] md:gap-10 md:py-12 lg:gap-16">
+    <div class="space-y-5">
+      <div>
+        <h1 class="text-balance font-serif text-[clamp(2.5rem,5vw,4rem)] leading-[1.08] text-emerald-950">Giovanna Niola</h1>
+        <p class="mt-2 font-serif text-2xl text-emerald-900 lg:text-3xl">{hero.subtitle}</p>
+        <p class="mt-3 text-xs font-semibold uppercase tracking-widest text-emerald-800">{hero.location}</p>
+      </div>
+      <p class="max-w-lg text-lg font-medium leading-relaxed text-emerald-950">{hero.statement}</p>
+      <p class:list={[paragraph, 'max-w-lg']}>{hero.intro}</p>
+      <div>
+        <a href="#contact" class="inline-flex min-h-11 items-center gap-3 rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-950">
+          {hero.cta}<span aria-hidden="true">↓</span>
+        </a>
+        <p class:list={[paragraph, 'mt-2']}>{hero.note}</p>
+      </div>
+    </div>
+    <div class="portrait-frame mx-auto w-full max-w-[440px]">
+      <img
+        src="/images/hero-768.webp"
+        srcset="/images/hero-480.webp 480w, /images/hero-768.webp 768w, /images/hero-1024.webp 1024w"
+        sizes="(min-width: 1152px) 440px, (min-width: 768px) 42vw, (min-width: 504px) 440px, calc(100vw - 32px)"
+        alt="Giovanna Niola"
+        width="768"
+        height="1152"
+        fetchpriority="high"
+        class="hero-portrait w-full rounded-[1.25rem] object-cover"
+      />
+    </div>
   </div>
-  <img
-    src="/images/hero-768.webp"
-    srcset="/images/hero-480.webp 480w, /images/hero-768.webp 768w, /images/hero-1024.webp 1024w"
-    sizes="(min-width: 392px) 360px, calc(100vw - 32px)"
-    alt="Giovanna Niola"
-    width="768"
-    height="1152"
-    class="mx-auto h-auto w-full max-w-[360px] rounded-2xl"
-  />
 </section>
 
-<div class="bg-emerald-50">
-  <ul class="mx-auto grid max-w-5xl gap-2 px-4 py-5 text-center font-medium text-emerald-900 sm:grid-cols-2 lg:grid-cols-4 lg:items-center lg:gap-6">
-    {credentials.map((credential) => <li>{credential}</li>)}
+<div class="sage">
+  <ul class="mx-auto grid max-w-6xl gap-x-7 gap-y-4 px-4 py-5 text-emerald-950 sm:grid-cols-2 sm:px-8 lg:grid-cols-[2.4fr_1fr_1fr_1fr] lg:items-center">
+    {credentials.map((credential, index) => (
+      <li class="flex items-center gap-3">
+        <span class="shrink-0 text-emerald-800"><HomeIcon name={credentialIcons[index]} /></span>
+        <span class="font-medium">{credential}</span>
+      </li>
+    ))}
   </ul>
 </div>
 
 <section id="services" class={section}>
   <h2 class={headingClass}>{expertise.heading}</h2>
-  <p class:list={[paragraph, 'max-w-3xl']}>{expertise.intro}</p>
-  <div class="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-    {expertise.entries.map(([heading, text, service]) => (
-      <div class="border-t border-slate-200 pt-4">
-        <h3 class="mb-2 font-serif text-xl">{service ? <a href={servicePath(lang, service)} class={link}>{heading}</a> : heading}</h3>
+  <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {expertise.entries.map(([icon, heading, text, service]) => (
+      <article class="cream rounded-2xl p-4 sm:p-5">
+        <span class="icon-tile mb-2"><HomeIcon name={icon} /></span>
+        <h3 class="mb-1 font-serif text-xl text-emerald-950">
+          {service ? <a href={servicePath(lang, service)} class={link}>{heading}</a> : heading}
+        </h3>
         <p class={paragraph}>{text}</p>
-      </div>
+      </article>
     ))}
   </div>
 </section>
 
-<section class="bg-slate-50">
+<section class="cream">
   <div class={section}>
     <h2 class={headingClass}>{approach.heading}</h2>
-    <div class="max-w-3xl space-y-4">
-      {approach.paragraphs.map((text) => <p class={paragraph}>{text}</p>)}
-    </div>
-    <div class="my-6 grid gap-6 md:grid-cols-2 md:gap-10">
-      {approach.methods.map(({ heading, paragraphs, service }) => (
-        <div class="space-y-3 border-t border-slate-200 pt-4">
-          <h3 class="font-serif text-xl">{service ? <a href={servicePath(lang, service)} class={link}>{heading}</a> : heading}</h3>
-          {paragraphs.map((text) => <p class={paragraph}>{text}</p>)}
-        </div>
+    <div class="grid gap-5 md:grid-cols-2">
+      {methods.map(({ entry: [heading, text, label], art, href }) => (
+        <article class="visual-card">
+          <img src={`/images/home/${art}.svg`} alt="" width="480" height="192" loading="lazy" class="card-art" />
+          <div class="card-copy">
+            <h3 class="font-serif text-xl text-emerald-950">{heading}</h3>
+            <p class={paragraph}>{text}</p>
+            <a href={href} class={cardLink}>{label}</a>
+          </div>
+        </article>
       ))}
     </div>
-    <div class="max-w-3xl space-y-4">
-      <p class={paragraph}>{approach.complement}</p>
-      <a href={`/${lang}/cbt/`} class={link}>{approach.link}</a>
-    </div>
+    <p class:list={[paragraph, 'mt-5']}>{approach.complement}</p>
   </div>
 </section>
 
-<section class={section}>
-  <h2 class={headingClass}>{about.heading}</h2>
-  <div class="max-w-3xl space-y-4">
-    {about.paragraphs.map((text) => <p class={paragraph}>{text}</p>)}
-    <a href={`/${lang}/about/`} class={link}>{about.link}</a>
+<section class:list={[section, 'grid items-center gap-6 md:grid-cols-[0.8fr_1fr] md:gap-12']}>
+  <img
+    src="/images/about-480.webp"
+    width="480" height="319" alt="Giovanna Niola" loading="lazy" class="w-full rounded-2xl"
+  />
+  <div>
+    <h2 class={headingClass}>{about.heading}</h2>
+    <p class:list={[paragraph, 'mb-3 max-w-prose']}>{about.text}</p>
+    <a href={`/${lang}/about/`} class:list={[link, 'inline-block py-2']}>{about.link}</a>
   </div>
 </section>
 
-<section class="bg-emerald-50">
+<section class="sage">
   <div class={section}>
     <h2 class={headingClass}>{options.heading}</h2>
-    <div class="grid gap-6 md:grid-cols-2 md:gap-10">
-      <div>
-        <h3 class="mb-2 font-serif text-xl">{options.inPerson[0]}</h3>
-        <p class={paragraph}>{options.inPerson[1]}</p>
-        <a href={practicePaths[lang]} class={link}>{options.practiceLink}</a>
-      </div>
-      <div>
-        <h3 class="mb-2 font-serif text-xl"><a href={servicePath(lang, 'online')} class={link}>{options.online[0]}</a></h3>
-        <p class={paragraph}>{options.online[1]}</p>
-      </div>
+    <div class="grid gap-5 md:grid-cols-2">
+      {formats.map(({ entry: [heading, text, label], href, studio }) => (
+        <article class="visual-card">
+          {studio ? (
+            <img src="/images/practice-illustration-400.webp"
+              srcset="/images/practice-illustration-400.webp 400w, /images/practice-illustration-800.webp 800w"
+              sizes="(min-width: 1152px) 534px, (min-width: 768px) 46vw, (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)"
+              alt={lang === 'it' ? 'Illustrazione di due poltrone in uno spazio di terapia' : 'Illustration of two armchairs in a therapy space'}
+              width="400" height="267" loading="lazy" class="card-art"
+            />
+          ) : (
+            <img src="/images/home/online.svg" alt="" width="480" height="192" loading="lazy" class="card-art" />
+          )}
+          <div class="card-copy">
+            <h3 class="font-serif text-xl text-emerald-950">{heading}</h3>
+            <p class={paragraph}>{text}</p>
+            <a href={href} class={cardLink}>{label}</a>
+          </div>
+        </article>
+      ))}
     </div>
-    <p class:list={[paragraph, 'mt-6 max-w-3xl font-medium']}>{options.note}</p>
+    <p class:list={[paragraph, 'mt-5 font-medium']}>{options.note}</p>
   </div>
 </section>
 
 <section class={section}>
   <h2 class={headingClass}>{journey.heading}</h2>
-  <ol class="grid gap-6 md:grid-cols-3">
-    {journey.steps.map(([heading, text], index) => (
-      <li class="border-t border-slate-200 pt-4">
-        <h3 class="mb-2 font-serif text-xl">{index + 1}. {heading}</h3>
-        <p class={paragraph}>{text}</p>
+  <ol class="grid gap-3 md:grid-cols-3">
+    {journey.steps.map(([icon, heading, text], index) => (
+      <li class="cream flex items-start gap-3 rounded-2xl p-4 sm:p-5">
+        <span class="icon-tile shrink-0"><HomeIcon name={icon} /></span>
+        <div>
+          <h3 class="mb-1 font-serif text-xl text-emerald-950">{index + 1}. {heading}</h3>
+          <p class={paragraph}>{text}</p>
+        </div>
       </li>
     ))}
   </ol>
-  <p class:list={[paragraph, 'mt-6']}>{journey.note}</p>
 </section>
 
-<section class="bg-slate-50">
-  <div class={section}>
+<section class="cream">
+  <div class:list={[section, 'grid gap-3 md:grid-cols-[0.8fr_1.2fr] md:gap-10']}>
     <h2 class={headingClass}>{faq.heading}</h2>
-    <div class="max-w-3xl space-y-5">
+    <div class="min-w-0">
       {faq.entries.map(([question, answer]) => (
-        <div>
-          <h3 class="mb-1 font-serif text-xl">{question}</h3>
-          <p class={paragraph}>{answer}</p>
-        </div>
+        <details class="faq-item">
+          <summary class="cursor-pointer rounded-sm py-3 font-semibold text-emerald-950">{question}</summary>
+          <p class:list={[paragraph, 'pb-4']}>{answer}</p>
+        </details>
       ))}
-      <a href={`/${lang}/faq/`} class={link}>{faq.link}</a>
+      <a href={`/${lang}/faq/`} class:list={[link, 'mt-3 inline-block py-2']}>{faq.link}</a>
     </div>
   </div>
 </section>
@@ -153,11 +193,65 @@ const link = 'inline-flex min-h-11 items-center font-medium text-emerald-700 und
 {recent.length > 0 && (
   <div class={section}><ArticleList lang={lang} articles={recent} heading={lang === 'it' ? 'Articoli recenti' : 'Recent articles'} /></div>
 )}
-<section id="contact" aria-labelledby="contact-heading" tabindex="-1" class={section}>
-  <h2 id="contact-heading" class={headingClass}>{contact.heading}</h2>
-  <div class="max-w-3xl space-y-3">
-    {contact.paragraphs.map((text) => <p class={paragraph}>{text}</p>)}
+<section id="contact" aria-labelledby="contact-heading" tabindex="-1" class="sage">
+  <div class:list={[section, 'grid items-start gap-6 md:grid-cols-[1fr_2fr] md:gap-10 lg:gap-16']}>
+    <div>
+      <h2 id="contact-heading" class={headingClass}>{contact.heading}</h2>
+      <p class={paragraph}>{contact.text}</p>
+    </div>
+    <div class="min-w-0 rounded-2xl bg-white p-4 sm:p-7">
+      <h3 id="contact-form-heading" class="mb-4 font-serif text-xl text-emerald-950">{contact.formHeading}</h3>
+      <ContactForm lang={lang} warning={contact.warning} />
+    </div>
   </div>
-  <h3 id="contact-form-heading" class="mb-4 mt-8 font-serif text-xl">{contact.formHeading}</h3>
-  <ContactForm lang={lang} warning={contact.warning} />
 </section>
+
+<style>
+  .cream { background: #f8f4ec; }
+  .sage { background: #e6efe6; }
+  .portrait-frame {
+    padding: 0.5rem;
+    background: #d7e5d7;
+    border-radius: 1.65rem;
+  }
+  .hero-portrait {
+    aspect-ratio: 4 / 4.5;
+    height: auto;
+    object-position: center 42%;
+  }
+  .icon-tile {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    background: #e0ebdf;
+    color: #155740;
+  }
+  .visual-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: white;
+  }
+  .card-art {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 2;
+    object-fit: cover;
+  }
+  .card-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.25rem 0.75rem;
+  }
+  .faq-item {
+    border-bottom: 1px solid #b6c8b7;
+  }
+  .faq-item:first-child {
+    border-top: 1px solid #b6c8b7;
+  }
+</style>

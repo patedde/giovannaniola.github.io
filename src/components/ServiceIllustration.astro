@@ -1,164 +1,76 @@
 ---
-import type { ServiceKey } from '../content/services/types';
+import CbtModel from './CbtModel.astro';
+import HomeIcon, { type HomeIconName } from './HomeIcon.astro';
 
 interface Props {
   lang: 'it' | 'en';
-  service: ServiceKey;
+  service: 'adhd' | 'schema' | 'anxiety';
 }
 
 const { lang, service } = Astro.props;
-const illustrations = {
-  adhd: {
-    height: 236,
-    paths: [
-      'M4 13l3 3 6-7m-9 12h16M15 10h5',
-      'M3 9h18v12H3zM3 9V5h7l3 4',
-      'M7 3h12v14H7zM4 7H2v14h12v-2M10 8h6m-6 4h6',
-      'M4 5h16v14H4zM10 8l5 4-5 4z',
-      'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 4v5l3 2',
-      'M2 14h4l3-7 4 12 3-7h6',
-    ],
-    boxes: [
-      [10, 10, 146, 66], [164, 10, 146, 66],
-      [10, 85, 146, 66], [164, 85, 146, 66],
-      [10, 160, 146, 66], [164, 160, 146, 66],
-    ],
-    it: {
-      title: 'Sei aspetti da osservare nella vita quotidiana',
-      labels: [['Pianificazione'], ['Organizzazione'], ['Memoria', 'di lavoro'], ['Avvio dei', 'compiti'], ['Gestione', 'del tempo'], ['Regolazione', 'emotiva']],
-      caption: 'Le funzioni esecutive aiutano a pianificare, organizzare, tenere a mente informazioni mentre le usi, iniziare un compito e gestire il tempo. Anche la regolazione delle emozioni può richiedere attenzione. Le esigenze e i supporti utili variano da persona a persona.',
-    },
-    en: {
-      title: 'Six areas to notice in everyday life',
-      labels: [['Planning'], ['Organisation'], ['Working', 'memory'], ['Task', 'initiation'], ['Time', 'management'], ['Emotional', 'regulation']],
-      caption: 'Executive functions help you plan, organise, hold information in mind while you use it, start tasks and manage time. Managing emotions can also take effort. Support needs vary from person to person.',
-    },
-  },
-  schema: {
-    height: 250,
-    boxes: [[10, 10, 145, 52], [165, 10, 145, 52], [70, 85, 180, 34], [70, 142, 180, 40], [45, 205, 230, 34]],
-    it: {
-      title: 'Come può svilupparsi uno schema',
-      labels: [['Esperienze', 'precoci'], ['Bisogni', 'emotivi'], ['Schemi'], ['Risposte di coping'], ['Dinamiche attuali']],
-      caption: 'Le prime esperienze e il modo in cui sono stati accolti i tuoi bisogni emotivi possono contribuire alla formazione degli schemi. Quando uno schema si attiva, puoi cercare di proteggerti in modi che possono influenzare le tue reazioni e relazioni di oggi. Anche le circostanze attuali contano.',
-    },
-    en: {
-      title: 'How a schema can develop',
-      labels: [['Early', 'experiences'], ['Emotional', 'needs'], ['Schemas'], ['Coping responses'], ['Present-day patterns']],
-      caption: 'Early experiences and how your emotional needs were met can help shape schemas. When a schema is activated, your ways of coping can influence how you respond and relate to others today. Current circumstances also matter.',
-    },
-  },
-  anxiety: {
-    height: 238,
-    boxes: [[92, 10, 136, 43], [27, 84, 121, 51], [172, 84, 121, 51], [172, 175, 121, 51], [27, 175, 121, 51]],
-    it: {
-      title: 'Come può mantenersi l’ansia',
-      labels: [['Situazione'], ['Pensieri'], ['Emozioni'], ['Sensazioni', 'fisiche'], ['Azioni']],
-      caption: 'Una situazione può attivare pensieri di pericolo, emozioni e sensazioni fisiche. Questi elementi possono influenzarsi a vicenda. Risposte come l’evitamento possono ridurre il disagio sul momento e alimentare le aspettative di pericolo nel tempo.',
-    },
-    en: {
-      title: 'How the anxiety cycle can continue',
-      labels: [['Trigger'], ['Thoughts'], ['Emotions'], ['Physical', 'sensations'], ['Behavioural', 'responses']],
-      caption: 'A trigger can bring on threat-related thoughts, emotions and physical sensations. These can influence one another. Responses such as avoidance can ease distress in the short term and reinforce expectations of danger over time.',
-    },
-  },
-  online: {
-    height: 234,
-    paths: [
-      'M3 4h18v12H9l-5 4v-4H3zM7 8h10M7 12h7',
-      'M3 5h18v13H3zM1 21h22m-14-9 2 2 4-4',
-      'M2 5h14v14H2zM16 10l6-3v10l-6-3M7 10a2 2 0 1 0 4 0 2 2 0 0 0-4 0m-1 6c1-3 5-3 6 0',
-    ],
-    boxes: [[10, 10, 300, 58], [10, 88, 300, 58], [10, 166, 300, 58]],
-    it: {
-      title: 'Come iniziare la psicoterapia online',
-      labels: [['Colloquio conoscitivo', '15 minuti, gratuito'], ['Organizza il collegamento', 'Spazio riservato e dispositivo'], ['Prima seduta in video', '50 minuti, individuale']],
-      caption: 'Nel colloquio gratuito di 15 minuti puoi fare domande. Se decidi di proseguire e il formato risponde alle tue esigenze, concordiamo come collegarci. Scegli uno spazio riservato e un dispositivo con videocamera e microfono. La prima seduta individuale in video dura 50 minuti.',
-    },
-    en: {
-      title: 'Getting started with online therapy',
-      labels: [['Introductory call', 'Free, 15 minutes'], ['Get set up', 'Private space and device'], ['First video appointment', 'Individual, 50 minutes']],
-      caption: 'The free 15-minute call is a chance to ask questions. If you decide to go ahead and the format suits your needs, we agree how to connect. Set aside a private space and use a device with a camera and microphone. Your first individual video appointment lasts 50 minutes.',
-    },
-  },
-};
-const illustration = illustrations[service];
-const { title, labels, caption } = illustration[lang];
-const iconLeft = service === 'online';
+const it = lang === 'it';
+const executiveIcons: HomeIconName[] = ['accreditation', 'organisation', 'memory', 'begin', 'time', 'mood'];
+const executive = it ? [
+  ['Pianificazione', 'Decidere quali passi servono per raggiungere un obiettivo.'],
+  ['Organizzazione', 'Tenere in ordine ciò che serve e ritrovarlo al momento giusto.'],
+  ['Memoria di lavoro', 'Tenere a mente informazioni mentre le usi.'],
+  ['Avvio dei compiti', 'Cominciare anche quando il primo passo è poco chiaro.'],
+  ['Gestione del tempo', 'Stimare quanto dura un’attività e quanto tempo hai a disposizione.'],
+  ['Regolazione emotiva', 'Gestire emozioni intense può richiedere più energie quando le funzioni esecutive sono sotto pressione.'],
+] : [
+  ['Planning', 'Working out which steps you need to reach a goal.'],
+  ['Organisation', 'Keeping track of what you need and finding it when you need it.'],
+  ['Working memory', 'Holding information in mind while you use it.'],
+  ['Task initiation', 'Starting a task, including when the first step is unclear.'],
+  ['Time management', 'Estimating how long a task might take and how much time you have.'],
+  ['Emotional regulation', 'Managing intense feelings can take more effort alongside executive functioning difficulties.'],
+];
+const schema = it
+  ? ['Esperienze precoci e successive', 'Bisogni emotivi', 'Schemi', 'Risposte di protezione', 'Dinamiche attuali']
+  : ['Early and later experiences', 'Emotional needs', 'Schemas', 'Coping responses', 'Present-day patterns'];
+const schemaDescription = it
+  ? 'Esperienze precoci e successive e bisogni emotivi possono contribuire a formare schemi. Gli schemi possono orientare le risposte di protezione, che influenzano le dinamiche attuali. Le frecce a doppia punta mostrano che anche ciò che succede oggi può rafforzare o mettere in discussione uno schema.'
+  : 'Early and later experiences and emotional needs can help shape schemas. Schemas can influence coping responses and present-day patterns. The two-way arrows show how what happens now can also reinforce or challenge an existing schema.';
+const anxietyAreas: [string, string, string, string] = it
+  ? ['Emozioni', 'Interpretazioni', 'Sensazioni fisiche', 'Comportamenti']
+  : ['Emotions', 'Interpretations', 'Physical sensations', 'Behaviours'];
 ---
-
-<figure class="mx-auto my-6 max-w-md overflow-hidden rounded-xl border border-emerald-900/20 bg-[#faf7f1] p-1 sm:p-4" data-service-illustration={service}>
-  <figcaption class="px-2 pt-2 text-slate-700">
-    <strong class="block text-base text-emerald-900">{title}</strong>
-    <p class="mt-1 text-sm leading-relaxed">{caption}</p>
-  </figcaption>
-  <svg
-    class="mt-2 block h-auto w-full"
-    viewBox={`0 0 320 ${illustration.height}`}
-    width="320"
-    height={illustration.height}
-    aria-hidden="true"
-    focusable="false"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <defs>
-      <marker id="service-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
-        <path d="M1 1l5 2.5L1 6" fill="none" stroke="#1b6654" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-      </marker>
-    </defs>
-
-    {service === 'schema' && (
-      <g fill="none" stroke="#1b6654" stroke-width="1.5" marker-end="url(#service-arrow)">
-        <path d="M83 62c0 11 31 9 46 20" />
-        <path d="M238 62c0 11-31 9-46 20" />
-        <path d="M160 119v19" />
-        <path d="M160 182v19" />
-      </g>
-    )}
-
-    {service === 'anxiety' && (
-      <g fill="none" stroke="#1b6654" stroke-width="1.5" marker-end="url(#service-arrow)">
-        <path d="M160 53v12H88v15" />
-        <path d="M148 110h20" />
-        <path d="M232 135v36" />
-        <path d="M172 201h-20" />
-        <path d="M88 175v-36" />
-      </g>
-    )}
-
-    {service === 'online' && (
-      <g fill="none" stroke="#1b6654" stroke-width="1.5" marker-end="url(#service-arrow)">
-        <path d="M42 68v16" />
-        <path d="M42 146v16" />
-      </g>
-    )}
-
-    {illustration.boxes.map(([x, y, w, h], index) => {
-      const centreX = x + w / 2;
-      const centreY = y + h / 2;
-      const lines = labels[index];
-      const textX = iconLeft ? x + 65 : centreX;
-      const labelCentre = service === 'adhd' ? y + 44 : centreY;
-      const textY = labelCentre + (lines.length === 2 ? -4 : 5);
-      const iconX = iconLeft ? x + 19 : centreX - 12;
-      const iconY = iconLeft ? centreY - 12 : y + 5;
-      return (
-        <g>
-          <rect x={x} y={y} width={w} height={h} rx="10" fill={index % 2 ? '#f4eee3' : '#e5eee4'} stroke="#a9bdae" />
-          {'paths' in illustration && (
-            <path
-              d={illustration.paths[index]}
-              transform={`translate(${iconX} ${iconY})`}
-              fill="none" stroke="#1b6654" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
-            />
-          )}
-          <text x={textX} y={textY} text-anchor={iconLeft ? 'start' : 'middle'} fill="#153d32" font-family="system-ui, sans-serif" font-size="15" font-weight="600">
-            {lines.map((line, position) => (
-              <tspan x={textX} dy={position ? 17 : 0} font-weight={service === 'online' && position ? '400' : '600'}>{line}</tspan>
-            ))}
-          </text>
-        </g>
-      );
-    })}
-  </svg>
-</figure>
+{service === 'adhd' && (
+  <dl aria-label={it ? 'Funzioni esecutive e regolazione emotiva' : 'Executive functions and emotional regulation'} class="grid gap-2 sm:grid-cols-2" data-service-illustration="adhd">
+    {executive.map(([name, text], index) => (
+      <div class="rounded-xl bg-white p-3 sm:p-4">
+        <dt class="mb-1 flex items-start gap-2 font-semibold text-emerald-950">
+          <span class="shrink-0 text-emerald-800"><HomeIcon name={executiveIcons[index]} /></span>
+          {name}
+        </dt>
+        <dd class="leading-relaxed text-slate-700">{text}</dd>
+      </div>
+    ))}
+  </dl>
+)}
+{service === 'schema' && (
+  <figure class="rounded-2xl bg-white p-4 sm:p-5" data-service-illustration="schema">
+    <div aria-hidden="true" class="grid grid-cols-2 items-stretch gap-x-2 gap-y-1 text-center font-semibold text-emerald-950">
+      <div class="rounded-xl bg-[#f8f4ec] p-2 sm:p-3">{schema[0]}</div>
+      <div class="rounded-xl bg-[#f8f4ec] p-2 sm:p-3">{schema[1]}</div>
+      <span class="col-span-2 text-emerald-800">↘ &nbsp; ↙</span>
+      <div class="col-span-2 rounded-xl bg-[#e6efe6] p-2 sm:p-3">{schema[2]}</div>
+      <span class="col-span-2 text-emerald-800">↕</span>
+      <div class="col-span-2 rounded-xl bg-[#f8f4ec] p-2 sm:p-3">{schema[3]}</div>
+      <span class="col-span-2 text-emerald-800">↕</span>
+      <div class="col-span-2 rounded-xl bg-[#e6efe6] p-2 sm:p-3">{schema[4]}</div>
+    </div>
+    <figcaption class="mt-4 leading-relaxed text-slate-700">{schemaDescription}</figcaption>
+  </figure>
+)}
+{service === 'anxiety' && (
+  <div data-service-illustration="anxiety">
+    <CbtModel
+      context={it ? 'Situazione o pericolo percepito' : 'Situation or perceived threat'}
+      areas={anxietyAreas}
+      description={it
+        ? 'In una situazione che sembra pericolosa, interpretazioni, emozioni, sensazioni fisiche e comportamenti possono influenzarsi a vicenda. La risposta può cambiare anche il modo in cui percepisci la situazione.'
+        : 'When a situation feels threatening, interpretations, emotions, physical sensations and behaviours can influence each other. How you respond can also change the way you see the situation.'}
+    />
+  </div>
+)}

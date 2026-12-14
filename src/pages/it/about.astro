@@ -1,140 +1,73 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AboutPage from '../../components/AboutPage.astro';
 import LanguageSwitch from '../../components/LanguageSwitch.astro';
-import { professionalRegistration } from '../../lib/professional-registration.mjs';
-import { practicePaths } from '../../lib/localized-pages.mjs';
+import { servicePath } from '../../lib/localized-pages.mjs';
 const lang = 'it';
----
 
+const content = {
+  hero: {
+    heading: 'Piacere, sono Giovanna.',
+    subtitle: 'Psicoterapeuta CBT con formazione in Schema Therapy.',
+    intro: 'Sono sarda e ho studiato e lavorato per molti anni nel Regno Unito. Da quando sono tornata in Sardegna, offro psicoterapia in italiano e in inglese, in studio a Nulvi e online. Costruiamo insieme un percorso che tenga conto di ciò che stai vivendo, dei tuoi obiettivi e dei tuoi tempi.',
+  },
+  credentials: {
+    accreditation: 'Accreditamento BABCP',
+    experience: 'Esperienza clinica nel NHS',
+    languages: 'Psicoterapia in italiano e inglese',
+  },
+  approach: {
+    heading: 'Come lavoro',
+    intro: 'Nelle sedute ti offro uno spazio accogliente in cui parlare senza timore di essere giudicati. Partiamo da ciò che per te conta di più, concordiamo obiettivi concreti e ci prendiamo il tempo per capire come sta andando il percorso.',
+    cbt: ['Terapia cognitivo-comportamentale (CBT)', 'Osserviamo come pensieri, emozioni e comportamenti si influenzano a vicenda. Quando è utile, concordiamo piccoli esercizi da provare tra una seduta e l’altra.', 'Come funziona la CBT'],
+    schema: ['Schema Therapy', 'Esploriamo le esperienze e i bisogni emotivi che possono essere alla base di schemi ricorrenti, anche nel modo in cui ti rapporti a te e agli altri.', 'Come funziona la Schema Therapy'],
+    complement: 'A seconda delle tue esigenze, posso integrare elementi di Acceptance and Commitment Therapy (ACT) e Compassion Focused Therapy (CFT).',
+  },
+  education: {
+    heading: 'Il mio percorso formativo',
+    intro: 'Ho iniziato a studiare a Cagliari e ho proseguito la formazione nel Regno Unito, approfondendo lo sviluppo emotivo, il benessere psicologico e la terapia cognitivo-comportamentale.',
+    entries: [
+      ['Università di Cagliari', 'Laurea in Scienze e Tecniche Psicologiche'],
+      ['Birkbeck, University of London', 'MSc Psychodynamics of Human Development'],
+      ['University of Surrey', 'Formazione per il ruolo di Psychological Wellbeing Practitioner'],
+      ['Royal Holloway, University of London', 'Formazione post-laurea in terapia cognitivo-comportamentale'],
+      ['Formazione in Schema Therapy'],
+    ],
+  },
+  clinical: {
+    heading: 'La mia esperienza clinica',
+    intro: 'Ho maturato oltre sette anni di esperienza clinica nel Servizio sanitario nazionale britannico (NHS), in contesti ospedalieri e nel settore privato. Oggi lavoro come psicoterapeuta nel mio studio a Nulvi e online.',
+    culture: 'Vivere e lavorare in due Paesi ha cambiato il mio modo di ascoltare. In terapia lascio spazio a come la lingua, la cultura e il senso di appartenenza possono influire su ciò che stai vivendo, soprattutto durante un cambiamento o dopo un trasferimento.',
+    practiceLink: 'Scopri lo studio di Nulvi',
+  },
+  development: {
+    heading: 'Formazione continua',
+    intro: 'Continuo a formarmi per aggiornare la mia pratica e adattare gli strumenti terapeutici alle esigenze delle persone che incontro. Qui trovi i corsi e i workshop a cui ho partecipato.',
+    summary: 'Corsi e workshop frequentati',
+    courses: [
+      '“How to Become a More Effective CBT Therapist”',
+      '“Flexibility Within Fidelity”, Dr. Nick Grey',
+      'Workshop introduttivo ACT',
+      '"ACT per il dolore cronico", Prof. Lance McCracken',
+      'Training mindfulness skills',
+      '"Culturally Sensitive Practice", Baffour Ababio',
+      'Adapting CBT for patients with comorbid personality difficulties',
+      '"Schema Therapy", International Society of Schema Therapy (ISST)',
+    ],
+  },
+  contact: {
+    heading: 'Conosciamoci',
+    text: 'Se vuoi capire come potremmo lavorare insieme, possiamo sentirci per una chiamata di 15 minuti, gratuita e senza impegno.',
+    cta: 'Richiedi un colloquio conoscitivo gratuito',
+  },
+} satisfies import('astro').ComponentProps<typeof AboutPage>['content'];
+---
 <BaseLayout lang={lang} title="Chi sono - Giovanna Niola" description="Informazioni sul mio percorso e approccio terapeutico">
   <Fragment slot="langswitch"><LanguageSwitch lang={lang} /></Fragment>
   <Fragment slot="langswitch-mobile"><LanguageSwitch lang={lang} /></Fragment>
-  
-  <article class="max-w-4xl mx-auto px-4 py-12">
-    <img
-      src="/images/about-880.webp"
-      srcset="/images/about-480.webp 480w, /images/about-880.webp 880w, /images/about-1600.webp 1600w"
-      sizes="(min-width: 896px) 864px, calc(100vw - 32px)"
-      alt="Giovanna Niola"
-      width="880"
-      height="584"
-      class="rounded-2xl w-full h-64 object-cover mb-12"
-    />
-    
-    <section class="mb-12">
-      <h1 class="font-serif text-3xl md:text-4xl mb-6">Chi sono</h1>
-      <div class="prose prose-lg max-w-none">
-        <p class="text-slate-700 leading-relaxed">
-          Mi chiamo Giovanna Niola e sono una psicoterapeuta cognitivo-comportamentale. {professionalRegistration[lang]}
-        </p>
-        <p class="text-slate-700 leading-relaxed mt-4">
-          Con oltre sette anni di esperienza clinica maturata nel Servizio Sanitario Nazionale inglese (NHS), in contesti ospedalieri e nel settore privato.
-          Mi occupo di supportare adulti che vivono ansia, stress, difficoltà emotive, blocchi personali o momenti complessi della propria vita.          
-          Il mio obiettivo è creare uno spazio sicuro, accogliente e senza giudizio, dove sentirti ascoltato e accompagnato verso un maggiore benessere.
-        </p>
-        <p class="text-slate-700 leading-relaxed mt-4">
-          Sono accreditata BABCP, ho una formazione in Schema Therapy ed esperienza clinica con adulti con ADHD e persone adulte autistiche. Dopo aver vissuto e lavorato nel Regno Unito per molti anni, sono tornata in Sardegna, dove offro psicoterapia in italiano e in inglese, in presenza e online.
-        </p>
-        <a href={practicePaths[lang]} class="inline-flex min-h-11 items-center font-medium text-emerald-700 underline underline-offset-4 hover:text-emerald-800">Scopri lo studio di Nulvi</a>
-      </div>
-    </section>
-
-<section class="mb-12">
-      <h2 class="font-serif text-2xl md:text-3xl mb-6">Il mio approccio</h2>
-      <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed">
-        <p>
-          Integro strumenti della CBT per obiettivi chiari e misurabili. Il percorso è collaborativo e pratico, con esercizi tra una seduta e l'altra.
-        </p>
-        
-        <p class="mt-4">
-          Il mio lavoro integra vari modelli terapeutici tra loro complementari:
-        </p>
-
-        <ul class="list-disc pl-5 my-4 space-y-2">
-          <li>Cognitive–Behavioural Therapy (CBT)</li>
-          <li>Schema Therapy</li>
-          <li>Acceptance and Commitment Therapy (ACT)</li>
-          <li>Compassion Focused Therapy (CFT)</li>
-        </ul>
-
-        <p>
-          Questo mi permette di costruire percorsi personalizzati, rispettosi dei tuoi ritmi e delle tue esigenze.
-          Credo molto nel valore della relazione terapeutica: un clima di fiducia, autenticità e collaborazione è il cuore di ogni trasformazione possibile.
-        </p>
-      </div>
-    </section>
-
-<section class="mb-12">
-      <h2 class="font-serif text-2xl md:text-3xl mb-6">La mia formazione</h2>
-      <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed">
-        <p>
-          Dopo la Laurea in Scienze e Tecniche Psicologiche presso l’Università di Cagliari, mi sono trasferita nel Regno Unito per proseguire i miei studi e specializzarmi in psicoterapia presso:
-        </p>
-        
-        <ul class="list-disc pl-5 my-4 space-y-2">
-          <li>Surrey University</li>
-          <li>Royal Holloway, University of London</li>
-          <li>Birkbeck College – University of London</li>
-        </ul>
-
-        <p>
-          Lavorare in Inghilterra mi ha dato una prospettiva internazionale e una profonda sensibilità verso le differenze culturali, che porto oggi nella mia pratica terapeutica.
-        </p>
-      </div>
-    </section>
-
-    <section class="mb-12">
-      <h2 class="font-serif text-2xl md:text-3xl mb-6">Esperienza clinica</h2>
-      <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed">
-        <p>
-          Nel corso della mia attività ho lavorato con:
-        </p>
-        <ul class="list-disc pl-5 mt-4 mb-4 space-y-2">
-          <li>ansia e disturbi d’ansia</li>
-          <li>stress, burnout e difficoltà lavorative</li>
-          <li>depressione e momenti di blocco personale</li>
-          <li>difficoltà relazionali</li>
-          <li>difficoltà legate all’autostima</li>
-          <li>schemi emotivi ripetitivi e dolorosi</li>
-          <li>transizioni di vita, cambiamenti, trasferimenti all’estero</li>
-        </ul>
-        <p>
-          Il mio approccio è sempre pratico, concreto e orientato a fornire strumenti utili fin dalle prime sedute.
-        </p>
-      </div>
-    </section>
-
-<section class="mb-12">
-      <h2 class="font-serif text-2xl md:text-3xl mb-6">Formazioni e training</h2>
-      <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed">
-        <ul class="list-disc pl-5 space-y-2">
-          <li>
-            <strong>“How to Become a More Effective CBT Therapist”</strong>
-          </li>
-          <li>
-            <strong>“Flexibility Within Fidelity”</strong>, Dr. Nick Grey
-          </li>
-          <li>
-            Workshop introduttivo ACT
-          </li>
-          <li>
-            <strong>"ACT per il dolore cronico"</strong>, Prof. Lance McCracken
-          </li>
-          <li>
-            Training mindfulness skills
-          </li>
-          <li>
-            <strong>"Culturally Sensitive Practice"</strong>, Baffour Ababio
-          </li>
-          <li>
-            Adapting CBT for patients with comorbid personality difficulties
-          </li>
-          <li>
-            <strong>"Schema Therapy"</strong>, International Society of Schema Therapy (ISST)
-          </li>
-        </ul>
-      </div>
-    </section>
-
-  </article>
+  <AboutPage lang={lang} content={content}>
+    <Fragment slot="clinical-experience">
+      Ho esperienza con <a class="font-semibold text-emerald-800 underline underline-offset-4 hover:text-emerald-950" href={servicePath(lang, 'adhd')}>adulti con ADHD e adulti autistici</a>. Lavoro anche con chi affronta <a class="font-semibold text-emerald-800 underline underline-offset-4 hover:text-emerald-950" href={servicePath(lang, 'anxiety')}>ansia</a>, depressione, stress o burnout, difficoltà lavorative, autocritica e schemi relazionali o emotivi dolorosi.
+    </Fragment>
+  </AboutPage>
 </BaseLayout>

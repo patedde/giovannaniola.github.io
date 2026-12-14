@@ -7,14 +7,12 @@ const lang = 'en';
 
 const content = {
   hero: {
-    heading: "Cognitive behavioural therapy in Sardinia and online",
-    paragraphs: [
-      "A space to better understand yourself, navigate life's challenges and work towards meaningful change.",
-      "I'm Giovanna Niola, a BABCP-accredited CBT therapist with additional training in Schema Therapy and over ten years of experience in mental health.",
-      "I offer psychotherapy in English and Italian for adults living in Italy, in person in Nulvi, Sardinia, and online."
-    ],
+    subtitle: "CBT Therapist",
+    location: "Sardinia · Online",
+    statement: "A space to understand what you're going through and find new ways forward.",
+    intro: "I offer individual CBT and Schema Therapy for adults, in English and Italian.",
     cta: "Request a free introductory call",
-    note: "A 15-minute conversation to get to know each other, ask questions and explore whether my approach might be right for you."
+    note: "15 minutes to get to know each other."
   },
   credentials: [
     professionalRegistration[lang],
@@ -24,79 +22,52 @@ const content = {
   ],
   expertise: {
     heading: "How I can help",
-    intro: "There are times in life when managing difficulties on your own can feel overwhelming. Therapy offers a space to explore your experiences, better understand yourself and develop new ways of responding to life's challenges.",
     entries: [
-      ["Anxiety and stress", "Persistent worries, panic attacks, social anxiety, phobias and difficulties managing stress.", "anxiety"],
-      ["Depression and low mood", "Low mood, loss of interest, reduced motivation and difficulties finding balance in everyday life."],
-      ["ADHD and neurodivergence", "Neurodiversity-informed therapy for adults with ADHD or autism, including support with emotional regulation, executive functioning, self-esteem and post-diagnostic adjustment.", "adhd"],
-      ["Self-esteem and relationships", "Self-criticism, feelings of inadequacy, interpersonal difficulties and recurring relationship patterns."],
-      ["Obsessive-compulsive disorder (OCD)", "Intrusive thoughts, compulsions, rituals and difficulties tolerating uncertainty."],
-      ["Life transitions and emotional difficulties", "Periods of change, work-related difficulties, living with long-term health conditions and emotionally challenging experiences."]
+      ["anxiety", "Anxiety and stress", "Support with persistent worry, panic attacks, social anxiety, phobias and everyday stress.", "anxiety"],
+      ["mood", "Depression and low mood", "Explore low mood, loss of interest and difficulty getting going."],
+      ["attention", "ADHD and neurodivergence", "Therapy for adults with ADHD or autism, including support with emotions, organisation, self-esteem and adjusting after diagnosis.", "adhd"],
+      ["relationships", "Self-esteem and relationships", "Explore self-criticism, feelings of inadequacy and recurring relationship patterns."],
+      ["ocd", "Obsessive-compulsive disorder (OCD)", "Explore ways of responding to intrusive thoughts, compulsions and uncertainty."],
+      ["change", "Life transitions and emotional difficulties", "Support through change, difficulties at work or living with a long-term health condition."]
     ]
   },
   approach: {
-    heading: "My approach",
-    paragraphs: [
-      "I believe that every person has a unique story and that therapy should be adapted to your individual needs.",
-      "My approach is warm, curious, collaborative and evidence-based. I integrate cognitive behavioural therapy (CBT) with Schema Therapy, tailoring our work to your difficulties, personal experiences and therapy goals."
-    ],
-    methods: [
-      {
-        heading: "Cognitive behavioural therapy (CBT)",
-        paragraphs: ["CBT helps you understand the relationship between your thoughts, emotions and behaviours, developing practical strategies to manage emotional difficulties and work towards meaningful change."],
-      },
-      {
-        heading: "Schema Therapy",
-        service: "schema",
-        paragraphs: [
-          "Schema Therapy is an integrative therapeutic approach that explores how earlier life experiences can influence the way we see ourselves, experience emotions and relate to others.",
-          "It can be particularly helpful when working with longstanding emotional difficulties, self-criticism, low self-esteem, unmet emotional needs and recurring relationship patterns.",
-        ],
-      },
-    ],
-    complement: "I also draw on Acceptance and Commitment Therapy (ACT) and Compassion Focused Therapy (CFT) to complement our work.",
-    link: "Learn more about cognitive behavioural therapy"
+    heading: "How I work",
+    cbt: ["Cognitive behavioural therapy (CBT)", "We explore links between thoughts, feelings and behaviours and practise new ways of responding.", "How CBT works"],
+    schema: ["Schema Therapy", "We explore how past experiences and emotional needs shape how you see yourself and relate to others.", "How Schema Therapy works"],
+    complement: "Where helpful, I draw on Acceptance and Commitment Therapy (ACT) and Compassion Focused Therapy (CFT)."
   },
   about: {
     heading: "A little about me",
-    paragraphs: [
-      "I'm originally from Sardinia and spent many years living and working in the UK, where I specialised in cognitive behavioural therapy and gained clinical experience within the NHS.",
-      "I'm accredited by the British Association for Behavioural and Cognitive Psychotherapies (BABCP) and have a particular interest in adult ADHD and neurodivergence.",
-      "Living in another country can bring opportunities and emotional challenges. Adjusting to a different culture, navigating relationships and finding a sense of belonging are all things we can talk about in therapy."
-    ],
-    link: "Find out more about me and my qualifications"
+    text: "I’m from Sardinia and spent years living and working in the UK, including in the NHS. In therapy, we’ll work together on the changes that matter to you.",
+    link: "More about me and my training"
   },
   options: {
-    heading: "Ways to work with me",
-    inPerson: ["In-person therapy", "I offer face-to-face appointments at my private practice in Nulvi, in the province of Sassari, Sardinia."],
-    practiceLink: "Read about attending the Nulvi practice",
-    online: ["Online therapy", "If you live in Italy, we can meet by video in English or Italian when online appointments suit your needs."],
-    note: "Individual therapy sessions last 50 minutes. Online appointments are subject to availability and applicable professional requirements in your country of residence."
+    heading: "In person or online",
+    inPerson: ["In-person therapy", "My practice is in Nulvi, in the province of Sassari, Sardinia.", "Visiting the Nulvi practice"],
+    online: ["Online therapy", "Video appointments are available to adults living in Italy, where suitable.", "About online therapy"],
+    note: "Individual sessions last 50 minutes. Online appointments depend on availability and the professional requirements where you live."
   },
   journey: {
     heading: "Getting started",
     steps: [
-      ["Get in touch", "Complete the contact form and let me know how best to contact you."],
-      ["Free introductory call", "We'll arrange a brief 15-minute call to get to know each other, discuss any questions you may have and explore whether my approach could be a good fit."],
-      ["Begin therapy", "If we decide to work together, we'll arrange your first appointment and begin developing a shared understanding of your difficulties and therapy goals."]
-    ],
-    note: "You don't need to have everything figured out before reaching out."
+      ["message", "Get in touch", "Use the form to tell me how to reach you."],
+      ["call", "Free introductory call", "In 15 minutes, we can meet, discuss questions and explore whether my approach might suit you."],
+      ["begin", "Begin therapy", "If we decide to work together, we’ll book a first session and begin setting goals."]
+    ]
   },
   faq: {
     heading: "Frequently asked questions",
     entries: [
       ["How long is a therapy session?", "Individual therapy sessions last 50 minutes."],
-      ["Is the introductory call free?", "Yes. It is a free, no-obligation 15-minute conversation to get to know each other and ask questions. It is not a therapy session."],
-      ["Can I access therapy online?", "Yes. I offer both online appointments and in-person appointments at my practice in Nulvi, Sardinia."]
+      ["Is the introductory call free?", "Yes. It’s a free, no-obligation 15-minute call, separate from a therapy session."],
+      ["Can I access therapy online?", "Yes. We can discuss whether online sessions would suit you."]
     ],
-    link: "View all frequently asked questions, including information about session fees."
+    link: "All frequently asked questions, including session fees"
   },
   contact: {
     heading: "Take the first step",
-    paragraphs: [
-      "If you're considering therapy or would like to find out more about how I work, you're welcome to get in touch using the contact form below.",
-      "We can arrange a free, no-obligation introductory call."
-    ],
+    text: "Get in touch to ask a question or arrange a free, no-obligation introductory call.",
     formHeading: "Request an introductory call",
     warning: "To protect your privacy, please avoid including clinical information, diagnoses or other sensitive health information in the contact form."
   }

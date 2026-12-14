@@ -1,97 +1,34 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import LanguageSwitch from '../../components/LanguageSwitch.astro';
-const lang = 'en';
+import FaqPage from '../../components/FaqPage.astro';
 
-const faqs = [
+const groups = [
   {
-    question: "How does therapy with Giovanna work?",
-    answer: `I strive to create a supportive and confidential environment where you can freely explore your thoughts, emotions, and experiences. My goal is to adapt the therapeutic journey to your specific needs and help you reach your objectives.`
+    heading: 'Getting started',
+    questions: [
+      ['Is the introductory call free?', 'Yes. It’s a free, no-obligation 15-minute call to get to know each other and ask questions. A therapy session takes place separately.'],
+      ['How do I know if therapy is right for me?', 'You might be dealing with something difficult or want to understand yourself better. You can get in touch without a diagnosis. In the first appointments we can explore whether therapy would suit your needs.'],
+      ['What can I expect from the first appointment?', 'We’ll talk about what brings you to therapy, your background and what you’d like to change. I’ll offer a mood questionnaire to help us decide where to start. It’s also a chance for you to see how comfortable you feel working with me.'],
+    ],
   },
   {
-    question: "How do I know if therapy is right for me?",
-    answer: `Therapy can be beneficial for anyone, whether you are facing significant difficulties or simply desire a path of personal growth. There is no specific "condition" required to start: if curiosity drives you, that is often a good reason to try.
-
-During the first session, I will ask you to fill out a mood questionnaire to help us better understand your needs. This allows us to focus on the areas you want to explore and build a personalized approach together.`
+    heading: 'Sessions and fees',
+    showSessionInfo: true,
+    questions: [
+      ['What are the therapy costs?', 'An individual 50-minute session costs €70. If you have questions about payment methods, you’re welcome to ask when you get in touch.'],
+      ['What happens if I need to cancel or reschedule an appointment?', 'Please give me at least 48 hours’ notice to avoid a possible charge. Cancellations with less than 48 hours’ notice or missed appointments may incur a charge. If I need to move an appointment, I’ll try to give you as much notice as possible.'],
+    ],
   },
   {
-    question: "Is what I share confidential?",
-    answer: `Yes, confidentiality is a fundamental basis of therapy. I will explain the limits of confidentiality during our first meeting so you can feel safe sharing your thoughts and experiences.
-
-However, there are some circumstances where confidentiality might be limited, such as risks to your safety or legal obligations. I will discuss these situations openly to ensure clarity and transparency.`
+    heading: 'The therapy process',
+    questions: [
+      ['How does therapy with Giovanna work?', 'I offer a supportive, confidential space to talk about what you’re thinking, feeling and experiencing. Together we’ll agree on goals and adapt the work to your needs.'],
+      ['Is what I share confidential?', 'Yes. At our first appointment I’ll explain the limits of confidentiality, for example if there are concerns about your safety or legal obligations. We can talk through any questions you have.'],
+      ['How many sessions will I need?', 'It depends on your needs and goals. We can agree on shorter or longer-term support. I usually suggest reviewing progress every 6–10 sessions so we can decide on the next steps together.'],
+      ['Why do we use questionnaires?', 'Questionnaires can help us understand how you’re feeling, decide what to focus on and notice changes over time. If you’d rather not complete them, we can find another way together.'],
+      ['What happens if I want to end therapy?', 'You can stop therapy at any time. If you’d like to, we can talk it through in a session and address any concerns before we finish. You can also let me know by email.'],
+    ],
   },
-  {
-    question: "How many sessions will I need?",
-    answer: `The number of sessions depends on your personal needs and the goals you wish to achieve. For some, a few sessions are enough to address a specific issue, while others may benefit from longer-term support.
-
-Generally, I recommend reviewing progress every 6-10 sessions to monitor how therapy is going and plan next steps. I offer both short-term and long-term pathways, depending on your preferences.`
-  },
-  {
-    question: "What are the therapy costs?",
-    answer: `An individual 50-minute session costs €70. If you have questions regarding the price or payment methods, please do not hesitate to contact me.`
-  },
-  {
-    question: "Is the introductory call free?",
-    answer: `Yes. It is a free, no-obligation 15-minute conversation to get to know each other and ask questions. It is not a therapy session.`
-  },
-  {
-    question: "What can I expect from the first appointment?",
-    answer: `The first meeting is an opportunity to explore your goals and the difficulties you wish to address together. I will ask you questions to better understand your background and experiences, in order to develop a personalized plan that meets your needs.
-
-This session also allows you to evaluate if I am the right person for you. Building a solid therapeutic relationship is crucial for the success of therapy, and I will be here to support you in this process.`
-  },
-  {
-    question: "Why do we use questionnaires?",
-    answer: `Questionnaires help us better understand your emotional and mental state, identifying areas where you might grow. They also serve to monitor progress over time.
-
-If you prefer not to complete the questionnaires, I will respect your choice, and we will find another way together to make the therapeutic journey effective and comfortable.`
-  },
-  {
-    question: "What happens if I need to cancel or reschedule an appointment?",
-    answer: `I understand that life can be unpredictable. If you need to cancel or reschedule an appointment, I ask that you notify me at least 48 hours in advance to avoid any charges.
-
-Cancellations with less than 48 hours' notice or missed appointments may incur a charge. If I need to reschedule a meeting, I will try to give you as much notice as possible.`
-  },
-  {
-    question: "What happens if I want to end therapy?",
-    answer: `If you wish to stop therapy, you are free to do so at any time. I invite you, if possible, to discuss it together during a session to facilitate a serene closure and address any doubts or concerns. If you prefer, you can also communicate this to me via email, in whichever way is simplest and most comfortable for you.`
-  }
-];
+] satisfies import('astro').ComponentProps<typeof FaqPage>['groups'];
 ---
 
-<BaseLayout lang={lang} title="FAQ - Frequently Asked Questions" description="Answers to common questions about psychotherapy">
-  <Fragment slot="langswitch"><LanguageSwitch lang={lang} /></Fragment>
-  <Fragment slot="langswitch-mobile"><LanguageSwitch lang={lang} /></Fragment>
-    
-  <article class="max-w-4xl mx-auto px-4 py-12">
-    <img
-      src="/images/faq-880.webp"
-      srcset="/images/faq-480.webp 480w, /images/faq-880.webp 880w, /images/faq-1760.webp 1760w"
-      sizes="(min-width: 896px) 864px, calc(100vw - 32px)"
-      alt=""
-      width="880"
-      height="219"
-      class="rounded-2xl w-full h-auto mb-10 shadow-sm"
-    />
-    
-    <div class="mb-12">
-      <h1 class="font-serif text-3xl md:text-4xl mb-6">Frequently Asked Questions about Therapy</h1>
-      <p class="text-lg text-slate-700 leading-relaxed">Below you will find answers to some of the most common questions about my therapy services.</p>
-    </div>
-    
-    <div class="space-y-8">
-      {faqs.map((faq) => (
-        <div class="border-b pb-8">
-          <h2 class="font-serif text-xl md:text-2xl mb-4 text-slate-900">{faq.question}</h2>
-          <p class="text-slate-700 leading-relaxed whitespace-pre-line">{faq.answer}</p>
-        </div>
-      ))}
-    </div>
-
-    <div class="mt-12 p-6 bg-slate-50 rounded-xl border border-slate-200">
-      <a href="/en/#contact" class="inline-flex min-h-11 items-center rounded bg-emerald-700 px-5 py-3 font-medium text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">
-        Request a free introductory call
-      </a>
-    </div>
-  </article>
-</BaseLayout>
+<FaqPage lang="en" groups={groups} />

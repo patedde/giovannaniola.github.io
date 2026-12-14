@@ -1,0 +1,72 @@
+---
+interface Props {
+  journey: { heading: string; intro?: string; entries: [heading: string, text: string][] };
+  horizontal?: boolean;
+}
+const { journey, horizontal = false } = Astro.props;
+---
+<section class="bg-white">
+  <div class:list={[
+    'mx-auto max-w-6xl px-4 py-9 sm:px-8 md:py-11',
+    !horizontal && 'grid items-start gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12',
+  ]}>
+    <div>
+      <h2 class="mb-3 text-balance font-serif text-2xl text-emerald-950 md:text-3xl">{journey.heading}</h2>
+      {journey.intro && <p class="max-w-prose leading-relaxed text-slate-700">{journey.intro}</p>}
+    </div>
+    <ol class:list={['journey', horizontal && 'horizontal mt-5']} data-service-journey={horizontal ? 'online' : 'therapy'}>
+      {journey.entries.map(([heading, text], index) => (
+        <li>
+          <span class="number" aria-hidden="true">{index + 1}</span>
+          <h3 class="mb-1 font-serif text-xl text-emerald-950">{heading}</h3>
+          <p class="leading-relaxed text-slate-700">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .journey li {
+    position: relative;
+    margin-inline-start: 1rem;
+    padding: 0 0 1.5rem 1.875rem;
+  }
+  .journey li:not(:last-child) {
+    border-inline-start: 1px solid #8faa99;
+    padding-inline-start: calc(1.875rem - 1px);
+  }
+  .journey li:last-child { padding-bottom: 0; }
+  .number {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: -1rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #e0ebdf;
+    color: #155740;
+    font-weight: 600;
+  }
+  @media (min-width: 768px) {
+    .horizontal {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .horizontal li,
+    .horizontal li:not(:last-child) {
+      margin: 0;
+      padding: 2.75rem 0 0;
+      border: 0;
+    }
+    .horizontal .number { inset-inline-start: 0; }
+    .horizontal li:not(:last-child)::after {
+      position: absolute;
+      inset: 1rem -1rem auto 2.5rem;
+      border-block-start: 1px solid #8faa99;
+      content: "";
+    }
+  }
+</style>

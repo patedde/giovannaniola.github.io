@@ -44,47 +44,63 @@ const structuredData = draft ? undefined : blogStructuredData(Astro.site, {
   <LanguageSwitch slot="langswitch" lang={lang} articleHref={switchHref} articleFallback={!translation} />
   <LanguageSwitch slot="langswitch-mobile" lang={lang} articleHref={switchHref} articleFallback={!translation} />
 
-  <article class="mx-auto max-w-3xl space-y-8 px-4 py-8 md:py-12">
-    <nav aria-label={it ? 'Percorso di navigazione' : 'Breadcrumb'}>
-      <ol class="flex flex-wrap gap-2 text-sm text-slate-700">
-        <li><a href={home} class="underline">Home</a></li>
-        <li><span aria-hidden="true">/ </span><a href={blogPaths[lang]} class="underline">Blog</a></li>
-        <li aria-current="page"><span aria-hidden="true">/ </span>{title}</li>
-      </ol>
-    </nav>
-    {draft && <p class="rounded bg-amber-50 p-3 font-medium">{it ? 'Anteprima locale della bozza' : 'Local draft preview'}</p>}
-    <header class="space-y-4">
-      <p class="font-semibold text-emerald-800">{categories[category][lang]}</p>
-      <h1 class="font-serif text-3xl leading-tight md:text-5xl">{title}</h1>
-      <p class="text-lg leading-relaxed text-slate-700">{description}</p>
-      <div class="space-y-1 text-sm text-slate-700">
-        <p><a href={about} class="font-medium text-emerald-800 underline">{practice.name}</a> · {professionalTitle[lang]}</p>
-        <p>{it ? 'Pubblicato il' : 'Published'} <time datetime={publishedAt}>{articleDate(publishedAt, lang)}</time> · {minutes} {it ? 'min di lettura' : 'min read'}</p>
-        {updatedAt && <p>{it ? 'Aggiornato il' : 'Updated'} <time datetime={updatedAt}>{articleDate(updatedAt, lang)}</time></p>}
-        {!translation && <p>{it ? 'Traduzione non disponibile. ' : 'Translation unavailable. '}<a class="text-emerald-800 underline" href={switchHref}>{it ? 'Vai al blog in inglese' : 'Go to the Italian blog'}</a></p>}
+  <article>
+    <div class="bg-[#f8f4ec]">
+      <div class="mx-auto max-w-3xl px-4 pb-8 pt-5 sm:px-8 md:pb-10">
+        <nav aria-label={it ? 'Percorso di navigazione' : 'Breadcrumb'}>
+          <ol class="flex flex-wrap gap-x-2 gap-y-1 text-sm text-slate-700" role="list">
+            <li><a href={home} class="text-emerald-800 underline underline-offset-4">Home</a></li>
+            <li><span aria-hidden="true">/ </span><a href={blogPaths[lang]} class="text-emerald-800 underline underline-offset-4">Blog</a></li>
+            <li aria-current="page"><span aria-hidden="true">/ </span>{title}</li>
+          </ol>
+        </nav>
+        {draft && <p class="mt-4 rounded-lg bg-amber-50 p-3 font-medium">{it ? 'Anteprima locale della bozza' : 'Local draft preview'}</p>}
+        <header class="mt-6 space-y-3">
+          <p class="font-semibold text-emerald-800">{categories[category][lang]}</p>
+          <h1 class="text-balance font-serif text-3xl leading-tight text-emerald-950 md:text-5xl">{title}</h1>
+          <p class="text-lg leading-relaxed text-slate-700">{description}</p>
+          <div class="space-y-1 text-sm leading-relaxed text-slate-700">
+            <p><a href={about} class="font-semibold text-emerald-800 underline underline-offset-4">{practice.name}</a> · {professionalTitle[lang]}</p>
+            <p>
+              {!draft && <>{it ? 'Pubblicato il' : 'Published'} <time datetime={publishedAt}>{articleDate(publishedAt, lang)}</time> · </>}
+              {minutes} {it ? 'min di lettura' : 'min read'}
+            </p>
+            {!draft && updatedAt && <p>{it ? 'Aggiornato il' : 'Updated'} <time datetime={updatedAt}>{articleDate(updatedAt, lang)}</time></p>}
+            {!translation && <p>{it ? 'Traduzione non disponibile. ' : 'Translation unavailable. '}<a class="text-emerald-800 underline underline-offset-4" href={switchHref}>{it ? 'Vai al blog in inglese' : 'Go to the Italian blog'}</a></p>}
+          </div>
+        </header>
+        {image && <Image src={image} alt={imageAlt ?? ''} widths={[360, 720, 1080]}
+          sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 767px) calc(100vw - 64px), 704px"
+          layout="constrained" loading="eager" fetchpriority="high" class="mt-6 h-auto w-full rounded-2xl" />}
       </div>
-    </header>
-    {image && <Image src={image} alt={imageAlt ?? ''} widths={[360, 720, 1080]} sizes="(max-width: 768px) calc(100vw - 2rem), 736px" layout="constrained" loading="eager" style={`aspect-ratio: ${image.width} / ${image.height}`} class="h-auto w-full rounded-lg" />}
-    {minutes >= 3 && sections.length >= 3 && (
-      <nav class="rounded-lg bg-emerald-50 p-5" aria-labelledby="toc-heading">
-        <h2 id="toc-heading" class="font-serif text-xl">{it ? 'In questo articolo' : 'In this article'}</h2>
-        <ul class="mt-2 list-disc space-y-2 pl-5">
-          {sections.map(({ slug, text }) => <li><a href={`#${slug}`} class="text-emerald-800 underline underline-offset-4">{text}</a></li>)}
-        </ul>
-      </nav>
-    )}
-    <div class="article-copy"><Content /></div>
-    <aside class="rounded-lg bg-slate-50 p-5 leading-relaxed text-slate-700">
-      <p>{it
-        ? 'Questo articolo ha finalità informative e non sostituisce una valutazione clinica o un percorso di cura individuale.'
-        : 'This article is for general education and does not replace an individual clinical assessment or care.'}</p>
-    </aside>
-    <div class="space-y-4 rounded-lg bg-emerald-50 p-5 md:p-7">
-      <h2 class="font-serif text-2xl">{it ? 'Parlarne in un primo colloquio' : 'Talk it through in an introductory call'}</h2>
-      {relatedService && <p><a class="text-emerald-800 underline underline-offset-4" href={servicePath(lang, relatedService)}>{services[relatedService][lang].label}</a></p>}
-      <a href={`${home}#contact`} class="inline-flex min-h-11 items-center rounded bg-emerald-700 px-5 py-3 font-medium text-white hover:bg-emerald-800">{it ? 'Richiedi un colloquio conoscitivo gratuito' : 'Request a free introductory call'}</a>
     </div>
-    <ArticleList lang={lang} articles={recent} heading={it ? 'Altri articoli' : 'Related articles'} />
+
+    <div class="mx-auto max-w-3xl space-y-7 px-4 py-8 sm:px-8 md:py-10">
+      {minutes >= 3 && sections.length >= 3 && (
+        <nav class="rounded-xl bg-[#e6efe6] p-4 sm:p-5" aria-labelledby="toc-heading">
+          <h2 id="toc-heading" class="font-serif text-xl text-emerald-950">{it ? 'In questo articolo' : 'In this article'}</h2>
+          <ul class="mt-2 list-disc space-y-2 pl-5">
+            {sections.map(({ slug, text }) => <li><a href={`#${slug}`} class="text-emerald-800 underline underline-offset-4">{text}</a></li>)}
+          </ul>
+        </nav>
+      )}
+      <div class="article-copy"><Content /></div>
+      <aside class="border-s-2 border-emerald-800/40 ps-4 leading-relaxed text-slate-700">
+        <p>{it
+          ? 'Questo articolo ha finalità informative e non sostituisce una valutazione clinica o un percorso di cura individuale.'
+          : 'This article is for general education and does not replace an individual clinical assessment or care.'}</p>
+      </aside>
+      {relatedService && <p><a class="font-semibold text-emerald-800 underline underline-offset-4" href={servicePath(lang, relatedService)}>{services[relatedService][lang].label}</a></p>}
+      <ArticleList lang={lang} articles={recent} heading={it ? 'Altri articoli' : 'Related articles'} />
+    </div>
+
+    <section class="bg-[#e6efe6]">
+      <div class="mx-auto flex max-w-3xl flex-col items-start gap-3 px-4 py-7 sm:px-8">
+        <h2 class="text-balance font-serif text-2xl text-emerald-950">{it ? 'Parlarne in un primo colloquio' : 'Talk it through in an introductory call'}</h2>
+        <p class="leading-relaxed text-slate-700">{it ? 'Una chiamata di 15 minuti, gratuita e senza impegno.' : 'A free, no-obligation 15-minute call.'}</p>
+        <a href={`${home}#contact`} class="inline-flex min-h-11 items-center rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-950">{it ? 'Richiedi un colloquio conoscitivo gratuito' : 'Request a free introductory call'}</a>
+      </div>
+    </section>
   </article>
 </BaseLayout>
 
@@ -104,7 +120,7 @@ const structuredData = draft ? undefined : blogStructuredData(Astro.site, {
   .article-copy { color: #334155; line-height: 1.8; overflow-wrap: anywhere; }
   .article-copy > * + * { margin-top: 1rem; }
   .article-copy :is(h2, h3, h4, h5, h6) {
-    color: #0f172a;
+    color: #022c22;
     font-family: Lora, Georgia, serif;
     font-size: 1.25rem;
     line-height: 1.35;
@@ -117,12 +133,12 @@ const structuredData = draft ? undefined : blogStructuredData(Astro.site, {
   .article-copy ol { list-style: decimal; }
   .article-copy li + li { margin-top: .35rem; }
   .article-copy a { color: #065f46; text-decoration: underline; text-underline-offset: .15em; }
-  .article-copy blockquote { border-inline-start: 3px solid #6ee7b7; padding-inline-start: 1rem; }
+  .article-copy blockquote { border-inline-start: 3px solid #8faa99; padding-inline-start: 1rem; }
   .article-copy img { max-width: 100%; height: auto; }
   .article-copy pre { white-space: pre-wrap; padding: 1rem; }
   .article-copy table { width: 100%; table-layout: fixed; font-size: .9rem; }
   .article-copy :is(th, td) { border: 1px solid #cbd5e1; padding: .35rem; text-align: start; }
-  .article-copy th { background: #ecfdf5; }
+  .article-copy th { background: #e6efe6; }
   .article-table { overflow-x: auto; }
   .article-table table { min-width: 28rem; table-layout: auto; }
 </style>
