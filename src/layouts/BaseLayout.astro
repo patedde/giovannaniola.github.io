@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import ServicesNavigation from '../components/ServicesNavigation.astro';
-import CookieConsent from '../components/CookieConsent.astro';
 
 import { blogPaths, languageAlternates, localizedPaths, practiceLabels, practicePaths } from '../lib/localized-pages.mjs';
 import { publishedArticles } from '../lib/blog';
@@ -147,8 +146,6 @@ const structuredData = pageStructuredData ?? (paths?.it === '/it/' ? practiceStr
         </div>
       </nav>
     </header>
-
-    <CookieConsent lang={lang} />
 
     <main id="main-content" tabindex="-1" class="flex-1">
       <slot />

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LanguageSwitch from '../../components/LanguageSwitch.astro';
 import { registrationNumber } from '../../lib/professional-registration.mjs';
+import { privacyRevisionDate } from '../../lib/privacy-policy.mjs';
 const lang = 'it';
 ---
 
@@ -12,7 +13,7 @@ const lang = 'it';
   <article class="max-w-4xl mx-auto px-4 py-12 prose prose-lg">
     <h1 class="font-serif text-3xl md:text-4xl mb-8">Informativa Privacy</h1>
     
-    <p class="text-sm text-slate-600">Ultimo aggiornamento: {new Date().toLocaleDateString('it-IT')}</p>
+    <p class="text-sm text-slate-600">Ultimo aggiornamento: <time datetime={privacyRevisionDate}>{privacyRevisionDate.split('-').reverse().join('/')}</time></p>
 
     <section class="mt-8">
       <h2 class="font-serif text-2xl mb-4">1. Titolare del trattamento</h2>
@@ -90,12 +91,12 @@ const lang = 'it';
     </section>
 
     <section class="mt-8">
-      <h2 class="font-serif text-2xl mb-4">8. Cookie</h2>
+      <h2 class="font-serif text-2xl mb-4">8. Cookie e memoria del browser</h2>
       <p>
-        Questo sito non utilizza cookie analitici o di profilazione.
+        Questo sito non imposta cookie e non usa la memoria locale o di sessione del browser. Non utilizza strumenti di analisi, script di tracciamento o servizi di terze parti incorporati nelle pagine.
       </p>
       <p class="mt-2">
-        Il sito salva nel browser, tramite localStorage, la presa visione dell’avviso sui cookie per non mostrarlo di nuovo. I caratteri Inter e Lora sono serviti direttamente dal sito.
+        I caratteri Inter e Lora sono serviti direttamente dal sito. I link esterni portano a siti di terze parti, che possono adottare proprie pratiche in materia di privacy. Gli invii del modulo di contatto sono trattati da Formspree come descritto sopra.
       </p>
     </section>
 
