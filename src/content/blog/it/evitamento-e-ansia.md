@@ -8,7 +8,7 @@ publishedAt: "2026-12-13"
 category: "anxiety"
 image: "../../../assets/blog/avoidance.webp"
 imageAlt: "Un sentiero verde tratteggiato gira su se stesso davanti a un arco."
-draft: true
+draft: false
 relatedService: "anxiety"
 ---
 
