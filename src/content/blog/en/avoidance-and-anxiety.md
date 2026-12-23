@@ -8,7 +8,7 @@ publishedAt: "2026-12-13"
 category: "anxiety"
 image: "../../../assets/blog/avoidance.webp"
 imageAlt: "A dotted green path loops in front of an arch."
-draft: true
+draft: false
 relatedService: "anxiety"
 ---
 
