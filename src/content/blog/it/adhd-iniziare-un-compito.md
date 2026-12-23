@@ -8,7 +8,7 @@ publishedAt: "2026-12-13"
 category: "adhd"
 image: "../../../assets/blog/task-start.webp"
 imageAlt: "Una scala verde con un germoglio sul primo gradino."
-draft: true
+draft: false
 relatedService: "adhd"
 ---
 
