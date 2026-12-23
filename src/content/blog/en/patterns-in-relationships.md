@@ -8,7 +8,7 @@ publishedAt: "2026-12-13"
 category: "schema-therapy"
 image: "../../../assets/blog/relationship-patterns.webp"
 imageAlt: "A green path loops over itself while a second golden path changes direction."
-draft: true
+draft: false
 relatedService: "schema"
 ---
 
