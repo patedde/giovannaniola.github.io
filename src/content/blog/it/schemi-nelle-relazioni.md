@@ -8,7 +8,7 @@ publishedAt: "2026-12-13"
 category: "schema-therapy"
 image: "../../../assets/blog/relationship-patterns.webp"
 imageAlt: "Un percorso verde forma un intreccio; un secondo percorso dorato cambia direzione."
-draft: true
+draft: false
 relatedService: "schema"
 ---
 
