@@ -9,7 +9,6 @@ category: "wellbeing"
 image: "../../../assets/blog/new-year.webp"
 imageAlt: "Una serie di piccoli passi verso il cambiamento."
 draft: false
-relatedService: ""
 ---
 
 L’inizio dell’anno porta spesso con sé un’ondata di entusiasmo e il desiderio di cambiare qualcosa nella propria vita. Ci proponiamo di essere più organizzati, dedicarci al nostro benessere, coltivare le relazioni o affrontare ciò che rimandiamo da tempo. A volte, però, questi desideri si trasformano rapidamente in richieste: fare di più, essere migliori, raggiungere nuovi risultati. Per chi tende a essere molto esigente con sé, anche i buoni propositi possono diventare un’ulteriore fonte di pressione.
